@@ -11,8 +11,8 @@ $input_field_name = $table_id . '_price_range';
 $min_input_field_name = $input_field_name . '_min';
 $max_input_field_name = $input_field_name . '_max';
 
-$selected_min = !empty($_GET[$min_input_field_name]) ? $_GET[$min_input_field_name] : '';
-$selected_max = !empty($_GET[$max_input_field_name]) ? $_GET[$max_input_field_name] : '';
+$selected_min = wcpt_visitor_number(!empty($_GET[$min_input_field_name]) ? $_GET[$min_input_field_name] : '');
+$selected_max = wcpt_visitor_number(!empty($_GET[$max_input_field_name]) ? $_GET[$max_input_field_name] : '');
 
 // pre-selected
 
@@ -149,8 +149,8 @@ if (empty($heading_format__op_selected)) {
 		$min_input_field_name = $input_field_name . '_min';
 		$max_input_field_name = $input_field_name . '_max';
 
-		$selected_min = !empty($_GET[$min_input_field_name]) ? $_GET[$min_input_field_name] : '';
-		$selected_max = !empty($_GET[$max_input_field_name]) ? $_GET[$max_input_field_name] : '';
+		$selected_min = wcpt_visitor_number(!empty($_GET[$min_input_field_name]) ? $_GET[$min_input_field_name] : '');
+		$selected_max = wcpt_visitor_number(!empty($_GET[$max_input_field_name]) ? $_GET[$max_input_field_name] : '');
 
 		$value = ($selected_min ? wcpt_price($selected_min, false, false) : 0) . ($selected_max ? ' - ' . wcpt_price($selected_max, false, false) : '+');
 
@@ -410,31 +410,31 @@ if (empty($heading_format__op_selected)) {
 		?>
 		<div
 			class="wcpt-range-options-wrapper <?php echo $single_option_container_html_class . ' ' . $html_maybe_hide_class; ?>">
-			<div class="wcpt-range-input-wrapper" data-wcpt-min="<?php echo $option_min['label']; ?>"
-				data-wcpt-max="<?php echo $option_max['label']; ?>">
-				<input type="number" class="wcpt-range-input-min" name="<?php echo $min_input_field_name; ?>"
-					value="<?php echo esc_attr($selected_min); ?>"
-					placeholder="<?php echo !empty($min_label) ? $min_label : 'Min'; ?>" min="<?php echo $option_min['label']; ?>"
-					max="<?php echo $option_max['label']; ?>" data-wcpt-actual-max="<?php echo $actual_max; ?>"
-					step="<?php echo $step; ?>">
+			<div class="wcpt-range-input-wrapper" data-wcpt-min="<?php echo wcpt_esc_range_bound($option_min['label']); ?>"
+				data-wcpt-max="<?php echo wcpt_esc_range_bound($option_max['label']); ?>">
+				<input type="number" class="wcpt-range-input-min" name="<?php echo esc_attr($min_input_field_name); ?>"
+					value="<?php echo esc_attr(wcpt_visitor_number($selected_min)); ?>"
+					placeholder="<?php echo esc_attr(wcpt_expand_owner_shortcodes(!empty($min_label) ? $min_label : 'Min')); ?>" min="<?php echo wcpt_esc_range_bound($option_min['label']); ?>"
+					max="<?php echo wcpt_esc_range_bound($option_max['label']); ?>" data-wcpt-actual-max="<?php echo wcpt_esc_range_bound($actual_max); ?>"
+					step="<?php echo esc_attr($step); ?>">
 				<span class="wcpt-range-input-separator">
-					<?php echo !empty($to_label) ? $to_label : 'to'; ?>
+					<?php echo wcpt_esc_label(!empty($to_label) ? $to_label : 'to'); ?>
 				</span>
-				<input type="number" class="wcpt-range-input-max" name="<?php echo $max_input_field_name; ?>"
-					value="<?php echo esc_attr($selected_max); ?>"
-					placeholder="<?php echo !empty($max_label) ? $max_label : 'Max'; ?>" min="<?php echo $option_min['label']; ?>"
-					max="<?php echo $option_max['label']; ?>" data-wcpt-actual-max="<?php echo $actual_max; ?>"
-					step="<?php echo $step; ?>">
+				<input type="number" class="wcpt-range-input-max" name="<?php echo esc_attr($max_input_field_name); ?>"
+					value="<?php echo esc_attr(wcpt_visitor_number($selected_max)); ?>"
+					placeholder="<?php echo esc_attr(wcpt_expand_owner_shortcodes(!empty($max_label) ? $max_label : 'Max')); ?>" min="<?php echo wcpt_esc_range_bound($option_min['label']); ?>"
+					max="<?php echo wcpt_esc_range_bound($option_max['label']); ?>" data-wcpt-actual-max="<?php echo wcpt_esc_range_bound($actual_max); ?>"
+					step="<?php echo esc_attr($step); ?>">
 				<span class="wcpt-range-submit-button" data-wcpt-nav-apply-immediately="true">
-					<?php echo !empty($go_label) ? $go_label : 'GO'; ?>
+					<?php echo wcpt_esc_label(!empty($go_label) ? $go_label : 'GO'); ?>
 				</span>
 			</div>
 			<?php if (!empty($range_slider_enabled)): ?>
 				<div class="wcpt-range-slider-wrapper">
-					<input type="range" class="wcpt-range-slider" min="<?php echo $option_min['label']; ?>"
-						max="<?php echo $option_max['label']; ?>" step="<?php echo $step; ?>"
-						value="<?php echo esc_attr($selected_min . ',' . $selected_max); ?>"
-						data-wcpt-initial-value="<?php echo esc_attr($selected_min . ',' . $selected_max); ?>" />
+					<input type="range" class="wcpt-range-slider" min="<?php echo wcpt_esc_range_bound($option_min['label']); ?>"
+						max="<?php echo wcpt_esc_range_bound($option_max['label']); ?>" step="<?php echo esc_attr($step); ?>"
+						value="<?php echo esc_attr(wcpt_visitor_number($selected_min) . ',' . wcpt_visitor_number($selected_max)); ?>"
+						data-wcpt-initial-value="<?php echo esc_attr(wcpt_visitor_number($selected_min) . ',' . wcpt_visitor_number($selected_max)); ?>" />
 				</div>
 			<?php endif; ?>
 

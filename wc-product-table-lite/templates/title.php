@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) {
 	exit; // Exit if accessed directly.
 }
 
-$title = get_the_title($product->get_id());
+$title = wcpt_expand_owner_shortcodes(get_the_title($product->get_id()));
 
 if (empty($html_tag)) {
 	$html_tag = 'span';

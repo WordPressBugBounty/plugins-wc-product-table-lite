@@ -3,6 +3,9 @@ $wcpt_post_query = new WP_Query(
   array(
     'post_type' => 'wc_product_table',
     'posts_per_page' => -1,
+    'no_found_rows' => true,
+    'update_post_meta_cache' => false,
+    'update_post_term_cache' => false,
   )
 );
 
@@ -15,6 +18,7 @@ if ($wcpt_post_query->have_posts()) {
     $title = get_the_title() ? get_the_title() : '*No name*';
     echo '<option value="' . get_the_ID() . '">' . $title . '</option>';
   }
+  wp_reset_postdata();
 }
 global $wcpt_table_options;
 $wcpt_table_options = ob_get_clean();
@@ -65,9 +69,10 @@ function wcpt_custom_shortcode_textarea($condition_prop, $condition_val, $model_
         </div>
         <div style="margin-bottom: 10px;">
           <strong style="display:block; margin-bottom: 4px; color: rgba(0,0,0,.8);">Customize archive markup</strong>
-          Copy <code>plugins/wc-product-table-pro/pro/templates/archive_override/archive-product.php</code>
+          If you need to customize the archive markup, copy the following file to your theme:
+          <code>plugins/wc-product-table-pro/pro/templates/archive_override/archive-product.php</code>
           to <code>yourtheme/wc-product-table/archive-product.php</code>.
-          Keep <code>wcpt_archive_override()</code> where the table should print.
+          Then, keep <code>wcpt_archive_override()</code> where the table should print.
         </div>
         <div>
           <a href="https://wcproducttable.com/documentation/enable-archive-override" target="_blank">Archive

@@ -37,7 +37,7 @@
 
 <!-- plain text header -->
 <div class="wcpt-editor-row-option" wcpt-panel-condition="prop" wcpt-condition-prop="display_type"
-  wcpt-condition-val="!row">
+  wcpt-condition-val="dropdown">
   <label>
     <input type="checkbox" wcpt-model-key="plain_text_header">
     Show dropdown header as plain text

@@ -31,6 +31,8 @@ if (!$content) {
 	return;
 }
 
+$content = wcpt_expand_owner_shortcodes($content);
+
 // complete unclosed tags in $content
 if (
 	defined('LIBXML_DOTTED_VERSION') &&

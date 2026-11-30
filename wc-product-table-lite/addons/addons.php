@@ -49,4 +49,16 @@
         navigation and/or table columns.
       </span>
     </a>
+
+    <a href="https://pro.wcproducttable.com/downloads/addon-speed-boost-cache/" class="addon" target="_blank">
+      <img class="addon__thumb" src="<?php echo WCPT_PLUGIN_URL; ?>addons/images/speed-boost-cache.jpg"
+        alt="Global term relabel">
+      <span class="addon__name">
+        Speed boost cache </span>
+      <span class="addon__description">
+        Speed up your product tables by caching the table data. Greatly improve your shop UX for your customers by
+        providing fast
+        results.
+      </span>
+    </a>
   </div>

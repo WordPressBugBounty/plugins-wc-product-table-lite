@@ -53,6 +53,7 @@ function wcpt_deactivation_feedback_reasons()
     'missing_feature' => __('I couldn\'t find a feature I need', 'wc-product-table-pro'),
     'too_complicated' => __('The plugin is too complicated / hard to use', 'wc-product-table-pro'),
     'broken' => __('The plugin is broken or caused conflicts / errors', 'wc-product-table-pro'),
+    'slow_loading' => __('The table loads too slowly', 'wc-product-table-pro'),
     'better_plugin' => __('I found a better plugin', 'wc-product-table-pro'),
     'upgraded_pro' => __('I upgraded to the PRO version', 'wc-product-table-pro'),
     'other' => __('Other reason', 'wc-product-table-pro'),

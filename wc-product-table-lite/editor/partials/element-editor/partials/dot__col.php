@@ -1,3 +1,19 @@
+<!-- hide last -->
+<div class="wcpt-editor-row-option">
+  <label>
+    <input type="checkbox" wcpt-model-key="hide_last" />
+    Hide if last item in the row
+  </label>
+</div>
+
+<!-- hide first -->
+<div class="wcpt-editor-row-option">
+  <label>
+    <input type="checkbox" wcpt-model-key="hide_first" />
+    Hide if first item in the row
+  </label>
+</div>
+
 <div class="wcpt-editor-row-style-options wcpt-editor-row-option" wcpt-model-key="style">
 
   <div class="wcpt-wrapper wcpt-editor-row-option" wcpt-model-key="[id]:after">

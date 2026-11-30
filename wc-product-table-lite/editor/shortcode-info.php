@@ -949,6 +949,17 @@
     </tr>
     <tr>
       <td>
+        dynamic_hide_single_option_filters <br>
+        <?php wcpt_pro_badge(); ?>
+      </td>
+      <td>[product_table id="123" dynamic_hide_filters="true" dynamic_hide_single_option_filters="category, attribute,
+        tag, brand, taxonomy"] <br> When empty filter options are hidden, also hide a whole filter of a selected type
+        if only one option would still return results. Separate types with commas. Allowed types: category, attribute,
+        price, tag, availability, on_sale, custom_field, taxonomy, brand, favorite. Requires dynamic_hide_filters.
+      </td>
+    </tr>
+    <tr>
+      <td>
         dynamic_recount <br>
         dynamic_recount_max <br>
         <?php wcpt_pro_badge(); ?>

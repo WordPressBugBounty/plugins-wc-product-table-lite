@@ -44,7 +44,7 @@ if (!empty($enable_property_label)) {
   $property_label_html = '<div class="' . esc_attr(implode(' ', $label_classes)) . '">';
   $property_label_html .= $icon_html;
   if (!empty($text)) {
-    $property_label_html .= '<span class="wcpt-property-label-text">' . esc_html($text) . '</span>';
+    $property_label_html .= '<span class="wcpt-property-label-text">' . esc_html(wcpt_expand_owner_shortcodes($text)) . '</span>';
   }
   $property_label_html .= '</div>';
 }

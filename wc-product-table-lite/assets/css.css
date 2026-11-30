@@ -63,7 +63,8 @@
   --wcpt-list-row-background-color: #fff;
   --wcpt-list-row-border-width: 1px;
   --wcpt-list-row-border-color: #e7e7e7;
-  --wcpt-list-row-hover-border-color: #e7e7e7;
+  /* inherit = unset. A real color comes only from theme or table style. */
+  --wcpt-list-row-hover-border-color: inherit;
   --wcpt-list-row-border-radius: 4px;
   --wcpt-list-row-column-separator-width: 2px;
   --wcpt-list-row-column-separator-height: 90%;
@@ -78,7 +79,7 @@
   --wcpt-list-row-box-shadow-y-offset: 2px;
   --wcpt-list-row-box-shadow-blur: 2px;
   --wcpt-list-row-box-shadow-spread: 0px;
-  --wcpt-list-row-box-shadow-color: rgba(0, 0, 0, 0.05);
+  --wcpt-list-row-box-shadow-color: rgba(0, 0, 0, 0);
 
   /* element shadows */
   --wcpt-box-shadow-x-offset: 2px;
@@ -1188,6 +1189,10 @@ th.wcpt-heading i {
   width: 100%; /* list layout collapse on iphone */
 }
 
+.wcpt-cell-val > .wcpt-item-row:last-child {
+  margin-bottom: 0;
+}
+
 :is(.wcpt-cell-val > .wcpt-item-row) {
   white-space: var(--wcpt-column-cell-inner-rows-wrap, normal);
 }
@@ -1203,9 +1208,9 @@ th.wcpt-heading i {
   flex-wrap: wrap;
 }
 
-.wcpt .wcpt-item-row:last-child {
+/* .wcpt .wcpt-item-row:last-child {
   margin-bottom: 0;
-}
+} */
 
 :where(.wcpt-table .wcpt-item-row > *) {
   margin-right: 4px;
@@ -2953,6 +2958,11 @@ select.wcpt-qty-select:hover {
   font-size: 3px;
 }
 
+.wcpt-dot.wcpt-dot--hide-last:last-child,
+.wcpt-dot.wcpt-dot--hide-first:first-child {
+  display: none;
+}
+
 .wcpt-table th i {
   font-size: 1.3em;
   margin-right: 3px;
@@ -3325,6 +3335,10 @@ input.wcpt-search-input[type="search"]:focus::placeholder {
   cursor: pointer;
 }
 
+.wcpt-search:not(.wcpt-active) .wcpt-search-clear {
+  display: none;
+}
+
 .wcpt-search-clear-icon.wcpt-icon {
   position: absolute;
   top: 50%;
@@ -3662,26 +3676,21 @@ input.wcpt-search-input[type="search"]:focus::placeholder {
 }
 
 /*
- * Sort by: optional plain-text header. Same trigger and menu, without the
- * button background, border, and shadow.
+ * Optional plain-text header for dropdown filters. Same trigger and menu,
+ * without the button background, border, and shadow. Combobox keeps its chrome.
  */
 .wcpt-header
-  .wcpt-filter.wcpt-dropdown.wcpt-sort-by--plain-header
+  .wcpt-filter.wcpt-dropdown.wcpt-dropdown--plain-header:not(.wcpt-combobox)
   > .wcpt-filter-heading,
 .wcpt-header
-  .wcpt-filter.wcpt-dropdown.wcpt-sort-by--plain-header.wcpt-open
+  .wcpt-filter.wcpt-dropdown.wcpt-dropdown--plain-header.wcpt-open:not(
+    .wcpt-combobox
+  )
   > .wcpt-filter-heading,
 .wcpt-header
-  .wcpt-filter.wcpt-dropdown.wcpt-sort-by--plain-header:hover
-  > .wcpt-filter-heading,
-.wcpt-left-sidebar
-  .wcpt-filter.wcpt-combobox.wcpt-sort-by--plain-header
-  > .wcpt-filter-heading,
-.wcpt-left-sidebar
-  .wcpt-filter.wcpt-combobox.wcpt-sort-by--plain-header.wcpt-open
-  > .wcpt-filter-heading,
-.wcpt-left-sidebar
-  .wcpt-filter.wcpt-combobox.wcpt-sort-by--plain-header:hover
+  .wcpt-filter.wcpt-dropdown.wcpt-dropdown--plain-header:hover:not(
+    .wcpt-combobox
+  )
   > .wcpt-filter-heading {
   background: transparent;
   border-color: transparent;
@@ -3693,19 +3702,13 @@ input.wcpt-search-input[type="search"]:focus::placeholder {
   border-radius: 0;
 }
 
-.wcpt-filter.wcpt-sort-by--plain-header.wcpt-combobox {
-  min-width: 0;
-  width: max-content;
-  max-width: 100%;
-}
-
-.wcpt-dropdown.wcpt-sort-by--plain-header {
+.wcpt-dropdown.wcpt-dropdown--plain-header:not(.wcpt-combobox) {
   display: inline-flex;
 }
 
 @media (max-width: 749px) {
   .wcpt-header
-    .wcpt-dropdown.wcpt-sort-by--plain-header
+    .wcpt-dropdown.wcpt-dropdown--plain-header:not(.wcpt-combobox)
     > .wcpt-filter-heading
     > .wcpt-icon:last-child {
     position: static;
@@ -3971,8 +3974,7 @@ input.wcpt-search-input[type="search"]:focus::placeholder {
 .wcpt-combobox-label {
   display: block;
   font-weight: bold;
-  /* line-height: 1.3; */
-  padding: 0 2px;
+  padding: 0 2px 0;
 }
 
 .wcpt-filter.wcpt-combobox .wcpt-filter-heading {
@@ -4083,7 +4085,7 @@ input.wcpt-search-input[type="search"]:focus::placeholder {
   flex: 0 0 1px;
   width: 1px;
   align-self: stretch;
-  margin: 0 10px;
+  margin: 0 5px;
   background-color: var(--wcpt-border-color);
   opacity: 0.5;
 }
@@ -4119,6 +4121,30 @@ input.wcpt-search-input[type="search"]:focus::placeholder {
 .wcpt-filter.wcpt-options-as-buttons[class*="wcpt-option-columns-"]
   > .wcpt-hierarchy
   > .wcpt-show-all-option {
+  grid-column: 1 / -1;
+}
+
+.wcpt-show-more-hidden {
+  display: none;
+}
+
+/* Header buttons keep the link in the option flow. Sidebar lists and
+   dropdown menus give it the next full row. */
+.wcpt-filter-show-more {
+  display: inline;
+  flex: 0 1 auto;
+  width: auto;
+  margin: 0;
+  vertical-align: baseline;
+}
+
+.wcpt-left-sidebar .wcpt-filter-show-more,
+.wcpt-dropdown .wcpt-filter-show-more,
+.wcpt-nav-modal .wcpt-filter-show-more {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0;
   grid-column: 1 / -1;
 }
 
@@ -4215,7 +4241,7 @@ input.wcpt-search-input[type="search"]:focus::placeholder {
   gap: 8px;
 }
 
-/* hide checkbox / radio on button-styled options */
+/* hide checkbox / radio; the label stays clickable */
 .wcpt-filter.wcpt-hide-option-input
   .wcpt-option
   > label
@@ -4245,19 +4271,31 @@ input.wcpt-search-input[type="search"]:focus::placeholder {
 .wcpt-filter.wcpt-hide-option-input .wcpt-option > label,
 .wcpt-filter.wcpt-hide-option-input .wcpt-dropdown-option > label {
   position: relative;
+}
+
+.wcpt-filter.wcpt-hide-option-input.wcpt-options-as-buttons
+  .wcpt-option
+  > label,
+.wcpt-filter.wcpt-hide-option-input.wcpt-options-as-buttons
+  .wcpt-dropdown-option
+  > label {
   justify-content: center;
+}
+
+.wcpt-filter.wcpt-hide-option-input:not(.wcpt-options-as-buttons)
+  .wcpt-dropdown-option
+  > label.wcpt-active,
+.wcpt-filter.wcpt-hide-option-input:not(.wcpt-options-as-buttons)
+  .wcpt-option
+  > label.wcpt-active {
+  font-weight: 600;
 }
 
 .wcpt-filter.wcpt-options-as-buttons .wcpt-dropdown-option.wcpt-active,
 .wcpt-filter.wcpt-options-as-buttons .wcpt-option.wcpt-active,
-.wcpt-filter.wcpt-hide-option-input .wcpt-dropdown-option.wcpt-active,
-.wcpt-filter.wcpt-hide-option-input .wcpt-option.wcpt-active,
 .wcpt-filter.wcpt-options-as-buttons
   .wcpt-dropdown-option:has(> label.wcpt-active),
-.wcpt-filter.wcpt-options-as-buttons .wcpt-option:has(> label.wcpt-active),
-.wcpt-filter.wcpt-hide-option-input
-  .wcpt-dropdown-option:has(> label.wcpt-active),
-.wcpt-filter.wcpt-hide-option-input .wcpt-option:has(> label.wcpt-active) {
+.wcpt-filter.wcpt-options-as-buttons .wcpt-option:has(> label.wcpt-active) {
   border-color: var(--wcpt-border-color-hover);
   box-shadow: inset 0 0 0 1px var(--wcpt-border-color-hover);
 }
@@ -4975,6 +5013,26 @@ input.wcpt-search-input[type="search"]:focus::placeholder {
 }
 
 /* clear filters */
+.wcpt-clear-filters-chips {
+  display: contents;
+}
+
+.wcpt-clear-filters-wrapper--fast:not(.wcpt-clear-filters-wrapper--active) {
+  display: none !important;
+}
+
+/* A row that only holds that placeholder should not keep its margin. */
+.wcpt-filter-row:has(
+    > .wcpt-filter-column:only-child
+      > .wcpt-item-row:only-child
+      > .wcpt-clear-filters-wrapper--fast:only-child
+  ):not(:has(.wcpt-clear-filters-wrapper--active)),
+.wcpt-item-row:has(> .wcpt-clear-filters-wrapper--fast:only-child):not(
+    :has(.wcpt-clear-filters-wrapper--active)
+  ) {
+  display: none !important;
+}
+
 .wcpt-clear-filters-wrapper {
   display: flex;
   flex-direction: row;
@@ -7576,8 +7634,8 @@ input.wcpt-nm-input {
 .wcpt-lazy-load-animation:after {
   content: " ";
   display: block;
-  width: 64px;
-  height: 64px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   border: 5px solid #655d5d;
   border-color: rgba(0, 0, 0, 0.25) transparent rgba(0, 0, 0, 0.25) transparent;
@@ -9353,6 +9411,13 @@ select.wcpt-global-search__category-selector {
   display: inline-block;
 }
 
+.wcpt-radio-op-selected__heading-append .wcpt-item-row,
+.wcpt-combobox-selection .wcpt-item-row {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
 .wcpt-radio-op-selected[data-wcpt-heading_format__op_selected="only_heading"]
   .wcpt-filter-heading
   .wcpt-dropdown-label
@@ -9740,6 +9805,11 @@ input[type="search"].wcpt-search-filter-options:hover {
   border-color: var(--wcpt-border-color-hover);
 }
 
+.wcpt .wcpt-csv-download.wcpt-loading,
+.wcpt .wcpt-csv-download.wcpt-loading * {
+  cursor: progress;
+}
+
 .wcpt-csv-download svg {
   vertical-align: top;
 }
@@ -9929,6 +9999,7 @@ input[type="search"].wcpt-search-filter-options:hover {
       flex-wrap: wrap;
       gap: 10px;
       justify-content: var(--wcpt-nav-header-responsive-alignment);
+      align-items: center;
     }
 
     .wcpt-navigation-wrapper > .wcpt-navigation,
@@ -10008,35 +10079,18 @@ input[type="search"].wcpt-search-filter-options:hover {
   align-self: center;
 }
 
-.wcpt .wcpt-reveal-sidebar .wcpt-active-count--reveal-sidebar {
-  display: inline-block;
-  flex: 0 0 auto;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-sizing: border-box !important;
-  white-space: nowrap;
-  font-weight: inherit;
-  line-height: inherit;
-  vertical-align: baseline;
-}
-
-.wcpt .wcpt-reveal-sidebar .wcpt-active-count--reveal-sidebar::before {
-  content: "(";
-}
-
-.wcpt .wcpt-reveal-sidebar .wcpt-active-count--reveal-sidebar::after {
-  content: ")";
-}
-
-.wcpt .wcpt-reveal-sidebar .wcpt-active-count--zero {
-  opacity: 0.5;
-}
-
 .wcpt-reveal-sidebar:hover {
   border-color: var(--wcpt-border-color-hover);
+}
+
+.wcpt .wcpt-reveal-sidebar.wcpt-reveal-sidebar--plain-header,
+.wcpt .wcpt-reveal-sidebar.wcpt-reveal-sidebar--plain-header:hover {
+  background: transparent;
+  border-color: transparent;
+  border-width: 0;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
 }
 
 .wcpt-reveal-sidebar--unavailable {
@@ -10182,6 +10236,17 @@ input[type="search"].wcpt-search-filter-options:hover {
     border-bottom: none !important;
   }
 
+  :is(.wcpt-row, .wcpt-heading-row) {
+    --wcpt-list-row-border-color-active: var(--wcpt-list-row-border-color);
+  }
+
+  :is(.wcpt-row, .wcpt-heading-row):hover {
+    --wcpt-list-row-border-color-active: var(
+      --wcpt-list-row-hover-border-color,
+      var(--wcpt-list-row-border-color)
+    );
+  }
+
   .wcpt-row > td,
   .wcpt-heading-row > th {
     border-top-right-radius: 0;
@@ -10189,9 +10254,9 @@ input[type="search"].wcpt-search-filter-options:hover {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
     border-top: var(--wcpt-list-row-border-width) solid
-      var(--wcpt-list-row-border-color) !important;
+      var(--wcpt-list-row-border-color-active) !important;
     border-bottom: var(--wcpt-list-row-border-width) solid
-      var(--wcpt-list-row-border-color) !important;
+      var(--wcpt-list-row-border-color-active) !important;
     position: relative;
     border-right: none;
     border-left: none;
@@ -10220,13 +10285,6 @@ input[type="search"].wcpt-search-filter-options:hover {
     right: auto;
   }
 
-  :is(.wcpt-row, .wcpt-heading-row):hover :is(td.wcpt-cell, th.wcpt-heading) {
-    border-color: var(
-      --wcpt-list-row-hover-border-color,
-      var(--wcpt-list-row-border-color)
-    ) !important;
-  }
-
   .wcpt-row {
     border-radius: var(--wcpt-list-row-border-radius);
   }
@@ -10238,7 +10296,7 @@ input[type="search"].wcpt-search-filter-options:hover {
     border-bottom-left-radius: var(--wcpt-list-row-border-radius);
     padding-left: 15px;
     border-left: var(--wcpt-list-row-border-width) solid
-      var(--wcpt-list-row-border-color) !important;
+      var(--wcpt-list-row-border-color-active) !important;
   }
 
   .wcpt-row > td:last-child,
@@ -10247,7 +10305,26 @@ input[type="search"].wcpt-search-filter-options:hover {
     border-bottom-right-radius: var(--wcpt-list-row-border-radius);
     padding-right: 15px;
     border-right: var(--wcpt-list-row-border-width) solid
-      var(--wcpt-list-row-border-color) !important;
+      var(--wcpt-list-row-border-color-active) !important;
+  }
+
+  /* Stacking hides the real last cell, which is where the card's right
+     edge lives. Close the card on the last cell that is still visible. */
+  .wcpt-row > td:not(.wcpt-stack--hide):not(:has(~ td:not(.wcpt-stack--hide))),
+  .wcpt-heading-row
+    > th:not(.wcpt-stack--hide):not(:has(~ th:not(.wcpt-stack--hide))) {
+    border-top-right-radius: var(--wcpt-list-row-border-radius);
+    border-bottom-right-radius: var(--wcpt-list-row-border-radius);
+    padding-right: 15px;
+    border-right: var(--wcpt-list-row-border-width) solid
+      var(--wcpt-list-row-border-color-active) !important;
+  }
+
+  .wcpt-row
+    > td:not(.wcpt-stack--hide):not(:has(~ td:not(.wcpt-stack--hide))):after,
+  .wcpt-heading-row
+    > th:not(.wcpt-stack--hide):not(:has(~ th:not(.wcpt-stack--hide))):after {
+    display: none !important;
   }
 
   :is(.wcpt-row, .wcpt-heading-row) {
@@ -10552,14 +10629,38 @@ input[type="search"].wcpt-search-filter-options:hover {
   margin-bottom: 0;
 }
 
-/* stick separator */
+/* stick separator
+   The gap is padding, not margin. Navigation rows zero the margin of every
+   child, so a margin-based gap never shows there. The bar itself is drawn
+   on ::before so the padding stays clear and the ends stay rounded. */
 .wcpt-stick-separator {
-  height: var(--wcpt-stick-separator-height, 1em);
+  box-sizing: content-box;
+  display: inline-block;
+  position: relative;
   width: var(--wcpt-stick-separator-width, 2px);
-  background-color: var(--wcpt-stick-separator-background-color);
-  margin-left: calc(var(--wcpt-stick-separator-gap, 8px) - 4px);
-  margin-right: var(--wcpt-stick-separator-gap, 8px);
+  height: var(--wcpt-stick-separator-height, 1em);
+  padding: 0 var(--wcpt-stick-separator-gap, 8px);
+  margin: 0;
+  background: none;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+
+.wcpt-stick-separator::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--wcpt-stick-separator-gap, 8px);
+  right: var(--wcpt-stick-separator-gap, 8px);
+  background: var(--wcpt-stick-separator-background-color);
   border-radius: 10px;
+}
+
+/* Table cells give the previous item 4px of right margin. Shift the stick
+   back by that amount so both sides still match the gap setting. */
+.wcpt-table .wcpt-stick-separator {
+  margin-left: -4px;
 }
 
 .wcpt-stick-separator:has(+ .wcpt-stick-separator),
@@ -10567,6 +10668,43 @@ input[type="search"].wcpt-search-filter-options:hover {
 .wcpt-stick-separator.wcpt-stick-separator--hide-first:first-child,
 .wcpt-stick-separator + .wcpt-stick-separator {
   display: none;
+}
+
+/* Phone nav: keep dropdown heading buttons, drop the navigation stick. */
+@media (max-width: 749px) {
+  .wcpt-navigation .wcpt-stick-separator {
+    display: none;
+  }
+
+  .wcpt-navigation.wcpt-header
+    .wcpt-filter.wcpt-dropdown.wcpt-dropdown--plain-header:not(.wcpt-combobox)
+    > .wcpt-filter-heading,
+  .wcpt-navigation.wcpt-header
+    .wcpt-filter.wcpt-dropdown.wcpt-dropdown--plain-header.wcpt-open:not(
+      .wcpt-combobox
+    )
+    > .wcpt-filter-heading,
+  .wcpt-navigation.wcpt-header
+    .wcpt-filter.wcpt-dropdown.wcpt-dropdown--plain-header:hover:not(
+      .wcpt-combobox
+    )
+    > .wcpt-filter-heading {
+    background: var(--wcpt-filter-background-color);
+    border: var(--wcpt-border-width) solid var(--wcpt-border-color);
+    box-shadow: var(--wcpt-box-shadow);
+    border-radius: var(--wcpt-border-radius);
+    padding: 4px 25px 4px 10px;
+    width: auto;
+  }
+
+  .wcpt-navigation.wcpt-header
+    .wcpt-dropdown.wcpt-dropdown--plain-header:not(.wcpt-combobox)
+    > .wcpt-filter-heading
+    > .wcpt-icon:last-child {
+    position: absolute;
+    right: 6px;
+    top: calc(50% - 8px);
+  }
 }
 
 /* child row */

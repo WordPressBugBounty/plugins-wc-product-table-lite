@@ -54,7 +54,7 @@
     <!-- gap -->
     <div class="wcpt-editor-row-option">
       <label>Gap</label>
-      <input type="text" wcpt-model-key="--wcpt-stick-separator-gap" placeholder="8px">
+      <input type="text" wcpt-model-key="--wcpt-stick-separator-gap">
       </input>
     </div>
 

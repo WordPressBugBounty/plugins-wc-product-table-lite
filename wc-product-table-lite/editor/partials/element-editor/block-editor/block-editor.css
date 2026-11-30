@@ -453,6 +453,17 @@ input.wcpt-block-editor-element-type-list__search__input {
   border-radius: 5px;
 }
 
+.wcpt-block-editor-column-heading {
+  width: 100%;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
 .wcpt-block-editor-column--disabled {
   background: #f9f9f9;
 }

@@ -5,5 +5,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if( $custom_field ){
   $src = get_post_meta( $product->get_id(), $custom_field, true );
-  echo '[audio src="'. $src .'"]';
+  echo wcpt_expand_owner_shortcodes('[audio src="' . esc_url($src) . '"]');
 }

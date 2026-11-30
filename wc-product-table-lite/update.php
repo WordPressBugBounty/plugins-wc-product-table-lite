@@ -778,22 +778,42 @@ function wcpt_get_col_elms_ref($types, &$data)
   }
 
   foreach ($data['columns'] as &$device) {
-    if (empty($device)) {
+    if (empty($device) || !is_array($device)) {
       continue;
     }
 
     foreach ($device as &$column) {
+      // Legacy tables store columns as a flat list of fields, not
+      // device → column → cell.template. Skip anything that is not that shape.
+      if (
+        !is_array($column) ||
+        empty($column['cell']) ||
+        !is_array($column['cell']) ||
+        empty($column['cell']['template']) ||
+        !is_array($column['cell']['template'])
+      ) {
+        continue;
+      }
+
       foreach ($column['cell']['template'] as &$template_row) {
+        if (empty($template_row['elements']) || !is_array($template_row['elements'])) {
+          continue;
+        }
+
         foreach ($template_row['elements'] as &$element) {
-          if (!in_array($element['type'], $types)) {
+          if (!is_array($element) || empty($element['type']) || !in_array($element['type'], $types)) {
             continue;
           }
 
           $elements[] =& $element;
         }
+        unset($element);
       }
+      unset($template_row);
     }
+    unset($column);
   }
+  unset($device);
 
   return $elements;
 }

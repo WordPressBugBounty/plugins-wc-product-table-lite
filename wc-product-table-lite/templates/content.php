@@ -28,6 +28,8 @@ if (!empty($shortcode_action)) {
 		$content = strip_shortcodes($content);
 
 	}
+} else {
+	$content = wcpt_expand_owner_shortcodes($content);
 }
 
 // this code is common between the 'Short description' and 'Content' elements

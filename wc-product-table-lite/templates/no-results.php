@@ -83,6 +83,8 @@ if(
 	}
 }
 
+$string = wcpt_expand_owner_shortcodes($string);
+
 if ( ! $allow_html && $string !== '' ) {
 	$string = esc_html( $string );
 }

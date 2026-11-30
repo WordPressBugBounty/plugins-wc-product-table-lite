@@ -4,7 +4,7 @@ Tags: woocommerce product table, product table for woocommerce, wc product table
 Requires at least: 6.0
 Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 5.7.8
+Stable tag: 5.8.2
 License: GPLv2
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html
 
@@ -159,6 +159,30 @@ Please report security bugs found in the source code of the WooCommerce Product 
 8. WooCommerce Electronics Store Custom Grid Layout Example
 
 == Changelog ==
+
+= 5.8.2 (29th November '26) =
+
+Added
+* Compatibilty with new 'Speed Boost Cache' addon [PRO]
+* Option to hide filter with only one available option with dynamic / adaptive filtering [PRO]
+
+Improved
+* Several UX improvements in the editor and the frontend tables
+* Dynamic / adaptive filtering account for "AND" relationship between terms [PRO]
+
+Fixed
+* Password protected products will be left out (CVE credit: Respect)
+* Security vulnerability resolved
+
+= 5.8.0 (8th November '26) =
+
+Added
+* New 'Stick separator' element added in navigation
+* New 'Range filter' element added in navigation [PRO]
+
+Improved
+* Several minor improvements across the table editor UI for better UX
+* Add to cart from checkbox gets size and color options [PRO]
 
 = 5.7.8 (29th October '26) =
 

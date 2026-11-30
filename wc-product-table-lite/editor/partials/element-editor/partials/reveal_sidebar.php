@@ -4,6 +4,14 @@
 </div>
 
 <div class="wcpt-editor-row-option">
+  <label>
+    <input type="checkbox" wcpt-model-key="plain_text_header">
+    Show heading as plain text
+    <small>Removes the button background, border, and shadow. The sidebar still opens the same way.</small>
+  </label>
+</div>
+
+<div class="wcpt-editor-row-option">
   <label>HTML Class</label>
   <input type="text" wcpt-model-key="html_class">
 </div>

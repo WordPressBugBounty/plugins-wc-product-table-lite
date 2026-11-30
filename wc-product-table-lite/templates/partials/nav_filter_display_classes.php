@@ -19,6 +19,7 @@ $_wcpt_nav_display = wcpt_nav_filter_get_display_classes(array(
 	'html_class' => isset($html_class) ? $html_class : '',
 	'option_columns' => isset($option_columns) ? $option_columns : '1',
 	'hide_option_input' => !empty($hide_option_input),
+	'plain_text_header' => !empty($plain_text_header),
 	'heading_separate_line' => !empty($heading_separate_line),
 	'open_menu_on' => isset($open_menu_on) ? $open_menu_on : 'hover',
 	'extra_container_class' => isset($wcpt_nav_filter_extra_container_class) ? $wcpt_nav_filter_extra_container_class : '',

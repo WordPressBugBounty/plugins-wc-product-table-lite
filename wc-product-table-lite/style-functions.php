@@ -395,6 +395,7 @@ function wcpt_parse_columns_style()
 
       echo ' ' . esc_attr($wcpt_selector) . ' .wcpt-cell:nth-child(' . esc_attr($column_key + 1) . ') {';
 
+      $selector = $wcpt_selector . ' .wcpt-cell:nth-child(' . ($column_key + 1) . ')';
       foreach ($column['style'] as $prop => $val) {
         extract(
           apply_filters(
@@ -438,6 +439,48 @@ function wcpt_style_prop_val_filter($arr)
   return $arr;
 }
 
+// Checkbox size and color are stored as custom props and printed on the input.
+add_filter('wcpt_parse_style_2_data', 'wcpt_style__checkbox_size_color');
+function wcpt_style__checkbox_size_color($item)
+{
+  if (
+    empty($item['type']) ||
+    $item['type'] !== 'checkbox' ||
+    empty($item['style']['[id]']) ||
+    !is_array($item['style']['[id]'])
+  ) {
+    return $item;
+  }
+
+  $props = $item['style']['[id]'];
+  $target = '[id] .wcpt-cart-checkbox';
+
+  if (!isset($item['style'][$target]) || !is_array($item['style'][$target])) {
+    $item['style'][$target] = array();
+  }
+
+  if (!empty($props['--wcpt-cart-checkbox-size'])) {
+    $item['style'][$target]['width'] = $props['--wcpt-cart-checkbox-size'];
+    $item['style'][$target]['height'] = $props['--wcpt-cart-checkbox-size'];
+    unset($item['style']['[id]']['--wcpt-cart-checkbox-size']);
+  }
+
+  if (!empty($props['--wcpt-cart-checkbox-color'])) {
+    $item['style'][$target]['accent-color'] = $props['--wcpt-cart-checkbox-color'];
+    unset($item['style']['[id]']['--wcpt-cart-checkbox-color']);
+  }
+
+  if (empty($item['style'][$target])) {
+    unset($item['style'][$target]);
+  }
+
+  if (empty($item['style']['[id]'])) {
+    unset($item['style']['[id]']);
+  }
+
+  return $item;
+}
+
 // parse element and row style
 function wcpt_parse_style_2($item, $important = false)
 {
@@ -457,6 +500,10 @@ function wcpt_parse_style_2($item, $important = false)
   ) {
     $item['style']['[id]']['width'] = $item['style']['[id]']['max-width'];
     unset($item['style']['[id]']['max-width']);
+  }
+
+  if (!isset($item['id'])) {
+    return;
   }
 
   $id = '.wcpt-' . $item['id'];
@@ -1155,7 +1202,8 @@ function wcpt_style__filter_heading_hover($elm)
         'taxonomy_filter',
         'availability_filter',
         'on_sale_filter',
-        'rating_filter'
+        'rating_filter',
+        'range_filter'
       )
     ) &&
     !empty($elm['style']) &&

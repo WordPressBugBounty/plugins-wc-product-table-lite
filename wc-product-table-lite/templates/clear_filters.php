@@ -3,10 +3,22 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 // no relevant user filter set
+$wcpt_sbc_fast_shell = !empty($GLOBALS['wcpt_sbc_clear_filters_shell']);
+$table_id = isset($GLOBALS['wcpt_table_data']['id']) ? (string) $GLOBALS['wcpt_table_data']['id'] : '';
+$wcpt_clear_shell_args = array(
+	'html_class' => isset($html_class) ? $html_class : '',
+	'reset_label' => isset($reset_label) ? $reset_label : '',
+	'applied_label' => isset($applied_filters_label) ? $applied_filters_label : '',
+	'hide_clear_all' => !empty($hide_clear_all),
+	'filter_display' => isset($filter_display) ? $filter_display : '',
+	'border_and_padding' => !empty($border_and_padding),
+);
+
 if (empty($_GET)) {
-	return;
+	if (!$wcpt_sbc_fast_shell) {
+		return;
+	}
 } else {
-	$table_id = (string) $GLOBALS['wcpt_table_data']['id'];
 	$render = false;
 	// These GET suffixes are table state / non-clearable controls — they must not
 	// wake the clear-filters UI. Actual printing still only happens if chips exist.
@@ -47,7 +59,7 @@ if (empty($_GET)) {
 		}
 	}
 
-	if (!$render) {
+	if (!$render && !$wcpt_sbc_fast_shell) {
 		return;
 	}
 }
@@ -67,12 +79,13 @@ if (empty($GLOBALS['wcpt_nav_later_flag'])) {
 	return;
 }
 
-if (empty($GLOBALS['wcpt_user_filters'])) {
-	return;
-}
-
-// skip if only sorting
-if (count($GLOBALS['wcpt_user_filters']) == 1 && $GLOBALS['wcpt_user_filters'][0]['filter'] == 'orderby') {
+if (
+	empty($GLOBALS['wcpt_user_filters']) ||
+	(count($GLOBALS['wcpt_user_filters']) == 1 && $GLOBALS['wcpt_user_filters'][0]['filter'] == 'orderby')
+) {
+	if ($wcpt_sbc_fast_shell) {
+		wcpt_print_fast_clear_filters_shell($wcpt_clear_shell_args);
+	}
 	return;
 }
 
@@ -185,5 +198,7 @@ if ($markup) {
 		<?php endif; ?>
 	</div>
 	<?php
+} elseif ($wcpt_sbc_fast_shell) {
+	wcpt_print_fast_clear_filters_shell($wcpt_clear_shell_args);
 }
 ?>

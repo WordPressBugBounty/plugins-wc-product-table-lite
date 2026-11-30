@@ -103,7 +103,7 @@ if (
 
 		<!-- input -->
 		<input class="wcpt-search-input" type="search" name="<?php echo esc_attr($param); ?>"
-			data-wcpt-value="<?php echo wcpt_esc_visitor_attr($keyword); ?>" placeholder="<?php echo esc_attr(do_shortcode($placeholder)); ?>"
+			data-wcpt-value="<?php echo wcpt_esc_visitor_attr($keyword); ?>" placeholder="<?php echo esc_attr(wcpt_expand_owner_shortcodes($placeholder)); ?>"
 			value="<?php echo wcpt_esc_visitor_attr($keyword); ?>" autocomplete="off" spellcheck="false" />
 
 		<!-- submit -->
@@ -111,12 +111,10 @@ if (
 			<?php wcpt_icon('search', 'wcpt-search-submit-icon'); ?>
 		</span>
 
-		<!-- clear -->
-		<?php if (!empty($keyword)) { ?>
-			<span href="javascript:void(0)" class="wcpt-search-clear">
-				<?php wcpt_icon('x', 'wcpt-search-clear-icon'); ?>
-			</span>
-		<?php } ?>
+        <!-- clear -->
+		<span class="wcpt-search-clear">
+			<?php wcpt_icon('x', 'wcpt-search-clear-icon'); ?>
+		</span>
 
 	</div>
 </div>

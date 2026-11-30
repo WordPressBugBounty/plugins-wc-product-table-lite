@@ -16,6 +16,7 @@
 
 <?php
 $wcpt_nav_filter_display_heading_separate_line = true;
+$wcpt_nav_filter_show_more = true;
 require('nav_filter_display_type.php');
 ?>
 

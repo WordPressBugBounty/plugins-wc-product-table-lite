@@ -288,7 +288,8 @@ if (
 
 ?>
 <div class="<?php echo $container_html_class; ?>" data-wcpt-filter="category" data-wcpt-taxonomy="product_cat"
-	data-wcpt-heading_format__op_selected="<?php echo $heading_format__op_selected; ?>" <?php echo $search_placeholder_attr; ?>>
+	data-wcpt-heading_format__op_selected="<?php echo $heading_format__op_selected; ?>"
+	data-wcpt-operator="<?php echo esc_attr(!empty($operator) ? $operator : 'IN'); ?>" <?php echo $search_placeholder_attr; ?>>
 
 	<?php require WCPT_PLUGIN_PATH . 'templates/partials/nav_filter_combobox_label.php'; ?>
 	<div class="wcpt-filter-heading">
@@ -326,7 +327,14 @@ if (
 	</div>
 
 	<!-- options menu -->
-	<div class="wcpt-hierarchy <?php echo $options_container_html_class; ?>">
+	<div class="wcpt-hierarchy <?php echo $options_container_html_class; ?>" <?php echo wcpt_nav_filter_show_more_attrs(array(
+		'enabled' => !empty($show_more_enabled),
+		'count' => isset($show_more_count) ? $show_more_count : 7,
+		'more_label' => isset($show_more_label) ? $show_more_label : '',
+		'less_label' => isset($show_less_label) ? $show_less_label : '',
+		'display_type' => isset($display_type) ? $display_type : '',
+		'position' => isset($position) ? $position : '',
+	)); ?>>
 
 		<?php
 		// "Show all" option - when only one option is allowed to be selected

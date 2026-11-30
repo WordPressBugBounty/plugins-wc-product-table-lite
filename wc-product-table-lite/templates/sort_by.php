@@ -66,9 +66,13 @@ if (!empty($table_data['query']['orderby'])) {
 }
 
 // ensure drop down options
-if (empty($dropdown_options)) {
+if (empty($dropdown_options) || !is_array($dropdown_options)) {
   $dropdown_options = json_decode('[{"orderby":"popularity","order":"DESC","meta_key":"","label":"Sort by Popularity"},{"orderby":"rating","order":"DESC","meta_key":"","label":"Sort by Rating"},{"orderby":"price","order":"ASC","meta_key":"","label":"Sort by Price low to high"},{"orderby":"price-desc","order":"DESC","meta_key":"","label":"Sort by Price high to low"},{"orderby":"date","order":"DESC","meta_key":"","label":"Sort by Newness"},{"orderby":"title","order":"ASC","meta_key":"","label":"Sort by Name A - Z"},{"orderby":"title","order":"DESC","meta_key":"","label":"Sort by Name Z - A"}]', true);
 }
+
+$dropdown_options = array_values(array_filter($dropdown_options, function ($option) {
+  return is_array($option) && !empty($option['orderby']);
+}));
 
 // maybe add search relevance option
 $relevance_option = wcpt_maybe_apply_sortby_relevance();
@@ -388,16 +392,11 @@ if ($sort_is_non_default) {
   $container_html_class .= ' wcpt-filter--active';
 }
 
-if (
-  !empty($plain_text_header) &&
-  wcpt_nav_filter_display_is_menu($display_type)
-) {
-  $container_html_class .= ' wcpt-sort-by--plain-header';
-}
-
 ?>
+<!-- wcpt-nav-part:sort_by -->
 <div class="<?php echo esc_attr($container_html_class); ?>" data-wcpt-filter="sort_by" <?php
    if (
+     !empty($position) &&
      $position == 'header' &&
      wcpt_nav_filter_display_is_menu($display_type)
    ) {
@@ -412,6 +411,9 @@ if (
     $selected_label = '';
     $selected_label_from_request = false;
     foreach ($dropdown_options as $option_index => $option) {
+      if (!is_array($option) || empty($option['orderby'])) {
+        continue;
+      }
 
       if ($selected_index == $option_index) {
         $checked = ' checked="checked" ';
@@ -429,7 +431,12 @@ if (
       <div class="<?php echo esc_attr($single_option_container_html_class); ?>">
         <label class="<?php echo esc_attr($active . (($default_index === $option_index) ? ' wcpt-default-option' : '')); ?>">
           <input type="radio" name="<?php echo esc_attr($field_name_orderby); ?>" <?php echo $checked; ?>
-            value="<?php echo esc_attr($value); ?>" class="wcpt-filter-radio"><span>
+            value="<?php echo esc_attr($value); ?>" class="wcpt-filter-radio"
+            data-wcpt-orderby="<?php echo esc_attr(isset($option['orderby']) ? $option['orderby'] : ''); ?>"
+            data-wcpt-order="<?php echo esc_attr(isset($option['order']) ? $option['order'] : ''); ?>"
+            data-wcpt-meta-key="<?php echo esc_attr(isset($option['meta_key']) ? $option['meta_key'] : ''); ?>"
+            data-wcpt-orderby-attribute="<?php echo esc_attr(isset($option['orderby_attribute']) ? $option['orderby_attribute'] : ''); ?>"
+            data-wcpt-orderby-taxonomy="<?php echo esc_attr(isset($option['orderby_taxonomy']) ? $option['orderby_taxonomy'] : ''); ?>"><span>
             <?php echo wcpt_esc_nav_label($option['label'], !empty($option['label_from_request'])); ?>
           </span>
         </label>
@@ -458,13 +465,13 @@ if (
   ?>
   <div class="wcpt-filter-heading">
     <!-- icon (not used for combobox — trigger already has chevron) -->
-    <?php if (!empty($enable_icon) && $display_type !== 'combobox' && $position == 'header'): ?>
+    <?php if (!empty($enable_icon) && $display_type !== 'combobox' && !empty($position) && $position == 'header'): ?>
       <?php wcpt_icon('arrows-up-down'); ?>
     <?php endif; ?>
     <!-- label -->
     <span class="<?php echo esc_attr($heading_html_class); ?>">
       <!-- icon -->
-      <?php if (!empty($enable_icon) && $display_type !== 'combobox' && $position !== 'header'): ?>
+      <?php if (!empty($enable_icon) && $display_type !== 'combobox' && (empty($position) || $position !== 'header')): ?>
         <?php wcpt_icon('arrows-up-down'); ?>
       <?php endif; ?>
       <?php
@@ -474,7 +481,7 @@ if (
         if ($selected_label) {
           echo '<span class="wcpt-combobox-selection">' . wcpt_esc_nav_label($selected_label, $selected_label_from_request) . '</span>';
         }
-      } elseif (wcpt_nav_filter_display_is_menu($display_type) && $position == 'header') {
+      } elseif (wcpt_nav_filter_display_is_menu($display_type) && !empty($position) && $position == 'header') {
         echo '<span>' . wcpt_esc_nav_label($selected_label, $selected_label_from_request) . '</span>';
       } else {
         echo '<span>' . $heading . '</span>';
@@ -487,3 +494,4 @@ if (
   <?php echo $dropdown_menu; ?>
 
 </div>
+<!-- /wcpt-nav-part:sort_by -->

@@ -2,6 +2,8 @@
 if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly
 }
+
+require_once __DIR__ . '/settings-partials/missing-addons.php';
 ?>
 
 <div class="wcpt-editor-clear"></div>

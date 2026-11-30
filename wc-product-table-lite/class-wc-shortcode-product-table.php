@@ -132,7 +132,8 @@ class WC_Shortcode_Product_Table extends WC_Shortcode_Products
 			!wp_doing_ajax() &&
 			!empty($data['query']) &&
 			!empty($data['query']['sc_attrs']) &&
-			!empty($data['query']['sc_attrs']['lazy_load'])
+			!empty($data['query']['sc_attrs']['lazy_load']) &&
+			!apply_filters('wcpt_skip_lazy_load', false)
 		) {
 			ob_start();
 			include($tpl . 'lazy-load.php');
@@ -173,6 +174,8 @@ class WC_Shortcode_Product_Table extends WC_Shortcode_Products
 		if ($lazy_load_mkp = $this->lazy_load()) {
 			return $lazy_load_mkp; // ... done
 		}
+
+		do_action('wcpt_product_loop_start', $this);
 
 		ob_start(); // for entire shortcode content
 
@@ -334,11 +337,31 @@ class WC_Shortcode_Product_Table extends WC_Shortcode_Products
 		// Always parse navigation when filters may be in the request — filter
 		// templates apply $_GET into $wcpt_user_filters as a side effect of render.
 		// Paginate-only used to skip this and silently dropped all active filters.
-		if (
-			!$this->only_loop &&
-			(!$this->disable_nav || $paginate_only)
-		) {
-			$nav = wcpt_parse_navigation();
+		// A cached nav restores those filters and skips the parse.
+		$nav = null;
+		$nav_from_cache = false;
+		$styles_before_nav = array();
+		$parse_nav = !$this->only_loop && (!$this->disable_nav || $paginate_only);
+
+		if ($parse_nav) {
+			$cached_nav = apply_filters('wcpt_cached_navigation', null, $this);
+
+			if (is_array($cached_nav) && isset($cached_nav['html']) && is_string($cached_nav['html']) && $cached_nav['html'] !== '') {
+				$nav = $cached_nav['html'];
+				$nav_from_cache = true;
+				if (!empty($cached_nav['columns_open'])) {
+					$GLOBALS['wcpt_nav_columns_open'] = true;
+				}
+			} elseif (is_string($cached_nav) && $cached_nav !== '') {
+				$nav = $cached_nav;
+				$nav_from_cache = true;
+				$GLOBALS['wcpt_nav_columns_open'] = true;
+			} else {
+				$styles_before_nav = !empty($GLOBALS['wcpt_table_data']['style_items']) && is_array($GLOBALS['wcpt_table_data']['style_items'])
+					? $GLOBALS['wcpt_table_data']['style_items']
+					: array();
+				$nav = wcpt_parse_navigation();
+			}
 		}
 
 		// Nav templates may mutate $wcpt_user_filters; let integrations adjust
@@ -354,35 +377,58 @@ class WC_Shortcode_Product_Table extends WC_Shortcode_Products
 			return json_encode($this->get_products());
 		}
 
-		// search - rely on main query only on full page loads (not AJAX).
-		// During AJAX the `s` param makes is_search() true but the main query
-		// does not include plugin search results (e.g. Advanced Woo Search).
-		if (is_search() && !wp_doing_ajax()) {
-			$products = $GLOBALS['wp_query'];
-			if (!$products->found_posts) {
-				do_action('woocommerce_no_products_found');
-				return '';
+		// A freshly parsed nav still needs the product query so dynamic counts can
+		// be written into the HTML before it is stored. A nav cache hit may also
+		// reuse the table body and skip that query.
+		$cached_body = false;
+		$can_use_body_cache = apply_filters(
+			'wcpt_can_use_product_loop_cache',
+			$nav_from_cache || !$parse_nav || !is_string($nav) || $nav === '',
+			$this
+		);
+		if ($can_use_body_cache) {
+			$cached_body = apply_filters('wcpt_product_loop_cache_get', false, $this);
+		}
+		$body_from_cache = is_array($cached_body) && isset($cached_body['markup']) && is_string($cached_body['markup']);
+
+		if (!$body_from_cache) {
+			// search - rely on main query only on full page loads (not AJAX).
+			// During AJAX the `s` param makes is_search() true but the main query
+			// does not include plugin search results (e.g. Advanced Woo Search).
+			if (is_search() && !wp_doing_ajax()) {
+				$products = $GLOBALS['wp_query'];
+				if (!$products->found_posts) {
+					do_action('woocommerce_no_products_found');
+					return '';
+				}
 			}
+
+			// inherit from main query
+			if ($this->only_loop) {
+				$products = $GLOBALS['wp_query'];
+				if (!empty($products->posts)) {
+					$products->posts = array_values(array_filter($products->posts, function ($post) {
+						return empty($post->post_password);
+					}));
+					$products->post_count = count($products->posts);
+					$products->rewind_posts();
+				}
+
+				// product variation query
+			} else if (
+				!empty($data['query']['sc_attrs']['product_variations']) &&
+				function_exists('wcpt_product_variations_query')
+			) {
+				$products = wcpt_product_variations_query($this->query_args);
+
+				// regular query
+			} else {
+				$products = $this->get_products();
+
+			}
+
+			$GLOBALS['wcpt_products'] = $products;
 		}
-
-		// inherit from main query
-		if ($this->only_loop) {
-			$products = $GLOBALS['wp_query'];
-
-			// product variation query
-		} else if (
-			!empty($data['query']['sc_attrs']['product_variations']) &&
-			function_exists('wcpt_product_variations_query')
-		) {
-			$products = wcpt_product_variations_query($this->query_args);
-
-			// regular query
-		} else {
-			$products = $this->get_products();
-
-		}
-
-		$GLOBALS['wcpt_products'] = $products;
 
 		if (
 			function_exists('wc_print_notices') &&
@@ -393,18 +439,32 @@ class WC_Shortcode_Product_Table extends WC_Shortcode_Products
 
 		// begin container 
 		include($tpl . 'container-open.php');
+		$wcpt_container_attributes = function_exists('wcpt_get_container_attributes') ? wcpt_get_container_attributes() : '';
 
 		wcpt_print_styles();
 
 		do_action('wcpt_before_loop', $this->attributes);
+
+		if (!$nav_from_cache && is_string($nav) && $nav !== '') {
+			$nav = $this->finalize_parsed_navigation($nav, $styles_before_nav);
+		}
+
+		// A cached nav still contains {{wcpt_pagination}}. The header template is
+		// what normally registers the replacement, and that template is skipped
+		// when the nav is reused for a page-size change.
+		if ($nav_from_cache && is_string($nav) && strpos($nav, '{{wcpt_pagination}}') !== false) {
+			add_filter('wcpt_markup', 'wcpt_pagination_markup__header', 100, 1);
+		}
 
 		// print navigation
 		if (
 			!$this->only_loop &&
 			!$this->disable_nav
 		) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo apply_filters('wcpt_navigation', $nav);
+			if (is_string($nav) && $nav !== '') {
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo wcpt_navigation_filter($nav);
+			}
 		} elseif (!$this->only_loop && $paginate_only) {
 			// Nav was parsed above so filters apply, but chrome is omitted from the
 			// response. Keep the column wrappers so table/pagination still land in
@@ -412,7 +472,11 @@ class WC_Shortcode_Product_Table extends WC_Shortcode_Products
 			echo '<div class="wcpt-navigation-wrapper"><div class="wcpt-nav-main">';
 		}
 
-		if ($cache = $this->get_cache()) {
+		if ($body_from_cache) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo apply_filters('wcpt_product_loop_cache_serve', $cached_body['markup'], $cached_body, $this);
+
+		} else if ($cache = $this->get_cache()) {
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo $cache;
 
@@ -592,6 +656,13 @@ class WC_Shortcode_Product_Table extends WC_Shortcode_Products
 			echo $markup; // product table markup
 
 			$this->set_cache($markup);
+
+			do_action('wcpt_product_loop_cache_set', array(
+				'markup' => $markup,
+				'container_attributes' => $wcpt_container_attributes,
+				'result_count' => function_exists('wcpt_get_result_count_context') ? wcpt_get_result_count_context() : array(),
+				'pagination_markup' => isset($GLOBALS['wcpt_pagination_markup']) && is_string($GLOBALS['wcpt_pagination_markup']) ? $GLOBALS['wcpt_pagination_markup'] : '',
+			), $this);
 		}
 
 		wcpt_close_navigation_columns();
@@ -622,8 +693,32 @@ class WC_Shortcode_Product_Table extends WC_Shortcode_Products
 			<?php
 		}
 
-		return ob_get_clean();
+		$markup = ob_get_clean();
 
+		$GLOBALS['wcpt_user_filters'] = array();
+
+		return $markup;
+
+	}
+
+	/**
+	 * Run navigation filters that bake dynamic counts, then let a cache store
+	 * the HTML while result-count placeholders are still intact.
+	 */
+	protected function finalize_parsed_navigation($nav, $styles_before)
+	{
+		$nav = apply_filters('wcpt_navigation', $nav);
+
+		$styles_after = !empty($GLOBALS['wcpt_table_data']['style_items']) && is_array($GLOBALS['wcpt_table_data']['style_items'])
+			? $GLOBALS['wcpt_table_data']['style_items']
+			: array();
+
+		do_action('wcpt_navigation_ready', $nav, isset($GLOBALS['wcpt_user_filters']) ? $GLOBALS['wcpt_user_filters'] : array(), array(
+			'columns_open' => !empty($GLOBALS['wcpt_nav_columns_open']),
+			'style_items' => array_diff_key($styles_after, is_array($styles_before) ? $styles_before : array()),
+		));
+
+		return $nav;
 	}
 
 	public function parse_query_args()
@@ -839,6 +934,72 @@ class WC_Shortcode_Product_Table extends WC_Shortcode_Products
 
 					}
 
+				}
+
+				// range filter — custom field meta, or numeric attribute terms
+				if ($filter_info['filter'] == 'range') {
+					$range_min = isset($filter_info['min']) ? $filter_info['min'] : '';
+					$range_max = isset($filter_info['max']) ? $filter_info['max'] : '';
+					$range_min_set = $range_min !== '' && $range_min !== null;
+					$range_max_set = $range_max !== '' && $range_max !== null;
+
+					if ($range_min_set || $range_max_set) {
+						if (!empty($filter_info['source']) && $filter_info['source'] === 'price') {
+							$current_min_price = $range_min_set ? (float) $range_min : 0;
+							$current_max_price = $range_max_set ? (float) $range_max : PHP_INT_MAX;
+
+							$meta_query = apply_filters(
+								'woocommerce_get_min_max_price_meta_query',
+								array(
+									'price_filter' => true,
+									'key' => '_price',
+									'value' => array($current_min_price, $current_max_price),
+									'compare' => 'BETWEEN',
+									'type' => 'DECIMAL(10,' . wc_get_price_decimals() . ')',
+								),
+								$filter_info
+							);
+
+							$meta_query['price_filter'] = true;
+							$query_args['meta_query']['range_price'] = $meta_query;
+						} else if (!empty($filter_info['source']) && $filter_info['source'] === 'attribute' && !empty($filter_info['taxonomy'])) {
+							$term_ids = wcpt_attribute_terms_in_span(
+								$filter_info['taxonomy'],
+								$range_min_set ? (float) $range_min : null,
+								$range_max_set ? (float) $range_max : null
+							);
+							$query_args['tax_query'][] = array(
+								'taxonomy' => $filter_info['taxonomy'],
+								'field' => 'term_taxonomy_id',
+								'terms' => $term_ids ? $term_ids : array(0),
+								'operator' => 'IN',
+							);
+						} else if (!empty($filter_info['meta_key'])) {
+							if ($range_min_set && $range_max_set) {
+								$arr = array(
+									'key' => $filter_info['meta_key'],
+									'value' => array($range_min, $range_max),
+									'compare' => 'BETWEEN',
+									'type' => 'DECIMAL',
+								);
+							} else if ($range_min_set) {
+								$arr = array(
+									'key' => $filter_info['meta_key'],
+									'value' => $range_min,
+									'compare' => '>=',
+									'type' => 'DECIMAL',
+								);
+							} else {
+								$arr = array(
+									'key' => $filter_info['meta_key'],
+									'value' => $range_max,
+									'compare' => '<=',
+									'type' => 'DECIMAL',
+								);
+							}
+							$query_args['meta_query'][] = $arr;
+						}
+					}
 				}
 
 				// orderby
@@ -1171,6 +1332,9 @@ class WC_Shortcode_Product_Table extends WC_Shortcode_Products
 		if (empty($query_args['meta_query'])) { // fix WOOF error
 			$query_args['meta_query'] = array();
 		}
+
+		// Leave password-protected products out of the table.
+		$query_args['has_password'] = false;
 
 		return $query_args;
 	}

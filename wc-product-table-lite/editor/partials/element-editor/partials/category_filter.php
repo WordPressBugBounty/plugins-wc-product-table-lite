@@ -16,7 +16,11 @@
     wcpt-be-add-row="0"></div>
 </div>
 
-<?php require('nav_filter_display_type.php'); ?>
+<?php
+$wcpt_nav_filter_show_more = true;
+$wcpt_nav_filter_plain_text_header = true;
+require('nav_filter_display_type.php');
+?>
 
 <!-- multiple selections permission -->
 <div class="wcpt-editor-row-option">

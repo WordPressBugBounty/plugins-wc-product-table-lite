@@ -36,6 +36,13 @@ jQuery(function ($) {
       device = "tablet";
     }
 
+    // The server cannot see the viewport. Keep the last one in a cookie so a
+    // reload at this width is rendered from that device's cache.
+    if (document.cookie.indexOf("wcpt_device=" + device) === -1) {
+      document.cookie =
+        "wcpt_device=" + device + ";path=/;max-age=31536000;SameSite=Lax";
+    }
+
     return device;
   }
 
@@ -217,6 +224,14 @@ jQuery(function ($) {
     }
 
     if ($(">.wcpt-device-view-loading-icon", $wrap).length) {
+      // Resize and the first layout pass both reach this while the loader is
+      // up. A second request loses the cache build slot and comes back as
+      // "cache is busy", and the first response is then ignored.
+      if ($wcpt.data("wcptDeviceSwitchInFlight")) {
+        return;
+      }
+      $wcpt.data("wcptDeviceSwitchInFlight", 1);
+
       var url = window.location.href,
         hash = window.location.hash,
         query_exists = url.indexOf("?") !== -1,
@@ -355,9 +370,21 @@ jQuery(function ($) {
 
     $(".wcpt-was-left-sidebar .wcpt-dropdown", $wcpt).each(function () {
       var $el = $(this);
-      if (!should_keep_filter_open($el)) {
-        $el.removeClass("wcpt-open");
+      // Flattened sidebar accordions are closed header menus. The PHP
+      // sidebar markup opens every one of them; keep-open must not put
+      // that default state back on the phone/tablet strip. The menu the
+      // visitor actually had open stays open.
+      if (should_keep_filter_open($el)) {
+        return;
       }
+      if (
+        $el.hasClass("wcpt-combobox") &&
+        $el.hasClass("wcpt-open") &&
+        $el.find('input[type="checkbox"]').length
+      ) {
+        return;
+      }
+      $el.removeClass("wcpt-open wcpt-filter-open");
     });
     // Button rows are not dropdowns, so the line above misses them.
     $(".wcpt-was-left-sidebar .wcpt-options-as-buttons", $wcpt).each(
@@ -370,12 +397,22 @@ jQuery(function ($) {
     );
 
     // Combobox in sidebar keeps its menu closed on load; selection shows in the trigger.
-    // Leave one open when the shopper is still choosing values during this refresh.
+    // Checkbox menus stay open across navigation updates, same as in the header.
     $(".wcpt-left-sidebar .wcpt-combobox", $wcpt).each(function () {
       var $el = $(this);
-      if (!should_keep_filter_open($el)) {
-        $el.removeClass("wcpt-open wcpt-filter-open");
+      if (should_keep_filter_open($el)) {
+        return;
       }
+      if (
+        $el.hasClass("wcpt-open") &&
+        $el.find('input[type="checkbox"]').length
+      ) {
+        return;
+      }
+      $el.removeClass("wcpt-open wcpt-filter-open");
+    });
+    $(".wcpt-left-sidebar .wcpt-combobox.wcpt-open", $wcpt).each(function () {
+      fix_tooltip_position($(this));
     });
 
     // Hide duplicate filters when header + sidebar are flattened together
@@ -443,7 +480,128 @@ jQuery(function ($) {
   }
 
   // every load - ajax or page load, needs this
+  function init_row_widgets($new_rows) {
+    if (!$new_rows || !$new_rows.length) {
+      return;
+    }
+
+    $(".cart", $new_rows).each(function () {
+      var $this__form = $(this);
+
+      if ($this__form.hasClass("variations_form")) {
+        $this__form.wc_variation_form();
+      }
+
+      if (typeof WC_PAO === "object") {
+        new WC_PAO.Form($this__form);
+      } else {
+        if ($.fn.init_addon_totals) {
+          $this__form.init_addon_totals();
+        }
+        if (typeof wcPaoInitAddonTotals === "object") {
+          wcPaoInitAddonTotals.init($this__form);
+        }
+      }
+
+      $this__form.attr("action", window.location.href);
+    });
+
+    if (typeof wcpt_wc_mc_init_cart !== "undefined") {
+      $(".cart", $new_rows).each(wcpt_wc_mc_init_cart);
+
+      $(".wc-measurement-price-calculator-input-help", $new_rows).tipTip({
+        attribute: "title",
+        defaultPosition: "left",
+      });
+    }
+
+    if (typeof wcpt_sfsi_init !== "undefined") {
+      wcpt_sfsi_init();
+    }
+
+    prep_variation_options($new_rows);
+
+    if (typeof wooscpGetCookie == "function" && typeof wooscpVars == "object") {
+      var compare_items__string = wooscpGetCookie(
+        "wooscp_products_" + wooscpVars.user_id,
+      );
+      if (compare_items__string) {
+        compare_items__string.split(",").forEach(function (item) {
+          $(".wooscp-btn-" + item, $new_rows).each(function () {
+            var $this = $(this);
+            $this.addClass("wooscp-btn-added");
+            $this.text(wooscpVars.button_text_added);
+          });
+        });
+      }
+    }
+  }
+
+  window.wcpt_park_fast_rows = function ($container) {
+    if (
+      !$container ||
+      !$container.length ||
+      $container.attr("data-wcpt-fast-filters") !== "1"
+    ) {
+      return;
+    }
+
+    var length = parseInt($container.attr("data-wcpt-fast-page-length"), 10);
+    if (!(length > 0)) {
+      return;
+    }
+
+    var $table = $container
+      .find(".wcpt-table")
+      .not(".frzTbl-clone-table")
+      .first();
+    var $tbody = $table.children("tbody").first();
+    if (!$tbody.length) {
+      return;
+    }
+
+    var $parents = $tbody.children("tr.wcpt-row").not(".wcpt-child-row");
+    if ($parents.length <= length) {
+      return;
+    }
+
+    var $holder = $container.data("wcptFastPark");
+    if (!$holder || !$holder.length) {
+      $holder = $("<div></div>");
+      $container.data("wcptFastPark", $holder);
+    }
+
+    $parents.slice(length).each(function () {
+      var $row = $(this);
+      var $child = $row.next("tr.wcpt-child-row");
+      $holder.append($row);
+      if ($child.length) {
+        $holder.append($child);
+      }
+    });
+  };
+
+  window.wcpt_init_new_rows = function ($container) {
+    var $new_rows = wcpt_util.get_uninit_rows($container, true);
+    if (!$new_rows || !$new_rows.length) {
+      return;
+    }
+
+    init_row_widgets($new_rows);
+    $new_rows
+      .filter(".wcpt-child-row:not(.wcpt-child-row--init)")
+      .trigger("wcpt_init_child_row")
+      .addClass("wcpt-child-row--init");
+    $new_rows.addClass("wcpt-row--init");
+  };
+
   function after_every_load($container) {
+    // Fast tables print one page. If a response still contains the rest, detach
+    // those rows before cart, variation, and child-row setup runs on them.
+    if (window.wcpt_park_fast_rows) {
+      window.wcpt_park_fast_rows($container);
+    }
+
     // cache new rows
     var $new_rows = wcpt_util.get_uninit_rows($container, true);
 
@@ -471,51 +629,10 @@ jQuery(function ($) {
       }
     });
 
-    // init cart form
-    $(".cart", $new_rows).each(function () {
-      var $this__form = $(this);
-
-      // init wc variation form
-      if ($this__form.hasClass("variations_form")) {
-        $this__form.wc_variation_form();
-      }
-
-      // init product addons
-      if (typeof WC_PAO === "object") {
-        new WC_PAO.Form($this__form);
-      } else {
-        if ($.fn.init_addon_totals) {
-          $this__form.init_addon_totals();
-        }
-        if (typeof wcPaoInitAddonTotals === "object") {
-          wcPaoInitAddonTotals.init($this__form);
-        }
-      }
-
-      // cart: action="*same page*"
-      $this__form.attr("action", window.location.href);
-    });
-
-    // cart: wc measurement price calculator init
-    if (typeof wcpt_wc_mc_init_cart !== "undefined") {
-      $(".cart", $new_rows).each(wcpt_wc_mc_init_cart);
-
-      $(".wc-measurement-price-calculator-input-help", $new_rows).tipTip({
-        attribute: "title",
-        defaultPosition: "left",
-      });
-    }
-
-    // ultimate social media icons
-    if (typeof wcpt_sfsi_init !== "undefined") {
-      wcpt_sfsi_init();
-    }
-
     // snapshot / restore hooks (before prep resets variation + qty UI)
     $container.trigger("wcpt_before_every_load");
 
-    // trigger variation
-    prep_variation_options($new_rows);
+    init_row_widgets($new_rows);
 
     // checkbox
     // -- add heading cb
@@ -543,13 +660,33 @@ jQuery(function ($) {
       });
 
       $.each(col_index, function (key, index) {
-        var $heading = $("th", $heading_row).eq(index);
+        var $heading = $("th", $heading_row).eq(index),
+          $heading_cb;
         $heading_row.removeClass("wcpt-hide"); // in case it was disabled: had no elements
         if (!$(".wcpt-cart-checkbox-heading", $heading).length) {
           $heading.prepend(
             '<input type="checkbox" class="wcpt-cart-checkbox-heading" />',
           );
         }
+
+        $heading_cb = $(".wcpt-cart-checkbox-heading", $heading);
+        $cb
+          .filter(function () {
+            return $(this).closest(".wcpt-cell").index() === index;
+          })
+          .first()
+          .each(function () {
+            var $source = $(this),
+              size = $source.attr("data-wcpt-checkbox-size"),
+              color = $source.attr("data-wcpt-checkbox-color");
+
+            if (size) {
+              $heading_cb.css({ width: size, height: size });
+            }
+            if (color) {
+              $heading_cb.css("accent-color", color);
+            }
+          });
       });
     });
 
@@ -592,23 +729,6 @@ jQuery(function ($) {
         $this.val(max);
       }
     });
-
-    // wpc smart compare
-    if (typeof wooscpGetCookie == "function" && typeof wooscpVars == "object") {
-      var compare_items__string = wooscpGetCookie(
-        "wooscp_products_" + wooscpVars.user_id,
-      );
-      if (compare_items__string) {
-        var compare_items = compare_items__string.split(",");
-        compare_items.forEach(function (item) {
-          $(".wooscp-btn-" + item, $new_rows).each(function () {
-            var $this = $(this);
-            $this.addClass("wooscp-btn-added");
-            $this.text(wooscpVars.button_text_added);
-          });
-        });
-      }
-    }
 
     // @TODO: optimize for infinite scroll
 
@@ -796,11 +916,53 @@ jQuery(function ($) {
         '"].wcpt-row:not(.wcpt-product-type-variation)';
     }
 
+    // A row that is not on the page yet has no frozen copies. Updating the
+    // document from here would miss it and restyle a different table that
+    // happens to sell the same product.
+    if ($row.length && !$.contains(document.documentElement, $row[0])) {
+      return $row;
+    }
+
     if ($scroll_wrapper && $scroll_wrapper.length) {
       return $scroll_wrapper.find(row_selector);
     }
 
     return $(row_selector);
+  }
+
+  // Price and stock wording is stored once per table. Searching the whole
+  // page for it, once per variable product, is what makes paging feel late.
+  function table_template_html($from, elementId, keyAttr, key) {
+    var $container = $from.closest(".wcpt");
+    if (!$container.length) {
+      $container = $(document.body);
+    }
+
+    var cache = $container.data("wcptTplCache");
+    if (!cache) {
+      cache = {};
+      $container.data("wcptTplCache", cache);
+    }
+
+    var cacheKey = elementId + "\n" + keyAttr + "\n" + key;
+    if (Object.prototype.hasOwnProperty.call(cache, cacheKey)) {
+      return cache[cacheKey];
+    }
+
+    cache[cacheKey] = $container
+      .find(
+        '[data-wcpt-element-id="' +
+          elementId +
+          '"][' +
+          keyAttr +
+          '="' +
+          key +
+          '"]',
+      )
+      .first()
+      .html();
+
+    return cache[cacheKey];
   }
 
   // button click listener
@@ -1402,6 +1564,12 @@ jQuery(function ($) {
     }
   }
   // -- clear
+  $("body").on("input", ".wcpt-search-input", function () {
+    var $input = $(this);
+    $input
+      .closest(".wcpt-search")
+      .toggleClass("wcpt-active", $.trim($input.val() || "") !== "");
+  });
   $("body").on("click", ".wcpt-search-clear", function (e) {
     var $this = $(this),
       $search = $this.closest(".wcpt-search"),
@@ -1480,7 +1648,9 @@ jQuery(function ($) {
 
   function get_event_type_for_dropdown($dropdown) {
     var is_tooltip = !!$dropdown.closest(".wcpt-tooltip").length,
-      is_in_sidebar = !!$dropdown.closest(".wcpt-left-sidebar").length;
+      is_in_sidebar = !!$dropdown.closest(
+        ".wcpt-left-sidebar, .wcpt-was-left-sidebar",
+      ).length;
 
     // click ev type is forced
     if (
@@ -2397,6 +2567,14 @@ jQuery(function ($) {
           $max = $range_filter.find(".wcpt-range-input-max"),
           $range_slider = $range_filter.find(".wcpt-range-slider.original");
 
+        // An open end, including "Any", uses the full bound instead of clearing the input.
+        if (!min) {
+          min = $min.attr("min") || $range_slider.attr("min") || "";
+        }
+        if (!max) {
+          max = $max.attr("max") || $range_slider.attr("max") || "";
+        }
+
         $min.val(min);
         $max.val(max);
         if (!min) {
@@ -2573,24 +2751,37 @@ jQuery(function ($) {
         return;
       }
 
-      var prev_min = $min_input.attr("value"),
-        prev_max = $max_input.attr("value");
+      // A handle on the original limit is not a constraint. Clearing it
+      // here used to copy the value attribute back, which is the range
+      // already applied, so widening back to the full span submitted the
+      // old subset and the table did not change.
+      var range_is_at_bound = function (bound, current) {
+        if (bound === undefined || bound === null || bound === "") {
+          return false;
+        }
+        if (current === undefined || current === null || current === "") {
+          return false;
+        }
+        var bound_number = parseFloat(bound),
+          current_number = parseFloat(current);
+        return (
+          !isNaN(bound_number) &&
+          !isNaN(current_number) &&
+          bound_number === current_number
+        );
+      };
 
       $min_input.each(function () {
-        var $this = $(this),
-          min = $this.attr("min"),
-          current_value = $this.val();
-        if (min == current_value) {
-          $this.val(prev_min);
+        var $this = $(this);
+        if (range_is_at_bound($this.attr("min"), $this.val())) {
+          $this.val("");
         }
       });
 
       $max_input.each(function () {
-        var $this = $(this),
-          max = $this.attr("max"),
-          current_value = $this.val();
-        if (max == current_value) {
-          $this.val(prev_max);
+        var $this = $(this);
+        if (range_is_at_bound($this.attr("max"), $this.val())) {
+          $this.val("");
         }
       });
 
@@ -2599,6 +2790,46 @@ jQuery(function ($) {
   }
 
   function nav_filter_feedback($nav) {
+    // Option labels are block-editor HTML. A <div> inside the <span> next to
+    // the input is hoisted out by the browser, so copying only that span
+    // drops the content the merchant entered. Clone the whole label instead.
+    function filter_option_label_nodes($input) {
+      if (!$input || !$input.length) {
+        return $();
+      }
+      var $label = $input.closest("label").clone();
+      $label.children("input").remove();
+      $label.find(".wcpt-count").remove();
+      return $label.contents();
+    }
+
+    function append_selected_option_heading($filter, $input, label_html) {
+      var $label = $filter.find(".wcpt-dropdown-label").first();
+      // A plain-text heading has no element child. only_selected hides the
+      // first element, which would be the option we are about to insert.
+      // Wrap that text so the heading stays the first child and can be hidden.
+      if (
+        !$label.children().not(".wcpt-radio-op-selected__heading-append").length
+      ) {
+        var $loose = $label
+          .contents()
+          .not(".wcpt-radio-op-selected__heading-append");
+        if ($loose.length) {
+          $loose.wrapAll("<span></span>");
+        }
+      }
+
+      var $heading_append = $(
+        '<div class="wcpt-radio-op-selected__heading-append"></div>',
+      );
+      if (label_html) {
+        $heading_append.append(label_html);
+      } else if ($input && $input.length) {
+        $heading_append.append(filter_option_label_nodes($input));
+      }
+      $label.append($heading_append);
+    }
+
     // Header dropdowns + any combobox (incl. nav modal copies outside .wcpt-header).
     var $feedback_filters = $(".wcpt-filter", $nav.filter(".wcpt-header")).add(
       $(".wcpt-filter.wcpt-combobox", $nav),
@@ -2687,6 +2918,23 @@ jQuery(function ($) {
         $this.find(".wcpt-combobox-selection").remove();
         $this.find(".wcpt-radio-op-selected__heading-append").remove();
         $active_count.remove();
+
+        // Single availability option: the closed control should show the
+        // option content from settings, including icons and text elements.
+        if (
+          filter === "availability" &&
+          $this.attr("data-wcpt-availability-mode") === "single"
+        ) {
+          if (checked_count === 1 && $checked.attr("value")) {
+            $this.addClass("wcpt-combobox--has-selection");
+            var $selection = $('<span class="wcpt-combobox-selection"></span>');
+            $selection.append(filter_option_label_nodes($checked));
+            $combobox_label.append($selection);
+          } else {
+            $this.removeClass("wcpt-combobox--has-selection");
+          }
+          return;
+        }
 
         var option_label_text = function ($input) {
           // Exclude recount badges and rating star markup from the trigger text.
@@ -2852,7 +3100,6 @@ jQuery(function ($) {
         } else {
           // selected and has value
           $this.addClass("wcpt-radio-op-selected");
-          label_append = $selected.next()[0].outerHTML;
           radio_permit = true;
         }
 
@@ -2899,18 +3146,32 @@ jQuery(function ($) {
         }
 
         if (radio_permit) {
-          $this
-            .find(".wcpt-dropdown-label")
-            .append(
-              '<div class="wcpt-radio-op-selected__heading-append">' +
-                label_append +
-                "</div>",
-            );
+          append_selected_option_heading($this, $selected, label_append);
         }
 
         // -- checkbox append selected option count
       } else if (checkbox) {
         $active_count.remove();
+
+        // Availability "single option": one checkbox, heading format is
+        // only_selected. The closed dropdown should show that option, not
+        // the filter heading or a count.
+        if (
+          filter === "availability" &&
+          $this.attr("data-wcpt-availability-mode") === "single" &&
+          format !== "only_heading"
+        ) {
+          $this.find(".wcpt-radio-op-selected__heading-append").remove();
+
+          if (checked_count === 1 && $checked.attr("value")) {
+            $this.addClass("wcpt-radio-op-selected");
+            append_selected_option_heading($this, $checked, "");
+          } else {
+            $this.removeClass("wcpt-radio-op-selected");
+          }
+
+          return;
+        }
 
         // In filter grid rows, always show the count (including 0)
         // so empty checkbox dropdowns still read as (0).
@@ -2943,6 +3204,8 @@ jQuery(function ($) {
       }
     });
   }
+
+  window.wcpt_nav_filter_feedback = nav_filter_feedback;
 
   // submit range by enter
   $("body").on(
@@ -3147,6 +3410,15 @@ jQuery(function ($) {
     );
   });
 
+  // Laptop only. Combo boxes float over the table; a regular dropdown stays as it is.
+  function close_open_comboboxes($container) {
+    if (!$container || !$container.length || get_device() !== "laptop") {
+      return;
+    }
+
+    $container.find(".wcpt-combobox.wcpt-open").removeClass("wcpt-open");
+  }
+
   // clear filter
   $("body").on("click", ".wcpt-clear-filter", function (e) {
     var $clear_filter = $(this),
@@ -3209,6 +3481,11 @@ jQuery(function ($) {
           )
           .find('input[value="' + value + '"]');
       }
+    } else if (filter == "range") {
+      var meta_key = $clear_filter.attr("data-wcpt-meta-key");
+      $inputs = $navs
+        .find('.wcpt-range-filter[data-wcpt-meta-key="' + meta_key + '"]')
+        .find("input");
     } else if (filter == "price_range") {
       $inputs = $navs
         .find(
@@ -3271,6 +3548,8 @@ jQuery(function ($) {
 
     $navs.first().trigger("change");
 
+    close_open_comboboxes($container);
+
     // remove clear filter
     if (!$clear_filter.siblings(".wcpt-clear-filter").length) {
       $clear_filter.closest(".wcpt-clear-filters-wrapper").remove();
@@ -3292,6 +3571,7 @@ jQuery(function ($) {
         purpose = "filter";
 
       if (!$this.hasClass("wcpt-disabled")) {
+        close_open_comboboxes($container);
         attempt_ajax($container, query, append, purpose);
       }
     },
@@ -3656,6 +3936,7 @@ jQuery(function ($) {
 
   // ajax successful
   function ajax_success(response, $container, purpose, requestId) {
+    $container.removeData("wcptDeviceSwitchInFlight");
     var keepOpenState = $container.data("wcpt_keep_open_filters");
 
     $("body").trigger("wcpt_before_ajax_container_replace", {
@@ -3713,12 +3994,13 @@ jQuery(function ($) {
             : sc_attrs.phone_scroll_offset,
       };
 
-    // -- do scroll
+    // Scroll after pagination or a filter, and only when the top of the table
+    // is outside the viewport.
     var device = wcpt_get_device_2($container);
     if (
+      (purpose === "paginate" || purpose === "filter") &&
       (sc_attrs["auto_scroll"] === "true" ||
-        sc_attrs[device + "_auto_scroll"] === "true") &&
-      ["lazy_load", "device_switch", "refresh_table"].indexOf(purpose) === -1
+        sc_attrs[device + "_auto_scroll"] === "true")
     ) {
       var offset = offset[device];
 
@@ -3732,11 +4014,9 @@ jQuery(function ($) {
         }
       }
 
-      var containerTop = $container.offset().top - parseFloat(offset);
-      var windowTop = $(window).scrollTop();
-      var windowBottom = windowTop + $(window).height();
-
-      if (containerTop < windowTop || containerTop > windowBottom) {
+      var rectTop = $container[0].getBoundingClientRect().top;
+      if (rectTop < 0 || rectTop > window.innerHeight) {
+        var containerTop = $container.offset().top - parseFloat(offset);
         $("html, body").animate(
           {
             scrollTop: Math.max(0, containerTop),
@@ -3807,7 +4087,13 @@ jQuery(function ($) {
     }
 
     // device
-    var device = wcpt_get_device_2($container);
+    // A cache shell has no device wrapper. wcpt_get_device_2 then reports
+    // laptop and a second device param is appended. PHP keeps that later
+    // value, so the build is stored for laptop while the next tablet or
+    // phone reload still looks up its own device and rebuilds every time.
+    var device = $container.find(".wcpt-table-scroll-wrapper-outer").length
+      ? wcpt_get_device_2($container)
+      : get_device();
 
     var query_obj = wcpt_util.parse_query_string(query);
     if (query_obj[table_id + "_device"] !== device) {
@@ -4021,7 +4307,10 @@ jQuery(function ($) {
           }
 
           // success
-          if (response && response.indexOf("wcpt-table") !== -1) {
+          if (response && response.indexOf("wcpt-sbc-busy") !== -1) {
+            // Another cache build is using the server. Keep the current shell.
+            // success
+          } else if (response && response.indexOf("wcpt-table") !== -1) {
             window.wcpt_cache.set(query, response); // update cache
             callback(window.wcpt_cache.get(query), $container, purpose);
             $container.data("wcpt_last_ajax_purpose", purpose);
@@ -4198,6 +4487,9 @@ jQuery(function ($) {
       if (!$menu.length) {
         return;
       }
+      if ($menu.children(".wcpt-search-filter-option-set").length) {
+        $menu = $menu.children(".wcpt-search-filter-option-set");
+      }
 
       $existing = $menu.children(".wcpt-nav-filter-option-columns");
       if ($existing.length) {
@@ -4205,7 +4497,9 @@ jQuery(function ($) {
           .children(
             ".wcpt-nav-filter-option-branch, .wcpt-option, .wcpt-dropdown-option, .wcpt-nav-redirect-option",
           )
-          .not(".wcpt-show-all-option, .wcpt-term-ancestor");
+          .not(
+            ".wcpt-show-all-option, .wcpt-term-ancestor, .wcpt-show-more-hidden",
+          );
 
         // Already laid out — leave alone so accordion open/close stays stable.
         if (!$stray.length) {
@@ -4224,7 +4518,9 @@ jQuery(function ($) {
         .children(
           ".wcpt-nav-filter-option-branch, .wcpt-option, .wcpt-dropdown-option, .wcpt-nav-redirect-option",
         )
-        .not(".wcpt-show-all-option, .wcpt-term-ancestor");
+        .not(
+          ".wcpt-show-all-option, .wcpt-term-ancestor, .wcpt-show-more-hidden",
+        );
 
       if ($items.length < 2) {
         return;
@@ -4255,8 +4551,158 @@ jQuery(function ($) {
     });
   }
 
+  var wcpt_show_more_item_selector =
+    ".wcpt-nav-filter-option-branch, .wcpt-option, .wcpt-dropdown-option, .wcpt-nav-redirect-option";
+
+  function wcpt_show_more_menus($root) {
+    var $menus = $root.find("[data-wcpt-show-more]");
+    if ($root.is("[data-wcpt-show-more]")) {
+      $menus = $menus.add($root);
+    }
+    return $menus;
+  }
+
+  function wcpt_show_more_list($menu) {
+    var $set = $menu.children(".wcpt-search-filter-option-set");
+    return $set.length ? $set : $menu;
+  }
+
+  function wcpt_unwrap_show_more_columns($menu) {
+    $menu.find(".wcpt-nav-filter-option-columns").each(function () {
+      var $existing = $(this),
+        $parent = $existing.parent();
+      $existing
+        .children(".wcpt-nav-filter-option-column")
+        .children()
+        .appendTo($parent);
+      $existing.remove();
+    });
+  }
+
+  function wcpt_show_more_units($menu) {
+    return $menu.find(wcpt_show_more_item_selector).filter(function () {
+      return (
+        $(this).parentsUntil($menu, wcpt_show_more_item_selector).length === 0
+      );
+    });
+  }
+
+  function wcpt_show_more_item_is_filtered_out($item) {
+    if ($item.hasClass("wcpt-disabled-by-dynamic-filter")) {
+      return true;
+    }
+    // A closed accordion or another device's copy hides the whole list.
+    // Those options are still real options. Only skip an option the adaptive
+    // filter hid on its own.
+    if (
+      $item.parents().filter(function () {
+        return (
+          this.style.display === "none" || $(this).css("display") === "none"
+        );
+      }).length
+    ) {
+      return false;
+    }
+    return (
+      $item.css("display") === "none" &&
+      !$item.hasClass("wcpt-show-more-hidden")
+    );
+  }
+
+  function wcpt_show_more_item_is_selected($item) {
+    return (
+      $item.hasClass("wcpt-active") ||
+      $item.find("input:checked, .wcpt-active").length > 0
+    );
+  }
+
+  function wcpt_mark_show_more_items($menu) {
+    var limit = parseInt($menu.attr("data-wcpt-show-more"), 10),
+      expanded = $menu.hasClass("wcpt-show-more-expanded"),
+      countable = 0;
+
+    if (!limit || limit < 1) {
+      limit = 7;
+    }
+
+    wcpt_unwrap_show_more_columns($menu);
+    $menu.find(".wcpt-filter-show-more").remove();
+
+    wcpt_show_more_units($menu).each(function () {
+      var $item = $(this);
+      $item.removeClass("wcpt-show-more-hidden").css("display", "");
+
+      if (
+        $item.hasClass("wcpt-show-all-option") ||
+        $item.find(".wcpt-show-all-option").length ||
+        wcpt_show_more_item_is_filtered_out($item)
+      ) {
+        return;
+      }
+
+      countable += 1;
+      if (
+        !expanded &&
+        countable > limit &&
+        !wcpt_show_more_item_is_selected($item)
+      ) {
+        $item.addClass("wcpt-show-more-hidden").css("display", "none");
+      }
+    });
+
+    $menu.data("wcpt-show-more-countable", countable);
+  }
+
+  function wcpt_place_show_more_button($menu) {
+    var countable = $menu.data("wcpt-show-more-countable"),
+      limit = parseInt($menu.attr("data-wcpt-show-more"), 10),
+      expanded = $menu.hasClass("wcpt-show-more-expanded"),
+      $button;
+
+    wcpt_show_more_list($menu).children(".wcpt-filter-show-more").remove();
+    if (!limit || limit < 1) {
+      limit = 7;
+    }
+    if (!countable || countable <= limit) {
+      return;
+    }
+
+    $button = $('<a href="#" class="wcpt-filter-show-more"></a>');
+    $button.text(
+      expanded
+        ? $menu.attr("data-wcpt-show-less-label") || "- Show less"
+        : $menu.attr("data-wcpt-show-more-label") || "+ Show more",
+    );
+    $button.attr("aria-expanded", expanded ? "true" : "false");
+    wcpt_show_more_list($menu).append($button);
+  }
+
+  function wcpt_refresh_nav_filter_show_more($root) {
+    if (!$root || !$root.length) {
+      return;
+    }
+
+    wcpt_show_more_menus($root).each(function () {
+      wcpt_mark_show_more_items($(this));
+    });
+    wcpt_layout_nav_filter_option_columns($root);
+    wcpt_show_more_menus($root).each(function () {
+      wcpt_place_show_more_button($(this));
+    });
+  }
+
+  window.wcpt_refresh_nav_filter_show_more = wcpt_refresh_nav_filter_show_more;
+
   $("body").on("wcpt_after_every_load", ".wcpt", function () {
-    wcpt_layout_nav_filter_option_columns($(this));
+    wcpt_refresh_nav_filter_show_more($(this));
+  });
+
+  $("body").on("click", ".wcpt-filter-show-more", function (e) {
+    var $menu = $(this).closest("[data-wcpt-show-more]");
+    e.preventDefault();
+    e.stopPropagation();
+    $menu.toggleClass("wcpt-show-more-expanded");
+    wcpt_refresh_nav_filter_show_more($menu.closest(".wcpt-filter"));
   });
 
   // nav modal
@@ -4364,7 +4810,7 @@ jQuery(function ($) {
       $filter.removeClass("wcpt-combobox wcpt-combobox--has-selection");
     });
 
-    wcpt_layout_nav_filter_option_columns($nav_modal);
+    wcpt_refresh_nav_filter_show_more($nav_modal);
 
     // Sidebar button rows are expanded on laptop. Start them closed in the
     // modal, same as the other accordion sections. A lone filter is reopened below.
@@ -4907,9 +5353,10 @@ jQuery(function ($) {
   // variation selected class toggle
   $("body").on("change", ".wcpt-variation-radio", function () {
     var $this = $(this),
-      $others = $(
-        '.wcpt-variation-radio[name="' + $(this).attr("name") + '"]',
-      ).not($(this)),
+      $others = $this
+        .closest(".wcpt")
+        .find('.wcpt-variation-radio[name="' + $this.attr("name") + '"]')
+        .not($this),
       $variation = $this.closest(".wcpt-select-variation");
 
     if ($this.is(":checked")) {
@@ -5146,13 +5593,12 @@ jQuery(function ($) {
             var $this = $(this),
               id = $this.attr("data-wcpt-element-id"),
               tpl = $this.attr("data-wcpt-variable-template"),
-              template_html = $(
-                "[data-wcpt-element-id=" +
-                  id +
-                  "][data-wcpt-price-type=" +
-                  tpl +
-                  "]",
-              ).html(),
+              template_html = table_template_html(
+                $this,
+                id,
+                "data-wcpt-price-type",
+                tpl,
+              ),
               $html,
               o = [
                 "highest-price",
@@ -5216,13 +5662,12 @@ jQuery(function ($) {
               stock = $this.attr("data-wcpt-stock"),
               message_tpl = $this.attr("data-wcpt-default-message_tpl"),
               stock_class = $this.attr("data-wcpt-default-stock_class"),
-              message = $(
-                "[data-wcpt-element-id=" +
-                  id +
-                  '][data-wcpt-availability-message="' +
-                  message_tpl +
-                  '"]',
-              ).html(),
+              message = table_template_html(
+                $this,
+                id,
+                "data-wcpt-availability-message",
+                message_tpl,
+              ),
               $label = $this.find(".wcpt-property-label"),
               label_html = $label.length ? $label.prop("outerHTML") : "",
               $message = $($.parseHTML("<span>" + message + "</span>"));
@@ -5619,13 +6064,12 @@ jQuery(function ($) {
                 parseFloat(data.variation.display_regular_price)
                   ? "sale"
                   : "regular",
-              template_html = $(
-                "[data-wcpt-element-id=" +
-                  id +
-                  "][data-wcpt-price-type=" +
-                  tpl +
-                  "]",
-              ).html(),
+              template_html = table_template_html(
+                $this,
+                id,
+                "data-wcpt-price-type",
+                tpl,
+              ),
               $html;
 
             if (!template_html) {
@@ -5715,41 +6159,48 @@ jQuery(function ($) {
               id = $this.attr("data-wcpt-element-id"),
               message_tpl = "",
               stock_class = "",
-              out_of_stock_message = $(
-                "[data-wcpt-element-id=" +
-                  id +
-                  '][data-wcpt-availability-message="out_of_stock_message"]',
-              ).html(),
-              low_stock_message = $(
-                "[data-wcpt-element-id=" +
-                  id +
-                  '][data-wcpt-availability-message="low_stock_message"]',
-              ).html(),
-              single_stock_message = $(
-                "[data-wcpt-element-id=" +
-                  id +
-                  '][data-wcpt-availability-message="single_stock_message"]',
-              ).html(),
-              in_stock_message = $(
-                "[data-wcpt-element-id=" +
-                  id +
-                  '][data-wcpt-availability-message="in_stock_message"]',
-              ).html(),
-              in_stock_managed_message = $(
-                "[data-wcpt-element-id=" +
-                  id +
-                  '][data-wcpt-availability-message="in_stock_managed_message"]',
-              ).html(),
-              on_backorder_message = $(
-                "[data-wcpt-element-id=" +
-                  id +
-                  '][data-wcpt-availability-message="on_backorder_message"]',
-              ).html(),
-              on_backorder_managed_message = $(
-                "[data-wcpt-element-id=" +
-                  id +
-                  '][data-wcpt-availability-message="on_backorder_managed_message"]',
-              ).html(),
+              out_of_stock_message = table_template_html(
+                $this,
+                id,
+                "data-wcpt-availability-message",
+                "out_of_stock_message",
+              ),
+              low_stock_message = table_template_html(
+                $this,
+                id,
+                "data-wcpt-availability-message",
+                "low_stock_message",
+              ),
+              single_stock_message = table_template_html(
+                $this,
+                id,
+                "data-wcpt-availability-message",
+                "single_stock_message",
+              ),
+              in_stock_message = table_template_html(
+                $this,
+                id,
+                "data-wcpt-availability-message",
+                "in_stock_message",
+              ),
+              in_stock_managed_message = table_template_html(
+                $this,
+                id,
+                "data-wcpt-availability-message",
+                "in_stock_managed_message",
+              ),
+              on_backorder_message = table_template_html(
+                $this,
+                id,
+                "data-wcpt-availability-message",
+                "on_backorder_message",
+              ),
+              on_backorder_managed_message = table_template_html(
+                $this,
+                id,
+                "data-wcpt-availability-message",
+                "on_backorder_managed_message",
+              ),
               low_stock_threshold = $this.attr("data-wcpt-low_stock_threshold");
 
             $this.show();
@@ -5817,10 +6268,16 @@ jQuery(function ($) {
               }
             }
 
-            const message_tpl_selector = `[data-wcpt-element-id="${id}"][data-wcpt-availability-message="${message_tpl}"]`;
             const $message = $(
               $.parseHTML(
-                "<span>" + $(message_tpl_selector).html() + "</span>",
+                "<span>" +
+                  table_template_html(
+                    $this,
+                    id,
+                    "data-wcpt-availability-message",
+                    message_tpl,
+                  ) +
+                  "</span>",
               ),
             );
             const $label = $this.find(".wcpt-property-label");
@@ -7315,7 +7772,16 @@ jQuery(function ($) {
       $table = wcpt_get_container_original_table($container),
       $rows = $(".wcpt-row", $table);
 
-    $rows.trigger("_wcpt_checkbox_change", state);
+    // Trigger change so the persisted selection is saved or removed.
+    // Setting checked on the row alone leaves the total and later pages stale.
+    $(".wcpt-cart-checkbox", $rows)
+      .filter(function () {
+        var $cb = $(this);
+        return !$cb.prop("disabled") && $cb.prop("checked") !== state;
+      })
+      .prop("checked", state)
+      .trigger("change", true);
+
     $("wcpt-cart-checkbox--last-clicked", $table).removeClass(
       "wcpt-cart-checkbox--last-clicked",
     );
@@ -7856,9 +8322,19 @@ jQuery(function ($) {
     var $this = $(this),
       val = $this.val().toLowerCase().trim(),
       $filter = $this.closest(".wcpt-filter"),
-      $option = $(".wcpt-dropdown-option", $filter);
+      $option = $(".wcpt-dropdown-option", $filter),
+      $menu = $this.closest("[data-wcpt-show-more]");
 
     e.preventDefault();
+
+    // A search should see the whole list, including options behind Show more.
+    if ($menu.length && val) {
+      $menu
+        .find(".wcpt-show-more-hidden")
+        .removeClass("wcpt-show-more-hidden")
+        .css("display", "");
+      $menu.find(".wcpt-filter-show-more").hide();
+    }
 
     if (!val) {
       $option.show();
@@ -7875,6 +8351,9 @@ jQuery(function ($) {
             .addClass("wcpt-filter-hierarchy-accordion--open");
         }
       });
+      if ($menu.length) {
+        wcpt_refresh_nav_filter_show_more($filter);
+      }
       return;
     }
 
@@ -8555,14 +9034,24 @@ jQuery(function ($) {
         $this,
       ),
       sc_attrs = $this.data("wcpt_sc_attrs"),
-      device = get_device(),
-      offset = parseInt(
-        sc_attrs[device + "_freeze_heading_offset"]
-          ? sc_attrs[device + "_freeze_heading_offset"]
-          : sc_attrs[device + "_scroll_offset"]
-            ? sc_attrs[device + "_scroll_offset"]
-            : 0,
-      );
+      device,
+      offset;
+
+    if (!sc_attrs || typeof sc_attrs !== "object") {
+      sc_attrs =
+        window.wcpt_util && wcpt_util.get_sc_attrs
+          ? wcpt_util.get_sc_attrs($this, true) || {}
+          : {};
+    }
+
+    device = get_device();
+    offset = parseInt(
+      sc_attrs[device + "_freeze_heading_offset"]
+        ? sc_attrs[device + "_freeze_heading_offset"]
+        : sc_attrs[device + "_scroll_offset"]
+          ? sc_attrs[device + "_scroll_offset"]
+          : 0,
+    );
 
     $freeze_nav_sidebar.css("top", offset);
 
@@ -10024,12 +10513,12 @@ jQuery(function ($) {
 
     ensureParentChildBindings($container);
 
-    $(".wcpt-child-row:not(.wcpt-child-row--init)", $container).each(
-      function () {
+    $(".wcpt-child-row:not(.wcpt-child-row--init)", $container)
+      .not(".wcpt-fast-store .wcpt-child-row")
+      .each(function () {
         var $row = $(this);
         $row.trigger("wcpt_init_child_row").addClass("wcpt-child-row--init");
-      },
-    );
+      });
 
     updateChildRowToggleDisabledState($container);
   }
@@ -10102,17 +10591,19 @@ jQuery(function ($) {
         ? wcpt_util.get_sc_attrs($container)
         : {};
 
+    var $toggles = $container
+      .find("td.wcpt-child-row-toggle")
+      .not(".wcpt-fast-store td.wcpt-child-row-toggle");
+
     if (!sc_attrs.hide_empty_columns) {
-      $container
-        .find("td.wcpt-child-row-toggle")
-        .removeClass("wcpt-child-row-toggle--disabled");
+      $toggles.removeClass("wcpt-child-row-toggle--disabled");
       return;
     }
 
     var device = getChildRowViewportDevice($container);
     var $table = getChildRowOriginalTable($container);
 
-    $container.find("td.wcpt-child-row-toggle").each(function () {
+    $toggles.each(function () {
       var $toggle = $(this);
       var $row = $toggle.closest(".wcpt-row");
       var $childRow = $row.data("wcpt_child_row");
@@ -10168,20 +10659,23 @@ jQuery(function ($) {
   }
 
   function ensureParentChildBindings($container) {
-    $container.find(".wcpt-child-row").each(function () {
-      var $child = $(this);
-      var $parent = $child.prev(".wcpt-row");
+    $container
+      .find(".wcpt-child-row")
+      .not(".wcpt-fast-store .wcpt-child-row")
+      .each(function () {
+        var $child = $(this);
+        var $parent = $child.prev(".wcpt-row");
 
-      if (!$parent.length) return;
+        if (!$parent.length) return;
 
-      if (!$child.data("wcpt_parent_row")) {
-        $child.data("wcpt_parent_row", $parent);
-      }
+        if (!$child.data("wcpt_parent_row")) {
+          $child.data("wcpt_parent_row", $parent);
+        }
 
-      if (!$parent.data("wcpt_child_row")) {
-        $parent.data("wcpt_child_row", $child);
-      }
-    });
+        if (!$parent.data("wcpt_child_row")) {
+          $parent.data("wcpt_child_row", $child);
+        }
+      });
   }
 
   /**
@@ -10377,7 +10871,9 @@ jQuery(function ($) {
       if ($row.hasClass("wcpt-has-child-row--visible")) {
         $wrapper.slideUp();
       } else {
-        $wrapper.slideDown();
+        $wrapper.slideDown(function () {
+          $container.trigger("wcpt_child_row_revealed");
+        });
       }
     }
 
@@ -10420,7 +10916,11 @@ jQuery(function ($) {
       } else {
         if ($td.hasClass("wcpt-child-row-toggle--closed")) {
           $td.removeClass("wcpt-child-row-toggle--closed");
-          if ($childRow && $wrapper.length) $wrapper.slideDown();
+          if ($childRow && $wrapper.length) {
+            $wrapper.slideDown(function () {
+              $container.trigger("wcpt_child_row_revealed");
+            });
+          }
         }
       }
     });
@@ -11284,23 +11784,60 @@ jQuery(function ($) {
       return;
     }
 
+    $this.addClass("wcpt-disabled wcpt-loading");
+
+    var request_data = {
+      wcpt_csv_include_all_products: include_all_products,
+      wcpt_csv_encrypted_query_vars: encrypted_query_vars,
+      wcpt_csv_encrypted_user_filters: encrypted_user_filters,
+      wcpt_csv_encrypted_columns: encrypted_columns,
+      wcpt_csv_table_id: table_id,
+    };
+
+    // Front-end filtering never sends the filtered query to the server.
+    // The rows already on the page are the products this download should use.
+    if (
+      $container.attr("data-wcpt-fast-filters") === "1" &&
+      window.wcptFastCsvProductIds
+    ) {
+      var fast_ids = window.wcptFastCsvProductIds(
+        $container,
+        !!include_all_products,
+      );
+      if (fast_ids) {
+        request_data.wcpt_csv_use_product_ids = "1";
+        request_data.wcpt_csv_product_ids = fast_ids.join(",");
+      }
+    }
+
+    // All-pages export reads the ID list the table already cached.
+    if (include_all_products) {
+      var sorted_ids_key = $container.attr(
+          "data-wcpt-encrypted-sbc-sorted-ids-key",
+        ),
+        export_query = $container.attr("data-wcpt-encrypted-csv-export-query");
+      if (sorted_ids_key) {
+        request_data.wcpt_encrypted_attrs = {};
+        request_data.wcpt_encrypted_attrs[
+          "data-wcpt-encrypted-sbc-sorted-ids-key"
+        ] = sorted_ids_key;
+      }
+      if (export_query) {
+        request_data.wcpt_csv_encrypted_export_query = export_query;
+      }
+    }
+
     $.ajax({
       url: wcpt_params.wc_ajax_url.replace("%%endpoint%%", "wcpt_get_csv"),
       method: "POST", // @todo: change to GET
-      beforeSend: function () {
-        $this.addClass("wcpt-disabled wcpt-loading");
-      },
-      data: {
-        wcpt_csv_include_all_products: include_all_products,
-        wcpt_csv_encrypted_query_vars: encrypted_query_vars,
-        wcpt_csv_encrypted_user_filters: encrypted_user_filters,
-        wcpt_csv_encrypted_columns: encrypted_columns,
-        wcpt_csv_table_id: table_id,
-      },
-    }).done(function (json_data) {
-      $this.removeClass("wcpt-disabled wcpt-loading");
-      build_csv_and_download(json_data, file_name);
-    });
+      data: request_data,
+    })
+      .done(function (json_data) {
+        build_csv_and_download(json_data, file_name);
+      })
+      .always(function () {
+        $this.removeClass("wcpt-disabled wcpt-loading");
+      });
   });
 
   function build_csv_and_download(json_data, file_name) {
@@ -11336,76 +11873,6 @@ jQuery(function ($) {
       $button: $button,
       $sidebar: $sidebar,
     };
-  }
-
-  function get_sidebar_filter_counts($sidebar) {
-    var used = 0,
-      total = 0;
-
-    if (!$sidebar || !$sidebar.length) {
-      return { used: 0, total: 0 };
-    }
-
-    $sidebar.find(".wcpt-filter").each(function () {
-      var $filter = $(this),
-        filter = $filter.attr("data-wcpt-filter"),
-        $checked = $filter.find("input[type=checkbox]:checked"),
-        $selected = $filter.find("input[type=radio]:checked"),
-        $min = $filter.find(".wcpt-range-input-min"),
-        $max = $filter.find(".wcpt-range-input-max"),
-        is_used = false;
-
-      if (filter === "sort_by" || filter === "results_per_page") {
-        return;
-      }
-
-      total += 1;
-
-      if ($checked.length) {
-        is_used = true;
-      } else if ($selected.length && $selected.attr("value")) {
-        is_used = true;
-      } else if (
-        $min.length &&
-        ($min.val() != $min.attr("min") || $max.val() != $max.attr("max"))
-      ) {
-        is_used = true;
-      }
-
-      if (is_used) {
-        used += 1;
-      }
-    });
-
-    $sidebar.find(".wcpt-search").each(function () {
-      var $search = $(this),
-        keyword = ($search.find(".wcpt-search-input").val() || "").trim();
-
-      total += 1;
-
-      if (keyword || $search.hasClass("wcpt-active")) {
-        used += 1;
-      }
-    });
-
-    return { used: used, total: total };
-  }
-
-  function update_reveal_sidebar_count($from) {
-    var parts = get_reveal_sidebar_parts($from),
-      $button = parts.$button,
-      $sidebar = parts.$sidebar,
-      $count = $button.find(".wcpt-active-count--reveal-sidebar"),
-      counts;
-
-    if (!$button.length || !$count.length) {
-      return;
-    }
-
-    counts = get_sidebar_filter_counts($sidebar);
-    $count
-      .text(counts.total)
-      .toggleClass("wcpt-active-count--zero", !counts.used);
   }
 
   function save_reveal_sidebar_scroll($from) {
@@ -11678,8 +12145,6 @@ jQuery(function ($) {
       "aria-hidden": "true",
     });
 
-    update_reveal_sidebar_count($container);
-
     // Keep sidebar open across filter refreshes (without re-animating)
     if ($container.data("wcpt-reveal-sidebar-open")) {
       open_reveal_sidebar($container, true);
@@ -11717,13 +12182,6 @@ jQuery(function ($) {
     .on("click", ".wcpt-reveal-sidebar-backdrop", function () {
       close_reveal_sidebar($(".wcpt-navigation-wrapper--sidebar-open").first());
     })
-    .on(
-      "change input",
-      ".wcpt-left-sidebar .wcpt-filter, .wcpt-left-sidebar .wcpt-search",
-      function () {
-        update_reveal_sidebar_count($(this));
-      },
-    )
     .on("keydown", function (e) {
       if (e.key === "Escape") {
         close_reveal_sidebar();
@@ -12116,7 +12574,9 @@ wcpt_permit_module = function (module, $container, source) {
         return $container.data("wcpt_new_rows");
       }
 
-      var $new_rows = $container.find(".wcpt-row:not(.wcpt-row--init)");
+      var $new_rows = $container
+        .find(".wcpt-row:not(.wcpt-row--init)")
+        .not(".wcpt-fast-store .wcpt-row");
       $container.data("wcpt_new_rows", $new_rows); // access sc attrs from here
 
       return $new_rows;
@@ -12207,6 +12667,15 @@ wcpt_permit_module = function (module, $container, source) {
 
         // Skip paged=1 params
         if (key.slice(-6) === "_paged" && val === "1") {
+          return;
+        }
+
+        // The Ajax request carries the shortcode payload. It is not a public URL.
+        if (
+          key.slice(-9) === "_sc_attrs" ||
+          key === "wcpt_paginate_only" ||
+          key === "wc-ajax"
+        ) {
           return;
         }
 
@@ -12838,6 +13307,10 @@ wcpt_permit_module = function (module, $container, source) {
           $row.addClass("wcpt-hide wcpt-hide--dynamic-filter-empty");
         }
       });
+
+    if (typeof wcpt_refresh_nav_filter_show_more === "function") {
+      wcpt_refresh_nav_filter_show_more($scope);
+    }
   }
 
   window.wcpt_hide_empty_nav_rows_after_dynamic_filters =
@@ -12985,23 +13458,28 @@ wcpt_permit_module = function (module, $container, source) {
   function get_stacking_params($container) {
     var device = wcpt_util.get_device();
     var last_device = $container.data("wcpt-stacking-last-device");
-
-    if (last_device === device) {
-      return false;
-    }
+    var device_changed = last_device !== device;
     $container.data("wcpt-stacking-last-device", device);
 
     var sc_attrs = wcpt_util.get_sc_attrs($container);
     var stacking_params = sc_attrs[device + "_stack_columns"];
-    return stacking_params
-      ? stacking_params.split("|").map(function (name) {
-          return name.trim();
-        })
-      : [];
+    return {
+      // Fast filters inserts rows after the first stack. Those rows still
+      // need stacking; rows already stacked are left alone so a selected
+      // variation is not cloned away.
+      reset: device_changed,
+      params: stacking_params
+        ? stacking_params.split("|").map(function (name) {
+            return name.trim();
+          })
+        : [],
+    };
   }
 
-  function stack_columns($container, stacking_params) {
-    reset_column_stacking($container);
+  function stack_columns($container, stacking_params, reset) {
+    if (reset) {
+      reset_column_stacking($container);
+    }
     if (!stacking_params.length) return;
 
     // Get the name of the first column, so we can skip hiding its heading
@@ -13027,6 +13505,9 @@ wcpt_permit_module = function (module, $container, source) {
     // For each row, merge stacked columns into previous column
     $container.find(".wcpt-row").each(function () {
       var $row = $(this);
+      if (!reset && $row.children("td.wcpt-stack--hide").length) {
+        return;
+      }
       var $cells = $row.children("td.wcpt-cell");
       // If stacking on the first column, just skip: don't stack or hide it
       for (var idx = $cells.length - 1; idx > 0; idx--) {
@@ -13063,9 +13544,9 @@ wcpt_permit_module = function (module, $container, source) {
   // On layout called, apply stacking
   $(document).on("wcpt_layout", ".wcpt", function (e, data) {
     var $wcpt = $(this);
-    var stacking_params = get_stacking_params($wcpt);
-    if (!stacking_params) return;
-    stack_columns($wcpt, stacking_params);
+    var stacking = get_stacking_params($wcpt);
+    if (!stacking) return;
+    stack_columns($wcpt, stacking.params, stacking.reset);
   });
 })(jQuery);
 
@@ -13095,9 +13576,25 @@ wcpt_permit_module = function (module, $container, source) {
     // revert list to tabel mode to get dimensions
     $container.addClass("wcpt-list-view--calc");
 
+    // Hidden stacked columns measure as 0. Ignore them, otherwise every
+    // later row inherits width: 0% and its contents spill out of the card.
+    var $measured_cells = $first_row.find("td").filter(function () {
+      return !$(this).hasClass("wcpt-stack--hide");
+    });
+    var total_width = 0;
+    $measured_cells.each(function () {
+      total_width += $(this).outerWidth();
+    });
+    if (!total_width) {
+      total_width = $first_row.outerWidth() || 1;
+    }
+
     // get widths and vertical/horizontal alignment from first row cells
-    var total_width = $first_row.outerWidth();
-    $first_row.find("td").each(function (index) {
+    $first_row.find("td").each(function () {
+      if ($(this).hasClass("wcpt-stack--hide")) {
+        return;
+      }
+      var index = $(this).index();
       var width = ($(this).outerWidth() / total_width) * 100;
       var verticalAlign = $(this).css("vertical-align") || "middle";
       var textAlign = $(this).css("text-align");
@@ -13168,35 +13665,130 @@ wcpt_permit_module = function (module, $container, source) {
   });
 
   // quantity element size match with cart button
-  $("body").on("wcpt_layout", ".wcpt", function () {
-    const $container = $(this),
-      $row = $container.find(".wcpt-row");
+  function wcpt_measure_cart_button($button, $container) {
+    if (!$button || !$button.length) {
+      return null;
+    }
 
-    $row.each(function () {
-      const $row = $(this),
-        $quantity_elements = $row.find(".wcpt-quantity"),
-        $cart_button_elements = $row.find(
-          ".wcpt-button[data-wcpt-link-code*='cart']",
+    // A button in a child-row column is in the DOM, but its parent cell and
+    // the closed child row are display:none, so outerHeight/Width are 0.
+    if ($button.is(":visible")) {
+      var visibleHeight = $button.outerHeight();
+      var visibleWidth = $button.outerWidth();
+
+      if (visibleHeight > 0 || visibleWidth > 0) {
+        return {
+          height: visibleHeight,
+          width: visibleWidth,
+        };
+      }
+    }
+
+    var display = $button.css("display");
+    if (!display || display === "none") {
+      display = "inline-flex";
+    }
+
+    var $host = $(
+      '<div class="wcpt-table wcpt-cart-button-measure-host" aria-hidden="true"></div>',
+    ).css({
+      position: "absolute",
+      left: "-9999px",
+      top: 0,
+      display: "block",
+      width: "auto",
+      height: "auto",
+      overflow: "hidden",
+      visibility: "hidden",
+      pointerEvents: "none",
+    });
+
+    $container.append($host);
+    var $clone = $button.clone().css({
+      display: display,
+      visibility: "hidden",
+      position: "static",
+    });
+    $host.append($clone);
+
+    var size = {
+      height: $clone.outerHeight(),
+      width: $clone.outerWidth(),
+    };
+    $host.remove();
+
+    if (!(size.height > 0) && !(size.width > 0)) {
+      return null;
+    }
+
+    return size;
+  }
+
+  function wcpt_match_quantity_to_cart_button($container) {
+    $container.find(".wcpt-row").each(function () {
+      var $row = $(this),
+        $quantity_elements = $row.find(
+          ".wcpt-quantity.wcpt-cart-button-height-match, .wcpt-quantity.wcpt-cart-button-width-match",
         );
 
-      if ($quantity_elements.length && $cart_button_elements.length) {
-        $quantity_elements.each(function () {
-          const $quantity = $(this);
-          if ($quantity.hasClass("wcpt-cart-button-height-match")) {
-            const height = $cart_button_elements.outerHeight();
-            $quantity.outerHeight(height);
-            $quantity.find("select").outerHeight(height);
-          }
-          if ($quantity.hasClass("wcpt-cart-button-width-match")) {
-            const width = $cart_button_elements.outerWidth();
-            $quantity
-              .outerWidth(width)
-              .css("box-sizing", "border-box !important");
-            $quantity.find("select").outerWidth(width);
-          }
-        });
+      if (!$quantity_elements.length) {
+        return;
       }
+
+      // The button may live in the parent row while the quantity was moved
+      // into the child row, or the other way around.
+      var $product_rows = $row;
+      if ($row.hasClass("wcpt-child-row")) {
+        var $parent = $row.prev(".wcpt-row");
+        if ($parent.length) {
+          $product_rows = $product_rows.add($parent);
+        }
+      } else {
+        var $child = $row.next(".wcpt-child-row");
+        if ($child.length) {
+          $product_rows = $product_rows.add($child);
+        }
+      }
+
+      var $cart_button = $product_rows
+        .find(".wcpt-button[data-wcpt-link-code*='cart']:visible")
+        .first();
+
+      if (!$cart_button.length) {
+        $cart_button = $product_rows
+          .find(".wcpt-button[data-wcpt-link-code*='cart']")
+          .first();
+      }
+
+      var size = wcpt_measure_cart_button($cart_button, $container);
+      if (!size) {
+        return;
+      }
+
+      $quantity_elements.each(function () {
+        var $quantity = $(this);
+        if (
+          $quantity.hasClass("wcpt-cart-button-height-match") &&
+          size.height > 0
+        ) {
+          $quantity.outerHeight(size.height);
+          $quantity.find("select").outerHeight(size.height);
+        }
+        if (
+          $quantity.hasClass("wcpt-cart-button-width-match") &&
+          size.width > 0
+        ) {
+          $quantity
+            .outerWidth(size.width)
+            .css("box-sizing", "border-box !important");
+          $quantity.find("select").outerWidth(size.width);
+        }
+      });
     });
+  }
+
+  $("body").on("wcpt_layout wcpt_child_row_revealed", ".wcpt", function () {
+    wcpt_match_quantity_to_cart_button($(this));
   });
 })(jQuery);
 
@@ -13245,6 +13837,12 @@ wcpt_permit_module = function (module, $container, source) {
         $menu.css("max-height", "none");
       }
     });
+
+    // Search wrapping runs above. Re-apply the limit so it counts options
+    // inside .wcpt-search-filter-option-set and keeps the button after them.
+    if (typeof wcpt_refresh_nav_filter_show_more === "function") {
+      wcpt_refresh_nav_filter_show_more($this);
+    }
   });
 })(jQuery);
 

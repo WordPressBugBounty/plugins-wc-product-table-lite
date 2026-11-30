@@ -727,7 +727,11 @@ jQuery(function ($) {
   wcpt_refresh_style_active_counts();
 
   // other toggle
-  $("body").on("click", ".wcpt-toggle-label", function () {
+  $("body").on("click", ".wcpt-toggle-label", function (e) {
+    if ($(e.target).closest("a").length) {
+      return;
+    }
+
     var $this = $(this),
       $section = $this.closest(".wcpt-toggle-options"),
       toggle_anchor =

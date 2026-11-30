@@ -7,4 +7,4 @@ if( ! $html ){
 	return;
 }
 
-echo '<span class="wcpt-html '. $html_class .'">' . $html . '</span>';
+echo '<span class="wcpt-html '. $html_class .'">' . wcpt_expand_owner_shortcodes($html) . '</span>';

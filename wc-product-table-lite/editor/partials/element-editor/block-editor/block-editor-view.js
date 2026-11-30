@@ -176,6 +176,12 @@
           );
           $col.append($add_col_row);
 
+          $col.prepend(
+            '<div class="wcpt-block-editor-column-heading">' +
+              (colIndex === 1 ? "Left column" : "Right column") +
+              "</div>",
+          );
+
           $columns.append($col);
         });
 
@@ -551,6 +557,27 @@
             "Attribute: <span>" +
             view.sanitize(label.charAt(0).toUpperCase() + label.substr(1)) +
             "</span>";
+        }
+        break;
+
+      case "range_filter":
+        if (element.source === "price") {
+          label = "Range: <span>Price</span>";
+        } else if (element.source === "attribute" && element.attribute_name) {
+          label = element.attribute_name;
+          if (typeof window.wcpt_attributes == "object") {
+            $.each(window.wcpt_attributes, function (key, val) {
+              if (val.attribute_name == element.attribute_name && val.attribute_label) {
+                label = val.attribute_label;
+              }
+            });
+          }
+          label = "Range: <span>" + view.sanitize(label) + "</span>";
+        } else if (element.field_name) {
+          label =
+            "Range: <span>" + view.sanitize(element.field_name) + "</span>";
+        } else {
+          label = "Range filter";
         }
         break;
 
@@ -1012,6 +1039,7 @@
         break;
 
       case "stick_separator":
+      case "stick_separator__nav":
         label =
           '<img class="wcpt-be-label-icon" data-wcpt-icon="vertical-separator" src="' +
           wcpt_icons +

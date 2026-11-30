@@ -3,4 +3,4 @@ if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
-echo $content;
+echo wcpt_expand_owner_shortcodes($content);

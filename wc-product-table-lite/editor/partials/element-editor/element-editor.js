@@ -105,11 +105,22 @@ jQuery(function ($) {
           ) {
             $.each(column.template[0].elements, function (index, filter) {
               filters.push($.extend({}, filter));
+              var header_changed = false;
               if (
                 typeof filter.position == "undefined" ||
                 filter.position === "left_sidebar"
               ) {
                 filter.position = "header"; // upward change
+                header_changed = true;
+              }
+              if (
+                filter.type === "range_filter" &&
+                filter.display_type === "row"
+              ) {
+                filter.display_type = "dropdown";
+                header_changed = true;
+              }
+              if (header_changed) {
                 $('[data-id="' + filter.id + '"]').data(
                   "wcpt-data",
                   $.extend({}, filter),
@@ -148,7 +159,7 @@ jQuery(function ($) {
         // unless sidebar_display opts into real row-of-buttons.
         if (
           filter.display_type === "row" &&
-          !filter.sidebar_display
+          (!filter.sidebar_display || filter.type === "range_filter")
         ) {
           filter.display_type = "dropdown";
           sidebar_changed = true;
@@ -170,6 +181,7 @@ jQuery(function ($) {
         "taxonomy_filter",
         "html",
         "line_separator",
+        "stick_separator__nav",
         "search",
         "html",
         "text",
@@ -179,6 +191,7 @@ jQuery(function ($) {
         "media_image",
         "apply_reset",
         "date_picker_filter",
+        "range_filter",
       ],
       used_singular_filters = {},
       used_attribute_filters = {},
@@ -1120,6 +1133,7 @@ jQuery(function ($) {
     if (
       data.type == "price_filter" ||
       data.type == "rating_filter" ||
+      data.type == "range_filter" ||
       (data.type == "custom_field_filter" && data.compare == "BETWEEN")
     ) {
       if (!data.single) {
@@ -1956,11 +1970,15 @@ jQuery(function ($) {
 
   // dot
   dominator_ui.initial_data.element_dot = {
+    hide_last: false,
+    hide_first: false,
     style: {},
   };
 
   // dot__col
   dominator_ui.initial_data.element_dot__col = {
+    hide_last: false,
+    hide_first: false,
     style: {},
     condition: {},
   };
@@ -2118,6 +2136,11 @@ jQuery(function ($) {
     hide_first: true,
     style: {},
     condition: {},
+  };
+
+  dominator_ui.initial_data.element_stick_separator__nav = {
+    html_class: "",
+    style: {},
   };
 
   // line separator
@@ -2850,6 +2873,7 @@ jQuery(function ($) {
     on_sale_filter: "On Sale",
     rating_filter: "Rating",
     date_picker_filter: "Date picker",
+    range_filter: "Range",
   };
 
   var wcpt_grid_string_heading_types = {
@@ -2885,6 +2909,25 @@ jQuery(function ($) {
       String(element.field_name).trim()
     ) {
       return String(element.field_name).trim();
+    }
+    if (element.type === "range_filter") {
+      if (element.source === "price") {
+        return "Price";
+      }
+      if (element.source === "attribute" && element.attribute_name) {
+        var label = element.attribute_name;
+        if (typeof window.wcpt_attributes == "object") {
+          $.each(window.wcpt_attributes, function (key, val) {
+            if (val.attribute_name == element.attribute_name && val.attribute_label) {
+              label = val.attribute_label;
+            }
+          });
+        }
+        return label;
+      }
+      if (element.field_name && String(element.field_name).trim()) {
+        return String(element.field_name).trim();
+      }
     }
     return wcpt_grid_default_heading_labels[element.type] || "";
   }
@@ -3177,6 +3220,30 @@ jQuery(function ($) {
     max: "200",
   };
 
+  dominator_ui.initial_data.element_range_filter = {
+    accordion_always_open: true,
+    heading: false,
+    heading_format__op_selected: "only_heading",
+    display_type: "dropdown",
+    source: "custom_field",
+    field_name: "",
+    attribute_name: "",
+    range_options: [],
+    show_all_label: "Any",
+    single: true,
+    range_slider_enabled: true,
+    min: "",
+    max: "",
+    step: "",
+    style: {},
+  };
+
+  dominator_ui.initial_data.range_filter_option = {
+    label: "[min] - [max]",
+    min: "",
+    max: "",
+  };
+
   dominator_ui.initial_data.element_rating_filter = {
     accordion_always_open: true,
     heading: "Rating",
@@ -3232,6 +3299,7 @@ jQuery(function ($) {
     "element_results_per_page",
     "element_price_filter",
     "element_rating_filter",
+    "element_range_filter",
   ].forEach(function (key) {
     if (dominator_ui.initial_data[key]) {
       $.extend(dominator_ui.initial_data[key], {
@@ -3395,6 +3463,25 @@ jQuery(function ($) {
 
     var element = $.extend(true, {}, seed, overrides || {});
     element.type = type;
+
+    // Only newly created filters get this. Leave it off initial_data so opening
+    // an existing filter does not fill the flag in and turn the limit on.
+    if (
+      {
+        category_filter: true,
+        attribute_filter: true,
+        tags_filter: true,
+        taxonomy_filter: true,
+        brand_filter: true,
+        custom_field_filter: true,
+      }[type] &&
+      typeof element.show_more_enabled === "undefined"
+    ) {
+      element.show_more_enabled = true;
+      element.show_more_count = "7";
+      element.show_more_label = "+ Show more";
+      element.show_less_label = "- Show less";
+    }
 
     if (!window.wcpt_timestamp) window.wcpt_timestamp = Date.now();
     element.id = window.wcpt_timestamp++;

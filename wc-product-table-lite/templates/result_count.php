@@ -19,6 +19,11 @@ if (empty($no_results_message)) {
   $no_results_message = __('No results found', 'wc-product-table');
 }
 
+$message = wcpt_expand_owner_shortcodes($message);
+$single_page_message = wcpt_expand_owner_shortcodes($single_page_message);
+$single_result_message = wcpt_expand_owner_shortcodes($single_result_message);
+$no_results_message = wcpt_expand_owner_shortcodes($no_results_message);
+
 $result_count_placeholder_search = array(
   '[displayed_results]',
   '[total_results]',

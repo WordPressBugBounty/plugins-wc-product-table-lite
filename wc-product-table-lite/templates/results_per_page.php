@@ -86,6 +86,7 @@ if (
 }
 
 ?>
+<!-- wcpt-nav-part:results_per_page -->
 <div class="<?php echo esc_attr($container_html_class); ?>" data-wcpt-filter="results_per_page"
 	data-wcpt-heading_format__op_selected="only_selected">
 
@@ -156,3 +157,4 @@ if (
 	<?php echo $dropdown_menu; ?>
 
 </div>
+<!-- /wcpt-nav-part:results_per_page -->

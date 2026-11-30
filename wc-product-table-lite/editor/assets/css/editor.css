@@ -390,10 +390,9 @@ body .wcpt-diw > input,
 }
 
 .wcpt-editor-row-option label.wcpt-editor-options-heading {
-  border-bottom: 1px solid #ddd;
   line-height: 2em;
-  /* margin-top: 30px; */
   cursor: default;
+  font-weight: 500;
 }
 
 .wcpt-editor-row-option small {
@@ -505,7 +504,8 @@ body .wcpt-diw > input,
 
 /* row option elements */
 
-.wcpt-editor-row-option select:not(.mantine-Input-wrapper select),
+.wcpt-editor-row-option
+  select:not(.mantine-Input-wrapper select):not([multiple]),
 .wcpt-editor-row-option input[type="text"]:not(.mantine-Input-wrapper input),
 .wcpt-editor-row-option input[type="number"]:not(.mantine-Input-wrapper input) {
   font-size: 16px;
@@ -2680,6 +2680,62 @@ input.wcpt-width--50-percent {
 
 .wcpt-settings .wcpt-toggle-label .wcpt-icon {
   margin-left: 5px;
+}
+
+.wcpt-settings .wcpt-settings-addon--needed > .wcpt-toggle-label {
+  gap: 8px;
+  padding-right: 48px;
+}
+
+.wcpt-settings-addon-needed-label {
+  flex: 0 0 auto;
+  margin-left: 2px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #ffedd5;
+  color: #9a3412;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.wcpt-settings-addon--needed > .wcpt-toggle-label > .wcpt-icon-lock {
+  color: #9a3412;
+  margin-left: 0;
+}
+
+.wcpt-settings-addon-link {
+  margin-left: auto;
+  margin-right: 6px;
+  display: inline-flex;
+  align-items: center;
+  color: #2271b1;
+  text-decoration: none;
+}
+
+.wcpt-settings-addon-link:hover,
+.wcpt-settings-addon-link:focus {
+  color: #135e96;
+}
+
+.wcpt-settings-addon-link .wcpt-icon {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.wcpt-settings-addon-help {
+  line-height: 1.5;
+}
+
+.wcpt-settings-addon-help p {
+  margin: 0 0 12px;
+}
+
+.wcpt-settings-addon-help p:last-child {
+  margin-bottom: 0;
 }
 
 .wcpt-settings .wcpt-toggle-options .wcpt-editor-row-option {

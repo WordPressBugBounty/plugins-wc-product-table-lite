@@ -24012,7 +24012,7 @@
       trimLeadingZeroesOnBlur: !0,
       startValue: 0,
     },
-    e8 = (e, { size: t }) => ({
+    eF = (e, { size: t }) => ({
       controls: { "--ni-chevron-size": Oe(t, "ni-chevron-size") },
     }),
     yi = fe((e, t) => {
@@ -24062,7 +24062,7 @@
           styles: l,
           unstyled: s,
           vars: u,
-          varsResolver: e8,
+          varsResolver: eF,
         }),
         { resolvedClassNames: ae, resolvedStyles: Te } = wa({
           classNames: i,
@@ -24271,13 +24271,13 @@
     });
   yi.classes = { ...Jn.classes, ...eg };
   yi.displayName = "@mantine/core/NumberInput";
-  const [t8, z2] = Io(),
-    [n8, r8] = Io();
+  const [tF, z2] = Io(),
+    [nF, rF] = Io();
   var F2 = { card: "m_9dc8ae12" };
-  const o8 = { withBorder: !0 },
-    i8 = (e, { radius: t }) => ({ card: { "--card-radius": yt(t) } }),
+  const oF = { withBorder: !0 },
+    iF = (e, { radius: t }) => ({ card: { "--card-radius": yt(t) } }),
     fv = fe((e, t) => {
-      const n = oe("RadioCard", o8, e),
+      const n = oe("RadioCard", oF, e),
         {
           classNames: r,
           className: i,
@@ -24304,7 +24304,7 @@
           styles: s,
           unstyled: u,
           vars: d,
-          varsResolver: i8,
+          varsResolver: iF,
           rootSelector: "card",
         }),
         { dir: S } = Sa(),
@@ -24340,7 +24340,7 @@
                 j[S === "ltr" ? D : K].click()));
           }
         };
-      return f.jsx(n8, {
+      return f.jsx(nF, {
         value: { checked: E },
         children: f.jsx(Lr, {
           ref: t,
@@ -24359,7 +24359,7 @@
     });
   fv.displayName = "@mantine/core/RadioCard";
   fv.classes = F2;
-  const l8 = {},
+  const lF = {},
     pv = fe((e, t) => {
       const {
           value: n,
@@ -24371,11 +24371,11 @@
           name: d,
           readOnly: p,
           ...m
-        } = oe("RadioGroup", l8, e),
+        } = oe("RadioGroup", lF, e),
         h = Zn(d),
         [g, y] = an({ value: n, defaultValue: r, finalValue: "", onChange: i }),
         x = (_) => !p && y(typeof _ == "string" ? _ : _.currentTarget.value);
-      return f.jsx(t8, {
+      return f.jsx(tF, {
         value: { value: g, onChange: x, size: l, name: h },
         children: f.jsx(gt.Wrapper, {
           size: l,
@@ -24411,8 +24411,8 @@
     icon: "m_3e4da632",
     "indicator--outline": "m_2980836c",
   };
-  const a8 = { icon: B2 },
-    s8 = (
+  const aF = { icon: B2 },
+    sF = (
       e,
       {
         radius: t,
@@ -24443,7 +24443,7 @@
       };
     },
     hv = fe((e, t) => {
-      const n = oe("RadioIndicator", a8, e),
+      const n = oe("RadioIndicator", aF, e),
         {
           classNames: r,
           className: i,
@@ -24473,10 +24473,10 @@
           styles: s,
           unstyled: u,
           vars: d,
-          varsResolver: s8,
+          varsResolver: sF,
           rootSelector: "indicator",
         }),
-        R = r8(),
+        R = rF(),
         N = typeof x == "boolean" ? x : (R == null ? void 0 : R.checked) || !1;
       return f.jsx(J, {
         ref: t,
@@ -24496,8 +24496,8 @@
     radio: "m_8a3dbb89",
     "radio--outline": "m_1bfe9d39",
   };
-  const u8 = { labelPosition: "right" },
-    c8 = (
+  const uF = { labelPosition: "right" },
+    cF = (
       e,
       {
         size: t,
@@ -24528,7 +24528,7 @@
       };
     },
     el = fe((e, t) => {
-      const n = oe("Radio", u8, e),
+      const n = oe("Radio", uF, e),
         {
           classNames: r,
           className: i,
@@ -24564,7 +24564,7 @@
           styles: s,
           unstyled: u,
           vars: d,
-          varsResolver: c8,
+          varsResolver: cF,
         }),
         K = z2(),
         z = (K == null ? void 0 : K.size) ?? m,
@@ -24626,11 +24626,11 @@
   el.Group = pv;
   el.Card = fv;
   el.Indicator = hv;
-  const d8 = { duration: 100, transition: "fade" };
-  function f8(e, t) {
-    return { ...d8, ...t, ...e };
+  const dF = { duration: 100, transition: "fade" };
+  function fF(e, t) {
+    return { ...dF, ...t, ...e };
   }
-  function p8({ offset: e, position: t, defaultOpened: n }) {
+  function pF({ offset: e, position: t, defaultOpened: n }) {
     const [r, i] = C.useState(n),
       l = C.useRef(null),
       {
@@ -24698,7 +24698,7 @@
     );
   }
   var _f = { tooltip: "m_1b3c8819", arrow: "m_f898399f" };
-  const h8 = {
+  const hF = {
       refProp: "ref",
       withinPortal: !0,
       offset: 10,
@@ -24706,7 +24706,7 @@
       position: "right",
       zIndex: Xr("popover"),
     },
-    m8 = (e, { radius: t, color: n }) => ({
+    mF = (e, { radius: t, color: n }) => ({
       tooltip: {
         "--tooltip-radius": t === void 0 ? void 0 : yt(t),
         "--tooltip-bg": n ? Pt(n, e) : void 0,
@@ -24714,7 +24714,7 @@
       },
     }),
     mv = fe((e, t) => {
-      const n = oe("TooltipFloating", h8, e),
+      const n = oe("TooltipFloating", hF, e),
         {
           children: r,
           refProp: i,
@@ -24750,7 +24750,7 @@
           unstyled: m,
           rootSelector: "tooltip",
           vars: R,
-          varsResolver: m8,
+          varsResolver: mF,
         }),
         {
           handleMouseMove: D,
@@ -24760,7 +24760,7 @@
           boundaryRef: X,
           floating: G,
           setOpened: V,
-        } = p8({ offset: x, position: _, defaultOpened: w });
+        } = pF({ offset: x, position: _, defaultOpened: w });
       if (!rl(r))
         throw new Error(
           "[@mantine/core] Tooltip.Floating component children should be an element or a component that accepts ref, fragments, strings, numbers and other primitive values are not supported",
@@ -24804,23 +24804,23 @@
   mv.classes = _f;
   mv.displayName = "@mantine/core/TooltipFloating";
   const H2 = C.createContext(!1),
-    g8 = H2.Provider,
-    y8 = () => C.useContext(H2),
-    v8 = { openDelay: 0, closeDelay: 0 };
+    gF = H2.Provider,
+    yF = () => C.useContext(H2),
+    vF = { openDelay: 0, closeDelay: 0 };
   function gv(e) {
     const {
       openDelay: t,
       closeDelay: n,
       children: r,
-    } = oe("TooltipGroup", v8, e);
-    return f.jsx(g8, {
+    } = oe("TooltipGroup", vF, e);
+    return f.jsx(gF, {
       value: !0,
       children: f.jsx(p$, { delay: { open: t, close: n }, children: r }),
     });
   }
   gv.displayName = "@mantine/core/TooltipGroup";
   gv.extend = (e) => e;
-  function b8(e) {
+  function bF(e) {
     if (e === void 0) return { shift: !0, flip: !0 };
     const t = { ...e };
     return (
@@ -24829,8 +24829,8 @@
       t
     );
   }
-  function x8(e) {
-    const t = b8(e.middlewares),
+  function xF(e) {
+    const t = bF(e.middlewares),
       n = [xk(e.offset)];
     return (
       t.shift &&
@@ -24849,11 +24849,11 @@
       n
     );
   }
-  function w8(e) {
+  function wF(e) {
     var N, I, j;
     const [t, n] = C.useState(e.defaultOpened),
       i = typeof e.opened == "boolean" ? e.opened : t,
-      l = y8(),
+      l = yF(),
       s = Zn(),
       u = C.useCallback(
         ($) => {
@@ -24874,7 +24874,7 @@
         placement: e.position,
         open: i,
         onOpenChange: u,
-        middleware: x8(e),
+        middleware: xF(e),
       }),
       { delay: k, currentId: v, setCurrentId: S } = h$(m, { id: s }),
       { getReferenceProps: w, getFloatingProps: E } = w$([
@@ -24932,7 +24932,7 @@
       positionDependencies: [],
       middlewares: { flip: !0, shift: !0, inline: !1 },
     },
-    S8 = (e, { radius: t, color: n }) => ({
+    SF = (e, { radius: t, color: n }) => ({
       tooltip: {
         "--tooltip-radius": t === void 0 ? void 0 : yt(t),
         "--tooltip-bg": n ? Pt(n, e) : void 0,
@@ -24986,7 +24986,7 @@
         } = oe("Tooltip", _1, n),
         { dir: me } = Sa(),
         Ke = C.useRef(null),
-        Xe = w8({
+        Xe = wF({
           position: kk(me, i),
           closeDelay: d,
           openDelay: u,
@@ -25013,14 +25013,14 @@
           unstyled: v,
           rootSelector: "tooltip",
           vars: re,
-          varsResolver: S8,
+          varsResolver: SF,
         });
       if (!rl(r))
         throw new Error(
           "[@mantine/core] Tooltip component children should be an element or a component that accepts ref, fragments, strings, numbers and other primitive values are not supported",
         );
       const Je = Mt(Xe.reference, Zd(r), t),
-        $t = f8(D, { duration: 100, transition: "fade" }),
+        $t = fF(D, { duration: 100, transition: "fade" }),
         it = r.props;
       return f.jsxs(f.Fragment, {
         children: [
@@ -25096,8 +25096,8 @@
     control: "m_69686b9b",
     innerLabel: "m_78882f40",
   };
-  const _8 = { withItemsBorders: !0 },
-    C8 = (
+  const _F = { withItemsBorders: !0 },
+    CF = (
       e,
       {
         radius: t,
@@ -25119,7 +25119,7 @@
     }),
     Cf = fe((e, t) => {
       var ve, Pe;
-      const n = oe("SegmentedControl", _8, e),
+      const n = oe("SegmentedControl", _F, e),
         {
           classNames: r,
           className: i,
@@ -25157,7 +25157,7 @@
           styles: s,
           unstyled: u,
           vars: d,
-          varsResolver: C8,
+          varsResolver: CF,
         }),
         q = kt(),
         X = p.map((me) =>
@@ -25261,14 +25261,14 @@
     });
   Cf.classes = U2;
   Cf.displayName = "@mantine/core/SegmentedControl";
-  const k8 = {
+  const kF = {
       searchable: !1,
       withCheckIcon: !0,
       allowDeselect: !0,
       checkIconPosition: "left",
     },
     sl = fe((e, t) => {
-      const n = oe("Select", k8, e),
+      const n = oe("Select", kF, e),
         {
           classNames: r,
           styles: i,
@@ -25483,7 +25483,7 @@
     });
   sl.classes = { ...Jn.classes, ...Se.classes };
   sl.displayName = "@mantine/core/Select";
-  function T8({ spacing: e, verticalSpacing: t, cols: n, selector: r }) {
+  function TF({ spacing: e, verticalSpacing: t, cols: n, selector: r }) {
     var m;
     const i = kt(),
       l = t === void 0 ? e : t,
@@ -25517,14 +25517,14 @@
   function Bh(e) {
     return typeof e == "object" && e !== null ? Nn(e) : [];
   }
-  function E8(e) {
+  function EF(e) {
     return e.sort((t, n) => Ws(t) - Ws(n));
   }
-  function R8({ spacing: e, verticalSpacing: t, cols: n }) {
+  function RF({ spacing: e, verticalSpacing: t, cols: n }) {
     const r = Array.from(new Set([...Bh(e), ...Bh(t), ...Bh(n)]));
-    return E8(r);
+    return EF(r);
   }
-  function P8({ spacing: e, verticalSpacing: t, cols: n, selector: r }) {
+  function PF({ spacing: e, verticalSpacing: t, cols: n, selector: r }) {
     var p;
     const i = t === void 0 ? e : t,
       l = ou({
@@ -25532,7 +25532,7 @@
         "--sg-spacing-y": Rn(na(i)),
         "--sg-cols": (p = na(n)) == null ? void 0 : p.toString(),
       }),
-      s = R8({ spacing: e, verticalSpacing: t, cols: n }),
+      s = RF({ spacing: e, verticalSpacing: t, cols: n }),
       u = s.reduce(
         (m, h) => (
           m[h] || (m[h] = {}),
@@ -25554,9 +25554,9 @@
     return f.jsx(ay, { styles: l, container: d, selector: r });
   }
   var K2 = { container: "m_925c2d2c", root: "m_2415a157" };
-  const O8 = { cols: 1, spacing: "md", type: "media" },
+  const OF = { cols: 1, spacing: "md", type: "media" },
     uu = fe((e, t) => {
-      const n = oe("SimpleGrid", O8, e),
+      const n = oe("SimpleGrid", OF, e),
         {
           classNames: r,
           className: i,
@@ -25585,7 +25585,7 @@
       return g === "container"
         ? f.jsxs(f.Fragment, {
             children: [
-              f.jsx(P8, { ...n, selector: `.${_}` }),
+              f.jsx(PF, { ...n, selector: `.${_}` }),
               f.jsx("div", {
                 ...x("container"),
                 children: f.jsx(J, {
@@ -25598,26 +25598,26 @@
           })
         : f.jsxs(f.Fragment, {
             children: [
-              f.jsx(T8, { ...n, selector: `.${_}` }),
+              f.jsx(TF, { ...n, selector: `.${_}` }),
               f.jsx(J, { ref: t, ...x("root", { className: _ }), ...y }),
             ],
           });
     });
   uu.classes = K2;
   uu.displayName = "@mantine/core/SimpleGrid";
-  const I8 = {},
+  const IF = {},
     G2 = fe((e, t) => {
-      const { w: n, h: r, miw: i, mih: l, ...s } = oe("Space", I8, e);
+      const { w: n, h: r, miw: i, mih: l, ...s } = oe("Space", IF, e);
       return f.jsx(J, { ref: t, ...s, w: n, miw: i ?? n, h: r, mih: l ?? r });
     });
   G2.displayName = "@mantine/core/Space";
   var q2 = { root: "m_6d731127" };
-  const N8 = { gap: "md", align: "stretch", justify: "flex-start" },
-    A8 = (e, { gap: t, align: n, justify: r }) => ({
+  const NF = { gap: "md", align: "stretch", justify: "flex-start" },
+    AF = (e, { gap: t, align: n, justify: r }) => ({
       root: { "--stack-gap": Rn(t), "--stack-align": n, "--stack-justify": r },
     }),
     gn = fe((e, t) => {
-      const n = oe("Stack", N8, e),
+      const n = oe("Stack", NF, e),
         {
           classNames: r,
           className: i,
@@ -25641,16 +25641,16 @@
           styles: s,
           unstyled: u,
           vars: d,
-          varsResolver: A8,
+          varsResolver: AF,
         });
       return f.jsx(J, { ref: t, ...x("root"), variant: g, ...y });
     });
   gn.classes = q2;
   gn.displayName = "@mantine/core/Stack";
   const Y2 = C.createContext(null),
-    j8 = Y2.Provider,
-    D8 = () => C.useContext(Y2),
-    L8 = {},
+    jF = Y2.Provider,
+    DF = () => C.useContext(Y2),
+    LF = {},
     yv = fe((e, t) => {
       const {
           value: n,
@@ -25661,13 +25661,13 @@
           children: u,
           readOnly: d,
           ...p
-        } = oe("SwitchGroup", L8, e),
+        } = oe("SwitchGroup", LF, e),
         [m, h] = an({ value: n, defaultValue: r, finalValue: [], onChange: i }),
         g = (y) => {
           const x = y.currentTarget.value;
           !d && h(m.includes(x) ? m.filter((_) => _ !== x) : [...m, x]);
         };
-      return f.jsx(j8, {
+      return f.jsx(jF, {
         value: { value: m, onChange: g, size: l },
         children: f.jsx(gt.Wrapper, {
           size: l,
@@ -25689,8 +25689,8 @@
     thumb: "m_93039a1d",
     trackLabel: "m_8277e082",
   };
-  const M8 = { labelPosition: "right" },
-    $8 = (e, { radius: t, color: n, size: r }) => ({
+  const MF = { labelPosition: "right" },
+    $F = (e, { radius: t, color: n, size: r }) => ({
       root: {
         "--switch-radius": t === void 0 ? void 0 : yt(t),
         "--switch-height": Oe(r, "switch-height"),
@@ -25702,7 +25702,7 @@
       },
     }),
     ii = fe((e, t) => {
-      const n = oe("Switch", M8, e),
+      const n = oe("Switch", MF, e),
         {
           classNames: r,
           className: i,
@@ -25731,7 +25731,7 @@
           mod: K,
           ...z
         } = n,
-        q = D8(),
+        q = DF(),
         X = x || (q == null ? void 0 : q.size),
         G = Ce({
           name: "Switch",
@@ -25743,7 +25743,7 @@
           styles: s,
           unstyled: u,
           vars: d,
-          varsResolver: $8,
+          varsResolver: $F,
         }),
         { styleProps: V, rest: F } = al(z),
         A = Zn(y),
@@ -25812,7 +25812,7 @@
   ii.classes = { ...X2, ...i2 };
   ii.displayName = "@mantine/core/Switch";
   ii.Group = yv;
-  const [z8, vv] = wi("Tabs component was not found in the tree");
+  const [zF, vv] = wi("Tabs component was not found in the tree");
   var cu = {
     root: "m_89d60db1",
     "list--default": "m_576c9d4",
@@ -25825,9 +25825,9 @@
     "tab--outline": "m_b59ab47c",
     "tab--pills": "m_c3381914",
   };
-  const F8 = {},
+  const FF = {},
     bv = fe((e, t) => {
-      const n = oe("TabsList", F8, e),
+      const n = oe("TabsList", FF, e),
         {
           children: r,
           className: i,
@@ -25869,9 +25869,9 @@
     });
   bv.classes = cu;
   bv.displayName = "@mantine/core/TabsList";
-  const B8 = {},
+  const BF = {},
     xv = fe((e, t) => {
-      const n = oe("TabsPanel", B8, e),
+      const n = oe("TabsPanel", BF, e),
         {
           children: r,
           className: i,
@@ -25905,9 +25905,9 @@
     });
   xv.classes = cu;
   xv.displayName = "@mantine/core/TabsPanel";
-  const V8 = {},
+  const VF = {},
     wv = fe((e, t) => {
-      const n = oe("TabsTab", V8, e),
+      const n = oe("TabsTab", VF, e),
         {
           className: r,
           children: i,
@@ -25994,7 +25994,7 @@
   wv.displayName = "@mantine/core/TabsTab";
   const C1 =
       "Tabs.Tab or Tabs.Panel component was rendered with invalid value or without value",
-    W8 = {
+    WF = {
       keepMounted: !0,
       orientation: "horizontal",
       loop: !0,
@@ -26005,7 +26005,7 @@
       variant: "default",
       placement: "left",
     },
-    H8 = (e, { radius: t, color: n, autoContrast: r }) => ({
+    HF = (e, { radius: t, color: n, autoContrast: r }) => ({
       root: {
         "--tabs-radius": yt(t),
         "--tabs-color": Pt(n, e),
@@ -26015,7 +26015,7 @@
       },
     }),
     jt = fe((e, t) => {
-      const n = oe("Tabs", W8, e),
+      const n = oe("Tabs", WF, e),
         {
           defaultValue: r,
           value: i,
@@ -26059,9 +26059,9 @@
           styles: w,
           unstyled: E,
           vars: I,
-          varsResolver: H8,
+          varsResolver: HF,
         });
-      return f.jsx(z8, {
+      return f.jsx(zF, {
         value: {
           placement: k,
           value: z,
@@ -26104,9 +26104,9 @@
   jt.Tab = wv;
   jt.Panel = xv;
   jt.List = bv;
-  const U8 = {},
+  const UF = {},
     du = fe((e, t) => {
-      const n = oe("TextInput", U8, e);
+      const n = oe("TextInput", UF, e);
       return f.jsx(Jn, {
         component: "input",
         ref: t,
@@ -26117,15 +26117,15 @@
   du.classes = Jn.classes;
   du.displayName = "@mantine/core/TextInput";
   var Q2 = { exports: {} },
-    K8 = "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED",
-    G8 = K8,
-    q8 = G8;
+    KF = "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED",
+    GF = KF,
+    qF = GF;
   function Z2() {}
   function J2() {}
   J2.resetWarningCache = Z2;
-  var Y8 = function () {
+  var YF = function () {
     function e(r, i, l, s, u, d) {
-      if (d !== q8) {
+      if (d !== qF) {
         var p = new Error(
           "Calling PropTypes validators directly is not supported by the `prop-types` package. Use PropTypes.checkPropTypes() to call them. Read more at http://fb.me/use-check-prop-types",
         );
@@ -26161,9 +26161,9 @@
     };
     return ((n.PropTypes = n), n);
   };
-  Q2.exports = Y8();
-  var X8 = Q2.exports;
-  const le = Qs(X8);
+  Q2.exports = YF();
+  var XF = Q2.exports;
+  const le = Qs(XF);
   var Sv = { exports: {} };
   const eT = (e, t, n) => {
       const r = t < 0 ? e.length + t : t;
@@ -26173,11 +26173,11 @@
         e.splice(i, 0, l);
       }
     },
-    Q8 = (e, t, n) => ((e = [...e]), eT(e, t, n), e);
-  Sv.exports = Q8;
+    QF = (e, t, n) => ((e = [...e]), eT(e, t, n), e);
+  Sv.exports = QF;
   Sv.exports.mutate = eT;
-  var Z8 = Sv.exports;
-  const J8 = Qs(Z8);
+  var ZF = Sv.exports;
+  const JF = Qs(ZF);
   var k1 = function (t, n, r) {
       for (
         var i = t.x,
@@ -26213,13 +26213,13 @@
     tT = function (t) {
       t.preventDefault();
     },
-    eF = function () {
+    e8 = function () {
       window.addEventListener("contextmenu", tT, { capture: !0, passive: !1 });
     },
     R1 = function () {
       window.removeEventListener("contextmenu", tT);
     },
-    tF = function (t) {
+    t8 = function (t) {
       var n = t.onStart,
         r = t.onMove,
         i = t.onEnd,
@@ -26317,7 +26317,7 @@
               passive: !1,
             }),
               document.addEventListener("touchend", N),
-              eF(),
+              e8(),
               g.current.onStart &&
                 g.current.onStart({ point: z, pointInWindow: q }));
           },
@@ -26400,7 +26400,7 @@
         x ? {} : { onMouseDown: I }
       );
     },
-    nF = function (t) {
+    n8 = function (t) {
       var n = _e.useRef(null);
       if (!t) return {};
       var r = function (d) {
@@ -26444,7 +26444,7 @@
         };
       return { show: r, hide: i, setPosition: l, render: s };
     },
-    rF = "div",
+    r8 = "div",
     nT = _e.createContext(void 0),
     rT = function (t) {
       var n,
@@ -26475,7 +26475,7 @@
         S = _e.useRef(void 0),
         w = _e.useRef(void 0),
         E = _e.useRef({ x: 0, y: 0 }),
-        R = nF(h);
+        R = n8(h);
       _e.useEffect(
         function () {
           var X = (m == null ? void 0 : m.current) || document.body;
@@ -26524,7 +26524,7 @@
           },
           [m, u],
         ),
-        j = tF({
+        j = t8({
           allowDrag: l,
           containerRef: k,
           knobs: _.current,
@@ -26594,7 +26594,7 @@
               var W = w.current;
               W !== void 0 &&
                 A !== W &&
-                ((y.current = J8(y.current, A, W)), s(A, W));
+                ((y.current = JF(y.current, A, W)), s(A, W));
             }
             if (
               ((S.current = void 0),
@@ -26633,7 +26633,7 @@
           [$, D, K, z],
         );
       return _e.createElement(
-        d || rF,
+        d || r8,
         Ki(Ki(Ki({}, l ? j : {}), g), { ref: k }),
         _e.createElement(
           nT.Provider,
@@ -26666,7 +26666,7 @@
         _e.cloneElement(n, { ref: s })
       );
     };
-  function oF(e, t, n) {
+  function o8(e, t, n) {
     const r = t < 0 ? e.length + t : t;
     if (r >= 0 && r < e.length) {
       const i = n < 0 ? e.length + n : n,
@@ -26675,7 +26675,7 @@
     }
   }
   function iT(e, t, n) {
-    return ((e = [...e]), oF(e, t, n), e);
+    return ((e = [...e]), o8(e, t, n), e);
   }
   var Rd = { exports: {} };
   /**
@@ -31827,9 +31827,9 @@
       Ti ? (((Ti.exports = yl)._ = yl), (Wf._ = yl)) : (Ut._ = yl);
     }).call(Ya);
   })(Rd, Rd.exports);
-  var iF = Rd.exports;
-  const Po = Qs(iF);
-  var lF = {
+  var i8 = Rd.exports;
+  const Po = Qs(i8);
+  var l8 = {
       xmlns: "http://www.w3.org/2000/svg",
       width: 24,
       height: 24,
@@ -31840,23 +31840,23 @@
       strokeLinecap: "round",
       strokeLinejoin: "round",
     },
-    aF = Object.defineProperty,
-    sF = Object.defineProperties,
-    uF = Object.getOwnPropertyDescriptors,
+    a8 = Object.defineProperty,
+    s8 = Object.defineProperties,
+    u8 = Object.getOwnPropertyDescriptors,
     Pd = Object.getOwnPropertySymbols,
     lT = Object.prototype.hasOwnProperty,
     aT = Object.prototype.propertyIsEnumerable,
     P1 = (e, t, n) =>
       t in e
-        ? aF(e, t, { enumerable: !0, configurable: !0, writable: !0, value: n })
+        ? a8(e, t, { enumerable: !0, configurable: !0, writable: !0, value: n })
         : (e[t] = n),
     O1 = (e, t) => {
       for (var n in t || (t = {})) lT.call(t, n) && P1(e, n, t[n]);
       if (Pd) for (var n of Pd(t)) aT.call(t, n) && P1(e, n, t[n]);
       return e;
     },
-    cF = (e, t) => sF(e, uF(t)),
-    dF = (e, t) => {
+    c8 = (e, t) => s8(e, u8(t)),
+    d8 = (e, t) => {
       var n = {};
       for (var r in e) lT.call(e, r) && t.indexOf(r) < 0 && (n[r] = e[r]);
       if (e != null && Pd)
@@ -31872,11 +31872,11 @@
             stroke: p = 2,
             children: m,
           } = s,
-          h = dF(s, ["color", "size", "stroke", "children"]);
+          h = d8(s, ["color", "size", "stroke", "children"]);
         return C.createElement(
           "svg",
           O1(
-            cF(O1({ ref: l }, lF), {
+            c8(O1({ ref: l }, l8), {
               width: d,
               height: d,
               stroke: u,
@@ -31898,16 +31898,16 @@
         r
       );
     },
-    fF = Zt("alert-circle", "IconAlertCircle", [
+    f8 = Zt("alert-circle", "IconAlertCircle", [
       ["path", { d: "M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0", key: "svg-0" }],
       ["path", { d: "M12 8v4", key: "svg-1" }],
       ["path", { d: "M12 16h.01", key: "svg-2" }],
     ]),
-    pF = Zt("arrows-sort", "IconArrowsSort", [
+    p8 = Zt("arrows-sort", "IconArrowsSort", [
       ["path", { d: "M3 9l4 -4l4 4m-4 -4v14", key: "svg-0" }],
       ["path", { d: "M21 15l-4 4l-4 -4m4 4v-14", key: "svg-1" }],
     ]),
-    hF = Zt("box-align-top", "IconBoxAlignTop", [
+    h8 = Zt("box-align-top", "IconBoxAlignTop", [
       [
         "path",
         {
@@ -31928,7 +31928,7 @@
     sT = Zt("chevron-down", "IconChevronDown", [
       ["path", { d: "M6 9l6 6l6 -6", key: "svg-0" }],
     ]),
-    mF = Zt("chevron-up", "IconChevronUp", [
+    m8 = Zt("chevron-up", "IconChevronUp", [
       ["path", { d: "M6 15l6 -6l6 6", key: "svg-0" }],
     ]),
     uT = Zt("copy", "IconCopy", [
@@ -31947,7 +31947,7 @@
         },
       ],
     ]),
-    gF = Zt("device-mobile", "IconDeviceMobile", [
+    g8 = Zt("device-mobile", "IconDeviceMobile", [
       [
         "path",
         {
@@ -31958,7 +31958,7 @@
       ["path", { d: "M11 4h2", key: "svg-1" }],
       ["path", { d: "M12 17v.01", key: "svg-2" }],
     ]),
-    yF = Zt("device-tablet", "IconDeviceTablet", [
+    y8 = Zt("device-tablet", "IconDeviceTablet", [
       [
         "path",
         {
@@ -31998,7 +31998,7 @@
         },
       ],
     ]),
-    vF = Zt("info-circle", "IconInfoCircle", [
+    v8 = Zt("info-circle", "IconInfoCircle", [
       ["path", { d: "M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0", key: "svg-0" }],
       ["path", { d: "M12 9h.01", key: "svg-1" }],
       ["path", { d: "M11 12h1v4h1", key: "svg-2" }],
@@ -32024,7 +32024,7 @@
         { d: "M16.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0", key: "svg-3" },
       ],
     ]),
-    bF = Zt("settings", "IconSettings", [
+    b8 = Zt("settings", "IconSettings", [
       [
         "path",
         {
@@ -32048,17 +32048,17 @@
       ["path", { d: "M18 6l-12 12", key: "svg-0" }],
       ["path", { d: "M6 6l12 12", key: "svg-1" }],
     ]);
-  const xF = "_sortablePillsInput_19b4o_1",
-    wF = "_sortableList_19b4o_7",
-    SF = "_draggedItem_19b4o_14",
-    _F = "_footerHint_19b4o_21",
+  const x8 = "_sortablePillsInput_19b4o_1",
+    w8 = "_sortableList_19b4o_7",
+    S8 = "_draggedItem_19b4o_14",
+    _8 = "_footerHint_19b4o_21",
     Ac = {
-      sortablePillsInput: xF,
-      sortableList: wF,
-      draggedItem: SF,
-      footerHint: _F,
+      sortablePillsInput: x8,
+      sortableList: w8,
+      draggedItem: S8,
+      footerHint: _8,
     };
-  function CF({
+  function C8({
     value: e = [],
     label: t = null,
     placeholder: n = null,
@@ -32290,7 +32290,7 @@
       ],
     });
   }
-  const kF = [
+  const k8 = [
     "🍎 Apples",
     "🍌 Bananas",
     "🥦 Broccoli",
@@ -32343,7 +32343,7 @@
         })
       );
     }
-    const v = R(t || kF),
+    const v = R(t || k8),
       S = (I) => (typeof I != "string" ? I : I.replace("[pro]", "").trim()),
       w = new Map(v.map((I) => [I.value, S(I.label ?? I.value)])),
       E = k(v, e, i).map((I) => {
@@ -32453,7 +32453,7 @@
       ],
     });
   }
-  const TF = `<svg width="16" height="16" fill="none"  viewBox="0 0 16 16">
+  const T8 = `<svg width="16" height="16" fill="none"  viewBox="0 0 16 16">
     <path d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5" 
     fill="currentColor"
     stroke="currentColor"
@@ -32462,7 +32462,7 @@
     stroke-linejoin="round"
     />
   </svg>`;
-  function EF({ label: e = !1, onChange: t = !1, value: n = [] }) {
+  function E8({ label: e = !1, onChange: t = !1, value: n = [] }) {
     return f.jsx(hT, {
       onChange: t,
       value: n,
@@ -32476,7 +32476,7 @@
             children: [
               f.jsx("span", {
                 style: { display: "inline-flex" },
-                dangerouslySetInnerHTML: { __html: TF },
+                dangerouslySetInnerHTML: { __html: T8 },
               }),
               " ",
               f.jsx("span", {
@@ -32493,7 +32493,7 @@
             gap: "5",
             wrap: "nowrap",
             children: [
-              f.jsx(yF, { size: "1.2em" }),
+              f.jsx(y8, { size: "1.2em" }),
               " ",
               f.jsx("span", {
                 style: { verticalAlign: "middle" },
@@ -32509,7 +32509,7 @@
             gap: "5",
             wrap: "nowrap",
             children: [
-              f.jsx(gF, { size: "1.2em" }),
+              f.jsx(g8, { size: "1.2em" }),
               " ",
               f.jsx("span", {
                 style: { verticalAlign: "middle" },
@@ -32531,7 +32531,7 @@
       overrideSelectedIndex: null,
     },
     gT = C.createContext(mT);
-  function RF(e, t) {
+  function R8(e, t) {
     switch (t.type) {
       case "search/changed":
         return { ...e, searchKeywords: t.payload };
@@ -32552,7 +32552,7 @@
         throw new Error("Unknown action type :", t.type);
     }
   }
-  function PF({
+  function P8({
     taxonomyTerms: e,
     children: t,
     specialOpsData: n = [],
@@ -32565,22 +32565,22 @@
     cascadeSelection: p = !1,
   }) {
     const [{ openIds: m, searchKeywords: h, overrideSelectedIndex: g }, y] =
-        C.useReducer(RF, mT),
+        C.useReducer(R8, mT),
       x = { matchStrictness: l },
       _ = u && e === null,
       k = e ? { id: 0, children: [...e] } : { id: 0 },
-      v = OF(k, r),
+      v = O8(k, r),
       S = Pa(),
-      w = ($) => NF(k, $),
-      E = ($) => IF(k, $, r),
+      w = ($) => N8(k, $),
+      E = ($) => I8(k, $, r),
       R = vT(k).reduce(($, D) => {
         if (
           !D.id ||
-          (!h && jF(k, D.id, m)) ||
+          (!h && j8(k, D.id, m)) ||
           (h && D.label.toLowerCase().indexOf(h.toLowerCase()) === -1)
         )
           return $;
-        D.hierarchyLabels = AF(k, D.id);
+        D.hierarchyLabels = A8(k, D.id);
         const K = Od(k, D.id);
         return (
           (D.closestParentId = K.length === 1 ? null : K[K.length - 1]),
@@ -32607,7 +32607,7 @@
       },
       j = h ? { id: 0, children: R } : k;
     return (
-      DF(j),
+      D8(j),
       g !== null &&
         (S.resetSelectedOption(), S.updateSelectedOptionIndex("selected")),
       f.jsx(gT.Provider, {
@@ -32668,7 +32668,7 @@
     }
     return [];
   }
-  const OF = (e, t) => {
+  const O8 = (e, t) => {
     const n = [],
       r = (s, u) => {
         if (!s.children) return 0;
@@ -32705,7 +32705,7 @@
       n
     );
   };
-  function IF(e, t, n) {
+  function I8(e, t, n) {
     const r = [];
     function i(s) {
       if ((s.id !== t && n.includes(s.id) && r.push(s.id), s.children))
@@ -32720,7 +32720,7 @@
     }
     return (l(e), r.length);
   }
-  const NF = (e, t) => {
+  const N8 = (e, t) => {
     let n = 0;
     const r = (l) => {
         if (!l.children || l.children.length === 0) return 0;
@@ -32742,7 +32742,7 @@
       for (const n of e.children) vT(n, t);
     return t;
   }
-  function AF(e, t) {
+  function A8(e, t) {
     const n = [];
     function r(i) {
       if (i.id === t)
@@ -32759,11 +32759,11 @@
     }
     return (r(e), n.reverse());
   }
-  const jF = (e, t, n) => {
+  const j8 = (e, t, n) => {
     const r = Od(e, t);
     return !(r.length === 1 || Po.difference(r, n).length === 1);
   };
-  function DF(e) {
+  function D8(e) {
     function t(n) {
       n &&
         typeof n == "object" &&
@@ -32774,10 +32774,10 @@
     }
     return (t(e), e);
   }
-  const LF = "_icon_tbens_5",
-    N1 = { icon: LF },
+  const L8 = "_icon_tbens_5",
+    N1 = { icon: L8 },
     bT = C.createContext(null);
-  function MF({ debug: e = !1 }) {
+  function M8({ debug: e = !1 }) {
     const {
         ids: t,
         openIds: n,
@@ -32872,7 +32872,7 @@
                   f.jsx(Ue, {
                     fz: "16",
                     ml: "0",
-                    children: $F(e.label, r(e.id), i(e.id)),
+                    children: $8(e.label, r(e.id), i(e.id)),
                   }),
                   e.hierarchyLabels &&
                     e.hierarchyLabels.length > 1 &&
@@ -32901,7 +32901,7 @@
                 f.jsx(J, {
                   onClick: (k) => l(e.id, k),
                   children: s.includes(e.id)
-                    ? f.jsx(mF, { className: N1.icon })
+                    ? f.jsx(m8, { className: N1.icon })
                     : f.jsx(sT, { className: N1.icon }),
                 }),
             ],
@@ -32946,11 +32946,11 @@
       ],
     });
   }
-  function $F(e, t, n) {
+  function $8(e, t, n) {
     return t ? (t && !n ? `${e} (${t})` : `${e} (${n}/${t})`) : e;
   }
-  const zF = "_loadingRing_1ua42_11",
-    A1 = { loadingRing: zF };
+  const z8 = "_loadingRing_1ua42_11",
+    A1 = { loadingRing: z8 };
   function wT({
     taxonomyTerms: e,
     label: t = "",
@@ -32965,7 +32965,7 @@
     noTermsAvailableMessage: p = "No terms available",
     selectParentIndependently: m = !1,
   }) {
-    return f.jsx(PF, {
+    return f.jsx(P8, {
       taxonomyTerms: e,
       specialOpsData: i
         ? [
@@ -32991,7 +32991,7 @@
       children: f.jsxs("div", {
         children: [
           t && f.jsx(Jr, { children: t }),
-          f.jsx(FF, {
+          f.jsx(F8, {
             placeholder: n,
             taxonomySelected: u,
             noTaxonomySelectedMessage: d,
@@ -33001,7 +33001,7 @@
       }),
     });
   }
-  function FF({
+  function F8({
     placeholder: e,
     taxonomySelected: t,
     noTaxonomySelectedMessage: n,
@@ -33225,7 +33225,7 @@
                       D,
                     ),
                   ),
-                  f.jsx(MF, {}),
+                  f.jsx(M8, {}),
                 ],
               }),
               m &&
@@ -33234,7 +33234,7 @@
                   pl: "10",
                   gap: "0",
                   children: [
-                    f.jsx(fF, {
+                    f.jsx(f8, {
                       style: {
                         width: 18,
                         verticalAlign: "middle",
@@ -33278,7 +33278,7 @@
       ],
     });
   }
-  function BF({ data: e, value: t, onChange: n }) {
+  function B8({ data: e, value: t, onChange: n }) {
     function r(i, l) {
       const s = i.findIndex((u) => u.value === l);
       if (s !== -1) {
@@ -33371,7 +33371,7 @@
     matchStrictness: "ANY",
     key: vo(),
   };
-  function VF({
+  function V8({
     label: e = null,
     taxonomyType: t = null,
     onChangeRules: n = null,
@@ -33478,7 +33478,7 @@
                     gap: "5",
                     children: [
                       f.jsx(Ue, { children: "Rule relationship:" }),
-                      f.jsx(BF, {
+                      f.jsx(B8, {
                         data: [
                           { label: "AND", value: "AND" },
                           { label: "OR", value: "OR" },
@@ -33517,10 +33517,10 @@
       ],
     });
   }
-  const WF = "_link_pmq7g_1",
-    HF = "_moveArrow_pmq7g_10",
-    D1 = { link: WF, moveArrow: HF };
-  function UF({ config: e, id_prefix: t, isPro: n, showProOptions: r }) {
+  const W8 = "_link_pmq7g_1",
+    H8 = "_moveArrow_pmq7g_10",
+    D1 = { link: W8, moveArrow: H8 };
+  function U8({ config: e, id_prefix: t, isPro: n, showProOptions: r }) {
     const i = (u) => {
       const d = document.querySelector(
         `[id="${t}-${u.toLowerCase().replace(/\s+/g, "-")}"]`,
@@ -33581,24 +33581,24 @@
       }),
     });
   }
-  const KF = "_dropdownMaxHeight1000_6fazw_1",
-    GF = "_proBadge_6fazw_96",
-    qF = "_section_6fazw_107",
-    YF = "_sectionHeader_6fazw_118",
-    XF = "_sectionChevron_6fazw_127",
-    QF = "_sectionBody_6fazw_142",
-    ZF = "_optionCell_6fazw_147",
-    JF = "_optionsGridTwoCol_6fazw_155",
+  const K8 = "_dropdownMaxHeight1000_6fazw_1",
+    G8 = "_proBadge_6fazw_96",
+    q8 = "_section_6fazw_107",
+    Y8 = "_sectionHeader_6fazw_118",
+    X8 = "_sectionChevron_6fazw_127",
+    Q8 = "_sectionBody_6fazw_142",
+    Z8 = "_optionCell_6fazw_147",
+    J8 = "_optionsGridTwoCol_6fazw_155",
     e9 = "_optionsGridSingle_6fazw_156",
     Or = {
-      dropdownMaxHeight1000: KF,
-      proBadge: GF,
-      section: qF,
-      sectionHeader: YF,
-      sectionChevron: XF,
-      sectionBody: QF,
-      optionCell: ZF,
-      optionsGridTwoCol: JF,
+      dropdownMaxHeight1000: K8,
+      proBadge: G8,
+      section: q8,
+      sectionHeader: Y8,
+      sectionChevron: X8,
+      sectionBody: Q8,
+      optionCell: Z8,
+      optionsGridTwoCol: J8,
       optionsGridSingle: e9,
     },
     _T = C.createContext(),
@@ -34397,7 +34397,7 @@
                                 onChange: (S) => h(v.key, S, v.affectedValues),
                               }),
                             v.inputType === "taxonomyRules" &&
-                              f.jsx(VF, {
+                              f.jsx(V8, {
                                 label: kn(v, u),
                                 rules: t[v.key],
                                 onChangeRules: (S) => h([v.key], S),
@@ -34518,7 +34518,7 @@
                                 isPro: d,
                               }),
                             v.inputType === "pillsInputSortable" &&
-                              f.jsx(CF, {
+                              f.jsx(C8, {
                                 label: kn(v, u),
                                 placeholder: v.placeholder ? v.placeholder : "",
                                 value: t[v.key] || [],
@@ -34527,7 +34527,7 @@
                                 disableSorting: !!v.disableSorting,
                               }),
                             v.inputType === "selectDevices" &&
-                              f.jsx(EF, {
+                              f.jsx(E8, {
                                 label: kn(v, u),
                                 value: t[v.key] || [],
                                 onChange: (S) => h(v.key, S),
@@ -34566,7 +34566,7 @@
                                 value: t[v.key],
                               }),
                             v.inputType === "indexOfSettings" &&
-                              f.jsx(UF, {
+                              f.jsx(U8, {
                                 config: r,
                                 id_prefix: _,
                                 isPro: d,
@@ -34874,7 +34874,7 @@
                               value: x.groupLabel,
                               leftSection:
                                 x.groupLabel === "General"
-                                  ? f.jsx(bF, { size: 16 })
+                                  ? f.jsx(b8, { size: 16 })
                                   : f.jsx(I1, { size: 16 }),
                               fw: 500,
                               styles: { section: { marginRight: 0 } },
@@ -34929,9 +34929,9 @@
                             value: x.groupLabel,
                             leftSection:
                               x.groupLabel === "heading"
-                                ? f.jsx(hF, { size: 16 })
+                                ? f.jsx(h8, { size: 16 })
                                 : x.groupLabel === "sorting"
-                                  ? f.jsx(pF, { size: 16 })
+                                  ? f.jsx(p8, { size: 16 })
                                   : f.jsx(I1, { size: 16 }),
                             fw: 500,
                             styles: { section: { marginRight: 0 } },
@@ -35122,7 +35122,7 @@
                           borderLeft: "none",
                         },
                       },
-                      children: f.jsx(vF, {
+                      children: f.jsx(v8, {
                         size: 16,
                         style: { cursor: "help" },
                         color: "gray",
@@ -36891,7 +36891,7 @@
       },
       {
         type: "section",
-        label: "Auto scroll after filtering",
+        label: "Auto scroll after pagination",
         options: [
           {
             tooltip: {
@@ -37074,6 +37074,36 @@
               { operator: "TRUE", otherOptionKey: "dynamicHideFilters" },
             ],
             isPRO: !0,
+          },
+          {
+            tooltip: {
+              facilityDescription:
+                'When empty filter options are hidden, also hide a whole category, attribute, tag, brand, or taxonomy filter if only one option would still return results. There is nothing left to choose. The current selection still applies and can be cleared with Clear filters. This does nothing unless "Hide empty navigation filter options" is on.',
+              shortcodeExample:
+                '[product_table id="123" dynamic_hide_single_option_filters="category, attribute, tag, brand, taxonomy"]',
+              shortcodeOption: "dynamic_hide_single_option_filters",
+              shortcodeDescription:
+                "Enter the filter types you want this option to apply on. Separate multiple types with commas.",
+            },
+            key: "dynamicHideSingleOptionFilters",
+            label: "Hide navigation filters with only one option",
+            inputType: "searchableMultiSelect",
+            conditions: [
+              { operator: "TRUE", otherOptionKey: "dynamicHideFilters" },
+            ],
+            isPRO: !0,
+            options: [
+              { label: "Category", value: "category" },
+              { label: "Attribute", value: "attribute" },
+              { label: "Price", value: "price" },
+              { label: "Tag", value: "tag" },
+              { label: "Availability", value: "availability" },
+              { label: "On sale", value: "onSale" },
+              { label: "Custom field", value: "customField" },
+              { label: "Taxonomy", value: "taxonomy" },
+              { label: "Brand", value: "brand" },
+              { label: "Favorite", value: "favorite" },
+            ],
           },
         ],
       },
