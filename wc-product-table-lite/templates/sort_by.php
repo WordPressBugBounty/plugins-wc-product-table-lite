@@ -358,6 +358,65 @@ if (empty($_GET[$field_name_orderby])) {
     $current_params['filter'] = 'orderby';
     wcpt_update_user_filters($current_params, true);
 
+    //-- -- raw orderby from readable URLs / shared links (e.g. price-desc, title)
+  } else {
+    $match = array(
+      'orderby' => $orderby,
+      'order' => !empty($_GET[$table_id . '_order']) ? $_GET[$table_id . '_order'] : '',
+      'meta_key' => !empty($_GET[$table_id . '_meta_key']) ? $_GET[$table_id . '_meta_key'] : '',
+    );
+
+    if (!empty($_GET[$table_id . '_column_orderby_attribute'])) {
+      $match['orderby_attribute'] = $_GET[$table_id . '_column_orderby_attribute'];
+    }
+    if (!empty($_GET[$table_id . '_orderby_attribute'])) {
+      $match['orderby_attribute'] = $_GET[$table_id . '_orderby_attribute'];
+    }
+    if (!empty($_GET[$table_id . '_column_orderby_taxonomy'])) {
+      $match['orderby_taxonomy'] = $_GET[$table_id . '_column_orderby_taxonomy'];
+    }
+
+    // sort=vehicle-make[-desc] from readable URLs → attribute sort
+    if (
+      empty($match['orderby_attribute']) &&
+      !in_array($orderby, array('price', 'price-desc', 'rating', 'popularity', 'rand', 'title', 'menu_order', 'id', 'sku', 'sku_num', 'date', 'modified', 'content', 'category', 'brand', 'attribute', 'attribute_num', 'taxonomy', 'relevance'), true)
+    ) {
+      $attr_tax = taxonomy_exists('pa_' . $orderby) ? 'pa_' . $orderby : (taxonomy_exists($orderby) ? $orderby : '');
+      if ($attr_tax && strpos($attr_tax, 'pa_') === 0) {
+        $match['orderby'] = 'attribute';
+        $match['orderby_attribute'] = $attr_tax;
+      } elseif ($attr_tax) {
+        $match['orderby'] = 'taxonomy';
+        $match['orderby_taxonomy'] = $attr_tax;
+      }
+    }
+
+    $selected_index = wcpt_sortby_get_matching_option_index($match, $dropdown_options);
+
+    if ($selected_index !== false) {
+      $current_params = $dropdown_options[$selected_index];
+      if (!empty($match['order'])) {
+        $current_params['order'] = $match['order'];
+      }
+      $current_params['filter'] = 'orderby';
+      wcpt_update_user_filters($current_params, true);
+    } else {
+      // Keep query orderby working even when no dropdown option matches
+      $selected_index = $default_index;
+      $current_params = array(
+        'filter' => 'orderby',
+        'orderby' => $match['orderby'],
+        'order' => !empty($match['order']) ? $match['order'] : (!empty($default_params['order']) ? $default_params['order'] : 'ASC'),
+        'meta_key' => !empty($match['meta_key']) ? $match['meta_key'] : '',
+      );
+      if (!empty($match['orderby_attribute'])) {
+        $current_params['orderby_attribute'] = $match['orderby_attribute'];
+      }
+      if (!empty($match['orderby_taxonomy'])) {
+        $current_params['orderby_taxonomy'] = $match['orderby_taxonomy'];
+      }
+      wcpt_update_user_filters($current_params, true);
+    }
   }
 
 }

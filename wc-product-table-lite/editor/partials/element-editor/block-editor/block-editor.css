@@ -221,6 +221,17 @@ body.wcpt-be-lightbox-on {
   z-index: -1;
 }
 
+.wcpt-block-editor-lightbox-content > h2 + .wcpt-editor-row-option {
+  margin-top: 15px !important;
+}
+
+.wcpt-block-editor-lightbox-content
+  > h2
+  + [wcpt-condition-prop="_pro_required"][wcpt-disabled]
+  + .wcpt-editor-row-option {
+  margin-top: 15px !important;
+}
+
 .wcpt-block-editor-lightbox-tray {
   position: absolute;
   right: -65px;
@@ -312,7 +323,7 @@ body.wcpt-be-lightbox-on {
 
 .wcpt-block-editor-element-type-list__search {
   background: #f7f7f7;
-  margin: 20px 0;
+  margin: 35px 0 20px;
   height: 40px;
   border-radius: 5px;
   position: relative;

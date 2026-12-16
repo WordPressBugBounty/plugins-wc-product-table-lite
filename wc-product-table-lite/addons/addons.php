@@ -52,13 +52,24 @@
 
     <a href="https://pro.wcproducttable.com/downloads/addon-speed-boost-cache/" class="addon" target="_blank">
       <img class="addon__thumb" src="<?php echo WCPT_PLUGIN_URL; ?>addons/images/speed-boost-cache.jpg"
-        alt="Global term relabel">
+        alt="Speed boost cache">
       <span class="addon__name">
         Speed boost cache </span>
       <span class="addon__description">
         Speed up your product tables by caching the table data. Greatly improve your shop UX for your customers by
         providing fast
         results.
+      </span>
+    </a>
+
+    <a href="https://pro.wcproducttable.com/downloads/addon-request-a-quote/" class="addon" target="_blank">
+      <img class="addon__thumb" src="<?php echo WCPT_PLUGIN_URL; ?>addons/images/request-a-quote.jpg"
+        alt="Request a Quote">
+      <span class="addon__name">
+        Request a Quote </span>
+      <span class="addon__description">
+        Turn product tables into a request-for-quote flow. Shoppers submit quote lists, you set prices and convert paid
+        quotes into orders.
       </span>
     </a>
   </div>

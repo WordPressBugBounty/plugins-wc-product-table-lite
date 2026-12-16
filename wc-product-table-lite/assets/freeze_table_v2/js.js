@@ -98,6 +98,18 @@
     _sticky_outer_heading: true,
   };
 
+  // True when this breakpoint asks for freeze-table chrome (not mere overflow).
+  FreezeTable.prototype.features_requested = function (settings) {
+    settings = settings || this.get_breakpoint_options();
+    return !!(
+      settings.left ||
+      settings.right ||
+      settings.heading ||
+      settings.grab_and_scroll ||
+      settings.tableWidth
+    );
+  };
+
   // toggle based on breakpoint settings
   FreezeTable.prototype.maybe_disable = function () {
     var settings = this.get_breakpoint_options(),
@@ -115,11 +127,26 @@
 
     $(window).off("resize.ft" + this.namespace);
 
+    // No freeze columns / heading / grab-scroll / forced width on this
+    // breakpoint — do not wrap. Horizontal overflow is already handled by
+    // .wcpt-table-scroll-wrapper-outer { overflow-x: auto }.
+    if (!this.features_requested(settings)) {
+      this.unwrap();
+      $(window).on(
+        "resize.ft" + this.namespace,
+        $.proxy(this, "throttle_build"),
+      );
+      return true;
+    }
+
+    // Features that only matter with overflow (e.g. grab_and_scroll alone)
+    // can stay unwrapped while the table still fits the container.
     if (
       table_compressed_width <= container_width &&
       !settings.left &&
       !settings.right &&
-      !settings.heading
+      !settings.heading &&
+      !settings.tableWidth
     ) {
       this.unwrap();
 
@@ -770,6 +797,11 @@
   };
 
   FreezeTable.prototype.wrapper_wheel = function (e) {
+    // Sticky heading alone does not need scroll hijack when the table fits.
+    if (!this.horizontal_overflow_active()) {
+      return true;
+    }
+
     if (
       e.originalEvent.deltaY &&
       (!e.originalEvent.deltaX ||
@@ -811,6 +843,14 @@
   };
 
   FreezeTable.prototype.wrapper_touch = function (e) {
+    // No horizontal overflow → let the page scroll normally (sticky heading only).
+    if (!this.horizontal_overflow_active()) {
+      this.ev.prevClientX = false;
+      this.ev.prevClientY = false;
+      this.ev.animScroll = false;
+      return;
+    }
+
     if (e.type == "touchstart") {
       this.el.$scrollOverlay.stop(true);
     }
@@ -1169,7 +1209,9 @@
   };
 
   FreezeTable.prototype.apply_intrinsic_dimensions = function () {
-    this.el.$wrapper.addClass("frzTbl--intrinsic-height");
+    this.el.$wrapper.addClass(
+      "frzTbl--intrinsic-height frzTbl--hide-antiscroll",
+    );
     this.el.$wrapper.css({
       height: "",
       minHeight: "",
@@ -1180,6 +1222,11 @@
       minHeight: "",
       minWidth: "",
     });
+    // Reset any leftover scrollport so page scroll isn't trapped.
+    if (this.el.$scrollOverlay && this.el.$scrollOverlay[0]) {
+      this.el.$scrollOverlay[0].scrollLeft = 0;
+      this.el.$scrollOverlay[0].scrollTop = 0;
+    }
   };
 
   FreezeTable.prototype.apply_wrapper_sizing_for_current_mode = function () {
@@ -1430,7 +1477,7 @@
     if (this.el.$table.width() - this.el.$wrapper.width() < 5) {
       this.el.$wrapper.addClass("frzTbl--hide-antiscroll");
     } else {
-      this.el.$wrapper.removeClass("frzTbl--show-antiscroll");
+      this.el.$wrapper.removeClass("frzTbl--hide-antiscroll");
     }
   };
 

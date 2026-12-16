@@ -17,8 +17,6 @@
   </label>
 </div>
 
-<?php wcpt_editor_more_options_container_start(); ?>
-
 <!-- display as chips -->
 <div class="wcpt-editor-row-option">
   <label>
@@ -130,8 +128,6 @@
 
   </div>
 </div>
-
-<?php wcpt_editor_more_options_container_end(); ?>
 
 <?php include('style/parent-child.php'); ?>
 

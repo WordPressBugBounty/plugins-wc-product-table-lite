@@ -129,7 +129,8 @@
 
 <!-- only border top and bottom -->
 <?php foreach (['column', 'justified', 'row', 'grid'] as $layout): ?>
-  <div wcpt-panel-condition="prop" wcpt-condition-prop="layout" wcpt-condition-val="<?php echo $layout; ?>">
+  <div class="wcpt-editor-row-option" wcpt-panel-condition="prop" wcpt-condition-prop="layout"
+    wcpt-condition-val="<?php echo $layout; ?>">
     <div class="wcpt-editor-row-option" wcpt-panel-condition="prop"
       wcpt-condition-prop="<?php echo $layout; ?>_border_and_padding" wcpt-condition-val="true">
       <label>

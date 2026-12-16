@@ -2746,7 +2746,9 @@ input.wcpt-width--50-percent {
 /* let the section's own padding own the bottom spacing (avoids doubled / missing gaps) */
 .wcpt-settings
   .wcpt-toggle-options
-  .wcpt-editor-row-option:last-child:not(.wcpt-toggle-options) {
+  .wcpt-editor-row-option:last-child:not(
+    .wcpt-toggle-options > .wcpt-editor-row-option
+  ) {
   padding-bottom: 0;
 }
 

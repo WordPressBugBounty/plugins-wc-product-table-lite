@@ -4,6 +4,18 @@
   <input type="text" wcpt-model-key="html_class" />
 </div>
 
+<!-- Column vertical alignment -->
+<div class="wcpt-editor-row-option wcpt-nav-row-style-vertical-align">
+  <label>Column vertical alignment</label>
+  <select wcpt-model-key="vertical_align">
+    <option value="">Auto</option>
+    <option value="top">Top</option>
+    <option value="middle">Middle</option>
+    <option value="bottom">Bottom</option>
+    <option value="baseline">Baseline</option>
+  </select>
+</div>
+
 <div class="wcpt-editor-row-option" wcpt-model-key="style">
 
   <div class="wcpt-editor-row-option" wcpt-model-key="[id]">

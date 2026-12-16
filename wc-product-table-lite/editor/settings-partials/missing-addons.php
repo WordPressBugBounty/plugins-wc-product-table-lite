@@ -86,11 +86,11 @@ function wcpt_settings_addon_catalog()
       'panel' => array('WCPT_SBC_Settings', 'render_panel'),
     ),
     array(
-      'heading' => 'Addon: Copy attributes to custom fields',
-      'anchor' => 'copy_attribute_to_meta',
-      'url' => 'https://wcproducttable.com/',
-      'description' => 'Copies global product attribute values into product custom fields, so the table can read those values anywhere it uses a custom field.',
-      'panel' => 'wcpt_attr_to_meta_settings_panel',
+      'heading' => 'Addon: Request a Quote',
+      'anchor' => 'request_a_quote',
+      'url' => 'https://pro.wcproducttable.com/downloads/addon-request-a-quote/',
+      'description' => 'Let shoppers build a quote list from your product tables, then submit a request. Review requests under WooCommerce → Quotes, set prices, email offers, and move paid quotes into Orders automatically.',
+      'panel' => array('WCPT\Quote\Settings', 'panel'),
     ),
   );
 }

@@ -2,9 +2,9 @@
 Contributors: wcproducttable
 Tags: woocommerce product table, product table for woocommerce, wc product table, woocommerce product list, woocommerce product table plugin, product table
 Requires at least: 6.0
-Tested up to: 7.1.4
+Tested up to: 7.2.0
 Requires PHP: 7.4
-Stable tag: 5.8.2
+Stable tag: 5.8.6
 License: GPLv2
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html
 
@@ -159,6 +159,21 @@ Please report security bugs found in the source code of the WooCommerce Product 
 8. WooCommerce Electronics Store Custom Grid Layout Example
 
 == Changelog ==
+
+= 5.8.6 (16th December '26) =
+
+Added
+* Clean / readable filter url options in the plugin's global settings [PRO]
+* Responsive navigation gets new 'split view' and 'combobox' display options
+* Compatibility with new 'Request a Quote' addon [PRO]
+
+Improved
+* Several UX improvements in the editor and the frontend tables
+* Dynamic / adaptive filtering performance improved
+
+Fixed
+* Product categories correctly resolved when updating from old version
+* Security vulnerability resolved (credit: 0xbaaba)
 
 = 5.8.2 (29th November '26) =
 

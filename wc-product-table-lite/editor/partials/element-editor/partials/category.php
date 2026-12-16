@@ -17,8 +17,6 @@
   </label>
 </div>
 
-<?php wcpt_editor_more_options_container_start(); ?>
-
 <!-- display as chips -->
 <div class="wcpt-editor-row-option">
   <label>
@@ -41,7 +39,8 @@
 <div class="wcpt-editor-row-option">
   <label>
     Exclude category by slug
-    <small>Enter one category slug <em>per line</em></small>
+    <small>Enter one <a href="<?php echo esc_url(admin_url('edit-tags.php?taxonomy=product_cat&post_type=product')); ?>"
+        target="_blank">category slug</a> <em>per line</em></small>
   </label>
   <textarea wcpt-model-key="exclude_terms"></textarea>
 </div>
@@ -124,8 +123,6 @@
 
   </div>
 </div>
-
-<?php wcpt_editor_more_options_container_end(); ?>
 
 <?php include('style/parent-child.php'); ?>
 

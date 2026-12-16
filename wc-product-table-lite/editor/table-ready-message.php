@@ -143,6 +143,14 @@ function wcpt_maybe_display_table_ready_message($post_id = false)
           <?php esc_html_e('to know more about the feature.', 'wc-product-table'); ?>
         </li>
       <?php endif; ?>
+      <?php if (stripos($preset_slug, 'attribute') !== false || stripos($preset_name, 'attribute') !== false): ?>
+        <li>
+          <?php esc_html_e('See the', 'wc-product-table'); ?>
+          <a href="https://wcproducttable.com/documentation/adding-attribute-columns-in-your-woocommerce-product-table" target="_blank"
+            rel="noopener noreferrer"><?php esc_html_e('attribute columns documentation', 'wc-product-table'); ?><?php wcpt_icon('external-link', 'wcpt-table-ready-message__external-icon'); ?></a>
+          <?php esc_html_e('to know more about the feature.', 'wc-product-table'); ?>
+        </li>
+      <?php endif; ?>
       <li class="wcpt-table-ready-message__edit-guide">
         <?php esc_html_e('Help doc:', 'wc-product-table'); ?>
         <a href="<?php echo esc_url($edit_doc_url); ?>" target="_blank" rel="noopener noreferrer">

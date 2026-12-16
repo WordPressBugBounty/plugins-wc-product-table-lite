@@ -4,11 +4,12 @@
  * Plugin URI: https://wcproducttable.com/
  * Description: Display your WooCommerce products in beautiful table and list layouts that are mobile responsive and fully customizable.
  * Author: WP Titan Labs
- * Author URI: https://profiles.wordpress.org/wcproducttable/
- * Version: 5.8.2
+ * Author URI: https://wcproducttable.com/
+ * Version: 5.8.6
+ * Requires Plugins: woocommerce
  *
- * WC requires at least: 9.0.0
- * WC tested up to: 11.2.2
+ * WC requires at least: 10.0.0
+ * WC tested up to: 11.3.2
  *
  * Text Domain: wc-product-table-pro
  * Domain Path: /languages/
@@ -20,7 +21,7 @@ if (!defined('ABSPATH')) {
 
 define('WCPT_DEV', false);
 
-define('WCPT_VERSION', '5.8.2');
+define('WCPT_VERSION', '5.8.6');
 define('WCPT_PLUGIN_PATH', plugin_dir_path(__FILE__));
 define('WCPT_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('WCPT_TEXT_DOMAIN', 'wc-product-table-pro');
@@ -657,6 +658,7 @@ function wcpt_ensure_default_settings()
             ),
 
             'modals' => array(
+              'filter_layout' => 'combobox',
               'labels' => array(
                 'filters' => "en_US: Filters\r\nfr_FR: Filtres",
                 'sort' => "en_US: Sort results\r\nfr_FR: Trier les résultats",
@@ -677,6 +679,8 @@ function wcpt_ensure_default_settings()
               'include_urls' => '',
               'exclude_urls' => '',
             ),
+
+            'filter_urls' => wcpt_readable_urls_defaults(),
           )
         )
       ),
@@ -684,6 +688,45 @@ function wcpt_ensure_default_settings()
     );
   }
 
+}
+
+function wcpt_readable_urls_defaults()
+{
+  return array(
+    // PRO fresh installs / resets start enabled; Lite stays off.
+    'enabled' => defined('WCPT_PRO') ? 'enabled' : 'disabled',
+    'multi_format' => 'repeat',
+    'aliases' => '',
+    'prefix_mode' => 'when_multiple',
+    'include_sort' => 'on',
+    'legacy' => 'tidy',
+  );
+}
+
+// ensure filter_urls settings exist (UI is free; runtime is PRO)
+add_filter('wcpt_settings', 'wcpt_settings__filter_urls');
+function wcpt_settings__filter_urls($data)
+{
+  $defaults = wcpt_readable_urls_defaults();
+
+  if (empty($data['filter_urls']) || !is_array($data['filter_urls'])) {
+    $data['filter_urls'] = $defaults;
+  } else {
+    $data['filter_urls'] = array_merge($defaults, $data['filter_urls']);
+  }
+
+  if (empty($data['filter_urls']['include_sort']) || $data['filter_urls']['include_sort'] !== 'off') {
+    $data['filter_urls']['include_sort'] = 'on';
+  } else {
+    $data['filter_urls']['include_sort'] = 'off';
+  }
+
+  // Lite cannot use this facility — keep it disabled even after reset/import.
+  if (!defined('WCPT_PRO')) {
+    $data['filter_urls']['enabled'] = 'disabled';
+  }
+
+  return $data;
 }
 
 // ensure manage_scripts settings exist on existing installs
@@ -2129,6 +2172,8 @@ function wcpt_enqueue_scripts()
       'responsive_checkbox_trigger' => $responsive_checkbox_trigger,
       'pagination_slug' => wcpt_get_pagination_slug(),
       'permalink_structure' => get_option('permalink_structure'),
+      'init_token' => wcpt_frontend_init_token(),
+      'nav_modal_filter_layout' => wcpt_nav_modal_global_filter_layout(),
     )
   );
 
@@ -3092,6 +3137,8 @@ function wcpt_set_permitted_shortcode_attributes()
       'tablet_scroll_offset',
       'phone_scroll_offset',
 
+      'url_update',
+      'update_url',
       'disable_url_update',
       'disable_ajax',
       'pagination_show_prev_next_icons',
@@ -4534,7 +4581,12 @@ function wcpt_parse_ctx_2($element, $elm_tpl, $elm_type, $product = false)
     return;
   }
 
-  extract($element);
+  // Stored element JSON can contain the same names as these locals. Drop them
+  // before extract so a saved value cannot replace the path that was checked.
+  if (is_array($element)) {
+    unset($element['elm_tpl'], $element['elm_type'], $element['element'], $element['product']);
+    extract($element, EXTR_SKIP);
+  }
   ob_start();
 
   if (empty($html_class)) {
@@ -4543,6 +4595,12 @@ function wcpt_parse_ctx_2($element, $elm_tpl, $elm_type, $product = false)
 
   if (!empty($element['id'])) {
     $html_class .= ' wcpt-' . $element['id'];
+  }
+
+  $elm_tpl = wcpt_allowed_element_template_path($elm_tpl, $elm_type !== '' ? $elm_type . '.php' : '');
+  if (!$elm_tpl) {
+    ob_end_clean();
+    return;
   }
 
   include $elm_tpl;
@@ -4979,10 +5037,25 @@ add_action('wp_ajax_nopriv_wcpt_get_product_form_modal', 'wcpt_get_product_form_
 add_action('wp_ajax_wcpt_get_product_form_modal', 'wcpt_get_product_form_modal');
 function wcpt_get_product_form_modal()
 {
-  $product_id = (int) $_REQUEST['product_id'];
-  if (get_post_status($product_id) == 'publish') {
-    echo wcpt_get_product_form(array('id' => $product_id));
+  $product_id = isset($_REQUEST['product_id']) ? (int) $_REQUEST['product_id'] : 0;
+  $post = $product_id ? get_post($product_id) : null;
+
+  if (
+    !$post ||
+    $post->post_status !== 'publish' ||
+    !in_array($post->post_type, array('product', 'product_variation'), true)
+  ) {
+    wp_die();
   }
+
+  // A variation inherits its parent's password. Guests who have not unlocked
+  // that product get the same empty response as for a draft.
+  $protected_id = $post->post_type === 'product_variation' ? (int) $post->post_parent : (int) $post->ID;
+  if (!$protected_id || post_password_required($protected_id)) {
+    wp_die();
+  }
+
+  echo wcpt_get_product_form(array('id' => $product_id));
   wp_die();
 }
 
@@ -5256,6 +5329,56 @@ function wcpt_get_column_sort_filter_info()
 
   return $filter_info;
 
+}
+
+/**
+ * Allowed responsive filter-modal layout values.
+ *
+ * @return string[]
+ */
+function wcpt_nav_modal_filter_layout_options()
+{
+  return array('dropdown', 'combobox', 'split_view');
+}
+
+/**
+ * Global Settings → Modals filter layout.
+ * Missing/invalid on existing installs → dropdown (BC).
+ *
+ * @return string dropdown|combobox|split_view
+ */
+function wcpt_nav_modal_global_filter_layout()
+{
+  $settings = wcpt_get_settings_data();
+  $layout = !empty($settings['modals']['filter_layout'])
+    ? (string) $settings['modals']['filter_layout']
+    : '';
+
+  if (!in_array($layout, wcpt_nav_modal_filter_layout_options(), true)) {
+    return 'dropdown';
+  }
+
+  return $layout;
+}
+
+/**
+ * Resolve Filter Modal element override against the global default.
+ *
+ * @param string $element_display_mode global|dropdown|combobox|split_view|''
+ * @return string dropdown|combobox|split_view
+ */
+function wcpt_nav_modal_resolve_filter_layout($element_display_mode = '')
+{
+  $override = is_string($element_display_mode) ? trim($element_display_mode) : '';
+  if ($override === '' || $override === 'global') {
+    return wcpt_nav_modal_global_filter_layout();
+  }
+
+  if (!in_array($override, wcpt_nav_modal_filter_layout_options(), true)) {
+    return wcpt_nav_modal_global_filter_layout();
+  }
+
+  return $override;
 }
 
 /**
@@ -6055,12 +6178,12 @@ function wcpt_include_new_child_categories($table_data, $context)
   if (!empty($table_data) && !empty($table_data['query']['category'])) {
     $terms = wcpt_get_terms('product_cat', $table_data['query']['category'], false);
     if ($terms && !is_wp_error($terms)) {
-      $term_taxonomy_id = array();
+      $term_ids = array();
       foreach ($terms as $term) {
-        $term_taxonomy_id[] = (string) $term->term_taxonomy_id;
+        $term_ids[] = (string) $term->term_id;
       }
 
-      $table_data['query']['category'] = $term_taxonomy_id;
+      $table_data['query']['category'] = $term_ids;
     }
   }
 
@@ -6521,6 +6644,9 @@ function wcpt_parse_navigation($table_data = false)
                 if (!empty($row['html_class'])) {
                   $row_classes .= ' ' . $row['html_class'];
                 }
+                if (!empty($row['vertical_align']) && in_array($row['vertical_align'], array('top', 'middle', 'bottom', 'baseline'), true)) {
+                  $row_classes .= ' wcpt-nav-row-valign-' . $row['vertical_align'];
+                }
 
                 $empty_row = true;
 
@@ -6779,9 +6905,9 @@ function wcpt_get_terms($taxonomy, $terms = false, $hide_empty = false)
     if (preg_match("/[a-z]/i", $terms_string)) {
       $args['slug'] = $terms_array;
 
-      // term taxonomy ids
+      // term ids
     } else {
-      $args['term_taxonomy_id'] = $terms_array;
+      $args['include'] = array_map('intval', $terms_array);
 
     }
 
@@ -8757,6 +8883,17 @@ function wcpt_table_csv_includes_all_products($table_data = null)
   return $found;
 }
 
+function wcpt_frontend_init_token()
+{
+  static $token = null;
+
+  if ($token === null) {
+    $token = wp_generate_password(12, false, false);
+  }
+
+  return $token;
+}
+
 function wcpt_get_container_attributes()
 {
   $table_data = wcpt_get_table_data();
@@ -8777,6 +8914,7 @@ function wcpt_get_container_attributes()
     data-wcpt-encrypted-query-vars="%4$s"
     data-wcpt-encrypted-user-filters="%5$s"
     data-wcpt-result-count-context="%7$s"
+    data-wcpt-init="%8$s"
     ',
     $table_data['id'],
     esc_attr(wcpt_get_table_query_string()),
@@ -8784,7 +8922,8 @@ function wcpt_get_container_attributes()
     wcpt_encrypt(json_encode(isset($GLOBALS['wcpt_products']) ? wcpt_cull_query_vars($GLOBALS['wcpt_products']->query_vars) : [])),
     wcpt_encrypt(json_encode(isset($GLOBALS['wcpt_user_filters']) ? $GLOBALS['wcpt_user_filters'] : [])),
     esc_attr(json_encode($layout_map)),
-    esc_attr(wp_json_encode(wcpt_get_result_count_context()))
+    esc_attr(wp_json_encode(wcpt_get_result_count_context())),
+    esc_attr(wcpt_frontend_init_token())
   );
 
   // Kept off the page query so a download of every page can rebuild the ID list
@@ -9564,6 +9703,7 @@ function wcpt_pro_checkbox($val, $label, $mkey)
 if (file_exists(WCPT_PLUGIN_PATH . 'pro/')) {
   require_once(WCPT_PLUGIN_PATH . 'pro/functions.php');
   require_once(WCPT_PLUGIN_PATH . 'pro/condition.php');
+  require_once(WCPT_PLUGIN_PATH . 'pro/readable-urls.php');
 }
 
 // Lite-only: optional deactivation feedback modal on plugins.php

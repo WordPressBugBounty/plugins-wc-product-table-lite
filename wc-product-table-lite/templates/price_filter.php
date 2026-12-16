@@ -353,8 +353,14 @@ if (empty($heading_format__op_selected)) {
 			isset($_GET[$max_input_field_name]) &&
 			$_GET[$max_input_field_name] == $max
 		) {
-			unset($_GET[$min_input_field_name]);
-			unset($_GET[$max_input_field_name]);
+			unset(
+				$_GET[$min_input_field_name],
+				$_GET[$max_input_field_name],
+				$_GET[$input_field_name],
+				$_REQUEST[$min_input_field_name],
+				$_REQUEST[$max_input_field_name],
+				$_REQUEST[$input_field_name]
+			);
 
 			wcpt_clear_nav_filter('price_range');
 		}

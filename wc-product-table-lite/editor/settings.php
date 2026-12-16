@@ -29,6 +29,7 @@ require_once __DIR__ . '/settings-partials/missing-addons.php';
   <?php require_once('settings-partials/modals.php'); ?>
   <?php require_once('settings-partials/no-results.php'); ?>
   <?php require_once('settings-partials/search.php'); ?>
+  <?php require_once('settings-partials/filter-urls.php'); ?>
   <?php require_once('settings-partials/manage-scripts.php'); ?>
   <?php do_action('wcpt_settings_panel_end'); ?>
 

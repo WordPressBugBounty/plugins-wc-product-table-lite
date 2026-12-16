@@ -129,20 +129,15 @@ if (
 	$sc_attrs['_taxonomy'] === 'product_cat'
 ) {
 	$cat_term = get_term_by('slug', $sc_attrs['category'], 'product_cat');
-	if ($child_tt_ids = get_term_children($cat_term->term_taxonomy_id, 'product_cat')) {
-		$terms = wcpt_get_terms('product_cat', $child_tt_ids, $hide_empty);
+	$child_term_ids = ($cat_term && !is_wp_error($cat_term))
+		? get_term_children((int) $cat_term->term_id, 'product_cat')
+		: array();
+	if (!is_wp_error($child_term_ids) && $child_term_ids) {
+		$terms = wcpt_get_terms('product_cat', $child_term_ids, $hide_empty);
 	}
 
 } else if (count($term_ids)) {
-	// Convert term IDs to term taxonomy IDs efficiently before passing to wcpt_get_terms
-	if (!empty($term_ids)) {
-		global $wpdb;
-		$in = implode(',', array_map('intval', $term_ids));
-		$term_taxonomy_ids = $wpdb->get_col("SELECT term_taxonomy_id FROM $wpdb->term_taxonomy WHERE term_id IN ($in)");
-		$terms = wcpt_get_terms($taxonomy, $term_taxonomy_ids, $hide_empty);
-	} else {
-		$terms = array();
-	}
+	$terms = wcpt_get_terms($taxonomy, $term_ids, $hide_empty);
 
 }
 

@@ -50,8 +50,6 @@ require('nav_filter_display_type.php');
   </select>
 </div>
 
-<?php wcpt_editor_more_options_container_start(); ?>
-
 <!-- "Show all" label -->
 <div class="wcpt-editor-row-option" wcpt-panel-condition="prop" wcpt-condition-prop="single" wcpt-condition-val="true">
   <label>
@@ -157,7 +155,5 @@ require('nav_filter_display_type.php');
     <input type="checkbox" wcpt-model-key="hide_empty"> Hide empty terms (not attached to any product on the site)
   </label>
 </div> -->
-
-<?php wcpt_editor_more_options_container_end(); ?>
 
 <?php include('style/filter.php'); ?>

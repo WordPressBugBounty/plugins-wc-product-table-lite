@@ -1,10 +1,12 @@
 <?php
-if (!defined('YITH_YWRAQ_PREMIUM') && !defined('YITH_YWRAQ_VERSION')) {
+if (!apply_filters('wcpt_has_request_quote_provider', defined('YITH_YWRAQ_PREMIUM') || defined('YITH_YWRAQ_VERSION'))) {
   ?>
-  <div class="wcpt-notice">
-    Note: To use this element you need to have the premium plugin <a target="_blank"
-      href="https://yithemes.com/themes/plugins/yith-woocommerce-request-a-quote/?refer_id=1085714">'YITH WooCommerce Request a Quote'</a> installed and
-    activated on your site. This is a compatible 3rd party WooCommerce request a quote plugin.
+  <div class="wcpt-editor-row-option">
+    <div class="wcpt-notice">
+      Note: To use this element you need to have our PRO addon plugin <a target="_blank"
+        href="https://pro.wcproducttable.com/downloads/addon-request-a-quote/">'Request a Quote'</a> installed and
+      activated on your site.
+    </div>
   </div>
   <?php
 }

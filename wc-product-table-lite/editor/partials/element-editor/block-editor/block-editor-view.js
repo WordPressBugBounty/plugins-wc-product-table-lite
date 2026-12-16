@@ -1158,6 +1158,13 @@
 
         break;
 
+      case "search__responsive":
+        label =
+          '<img class="wcpt-be-label-icon" data-wcpt-icon="search" src="' +
+          wcpt_icons +
+          'search.svg"> Search';
+        break;
+
       case "remove":
         label =
           '<img class="wcpt-be-label-icon" data-wcpt-icon="x-circle" src="' +

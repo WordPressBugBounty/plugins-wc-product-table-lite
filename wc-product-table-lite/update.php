@@ -4,11 +4,18 @@
 add_filter('wcpt_data', 'wcpt_update_table_data', 10, 1);
 function wcpt_update_table_data($data)
 {
+  $category_ids_changed = wcpt_migrate_category_term_ids($data);
+
   // data up to date
   if (
     !empty($data['version']) &&
     $data['version'] === WCPT_VERSION
   ) {
+    // The version gate would otherwise skip tables that are already on this
+    // release. Persist the category conversion on its own, once.
+    if ($category_ids_changed && !empty($data['id'])) {
+      update_post_meta($data['id'], 'wcpt_data', addslashes(json_encode($data)));
+    }
     return $data;
   }
 
@@ -696,6 +703,303 @@ function wcpt_update_table_data($data)
   return $data;
 }
 
+/**
+ * Decide what one stored category number is.
+ *
+ * converted: it is a taxonomy ID and not some other category's term ID.
+ * unchanged: it is already a term ID, or the two IDs are the same number.
+ * ambiguous: it is one category's term ID and a different category's taxonomy ID.
+ * unresolved: it matches no product category.
+ *
+ * @param mixed $id
+ * @return array{status:string,id:int}
+ */
+function wcpt_classify_category_id($id)
+{
+  $original = (int) $id;
+  if ($original < 1) {
+    return array(
+      'status' => 'unresolved',
+      'id' => $original,
+    );
+  }
+
+  $from_taxonomy = get_term_by('term_taxonomy_id', $original, 'product_cat');
+  $from_term = get_term_by('id', $original, 'product_cat');
+  $taxonomy_term_id = ($from_taxonomy && !is_wp_error($from_taxonomy)) ? (int) $from_taxonomy->term_id : 0;
+  $term_id = ($from_term && !is_wp_error($from_term)) ? (int) $from_term->term_id : 0;
+
+  if ($taxonomy_term_id && $term_id && $taxonomy_term_id !== $term_id) {
+    return array(
+      'status' => 'ambiguous',
+      'id' => $original,
+    );
+  }
+
+  if ($taxonomy_term_id && !$term_id) {
+    return array(
+      'status' => 'converted',
+      'id' => $taxonomy_term_id,
+    );
+  }
+
+  if ($term_id) {
+    return array(
+      'status' => 'unchanged',
+      'id' => $term_id,
+    );
+  }
+
+  return array(
+    'status' => 'unresolved',
+    'id' => $original,
+  );
+}
+
+/**
+ * Convert one stored category list to term IDs.
+ * An ambiguous ID leaves the whole list untouched.
+ *
+ * @param mixed $value
+ * @return array{value:mixed,changed:bool,ambiguous:bool,unresolved:array}
+ */
+function wcpt_migrate_category_id_list($value)
+{
+  $result = array(
+    'value' => $value,
+    'changed' => false,
+    'ambiguous' => false,
+    'unresolved' => array(),
+  );
+
+  $shape = 'empty';
+  $ids = array();
+  if (is_array($value)) {
+    $shape = 'array';
+    $ids = $value;
+  } else if (is_string($value) && trim($value) !== '') {
+    $shape = 'string';
+    $ids = array_map('trim', explode(',', $value));
+  }
+
+  if (!$ids) {
+    return $result;
+  }
+
+  $keep_strings = !is_int(reset($ids)) && !is_float(reset($ids));
+  $converted = array();
+  $ambiguous = array();
+
+  foreach ($ids as $id) {
+    if ($id === '' || $id === null) {
+      continue;
+    }
+    $classified = wcpt_classify_category_id($id);
+    if ($classified['status'] === 'ambiguous') {
+      $ambiguous[] = (int) $id;
+      continue;
+    }
+    if ($classified['status'] === 'unresolved') {
+      $result['unresolved'][] = (int) $id;
+    }
+    $converted[] = $keep_strings ? (string) $classified['id'] : (int) $classified['id'];
+  }
+
+  if ($ambiguous) {
+    $result['ambiguous'] = true;
+    $result['unresolved'] = array();
+    return $result;
+  }
+
+  if ($shape === 'array') {
+    $result['value'] = $converted;
+  } else if ($shape === 'string') {
+    $result['value'] = implode(',', $converted);
+  }
+  $result['changed'] = $result['value'] !== $value;
+
+  return $result;
+}
+
+/**
+ * Convert stored category selections from taxonomy IDs to term IDs.
+ * Runs once per table. Returns true when wcpt_data should be saved.
+ *
+ * @param array $data
+ * @return bool
+ */
+function wcpt_migrate_category_term_ids(&$data)
+{
+  if (empty($data['id']) || empty($data['query']) || !is_array($data['query'])) {
+    return false;
+  }
+
+  if (!empty($data['query']['category_id_type'])) {
+    return false;
+  }
+
+  $table_id = (int) $data['id'];
+  if (!get_post_meta($table_id, '_wcpt_category_id_backup', true)) {
+    update_post_meta($table_id, '_wcpt_category_id_backup', addslashes(json_encode($data)));
+  }
+
+  $ambiguous = false;
+  $categories_changed = false;
+  $unresolved = array();
+
+  if (array_key_exists('category', $data['query'])) {
+    $category = wcpt_migrate_category_id_list($data['query']['category']);
+    if ($category['ambiguous']) {
+      $ambiguous = true;
+    } else {
+      $data['query']['category'] = $category['value'];
+      $categories_changed = $categories_changed || $category['changed'];
+      $unresolved = array_merge($unresolved, $category['unresolved']);
+    }
+  }
+
+  if (!empty($data['query_v2']) && is_array($data['query_v2']) && array_key_exists('categoryIds', $data['query_v2'])) {
+    $category_ids = wcpt_migrate_category_id_list($data['query_v2']['categoryIds']);
+    if ($category_ids['ambiguous']) {
+      $ambiguous = true;
+    } else {
+      $data['query_v2']['categoryIds'] = $category_ids['value'];
+      $categories_changed = $categories_changed || $category_ids['changed'];
+      $unresolved = array_merge($unresolved, $category_ids['unresolved']);
+    }
+  }
+
+  if ($categories_changed) {
+    wcpt_invalidate_table_cache_after_category_migration($table_id);
+  }
+
+  $data['query']['category_id_type'] = $ambiguous ? 'ambiguous' : 'term_id';
+
+  $flagged = get_option('wcpt_category_id_ambiguous_tables', array());
+  if (!is_array($flagged)) {
+    $flagged = array();
+  }
+  if ($ambiguous) {
+    $flagged[$table_id] = get_the_title($table_id);
+  } else {
+    unset($flagged[$table_id]);
+  }
+  update_option('wcpt_category_id_ambiguous_tables', $flagged, false);
+
+  $unresolved = array_values(array_unique(array_filter($unresolved)));
+  if ($unresolved) {
+    error_log(sprintf(
+      'WCPT category ID migration: table %d has category IDs that do not match a product category: %s',
+      $table_id,
+      implode(', ', $unresolved)
+    ));
+  }
+
+  return true;
+}
+
+/**
+ * Drop stored rows and instant-filter snapshots for a table whose categories changed.
+ * The same version bump a table save uses, so caches built with the old IDs are not served.
+ *
+ * @param int $table_id
+ */
+function wcpt_invalidate_table_cache_after_category_migration($table_id)
+{
+  $table_id = (int) $table_id;
+  if ($table_id < 1) {
+    return;
+  }
+
+  if (class_exists('WCPT_SBC_Row_Cache')) {
+    WCPT_SBC_Row_Cache::maybe_invalidate_table_rows($table_id);
+    return;
+  }
+
+  $version = (int) get_post_meta($table_id, '_wcpt_table_cache_version', true);
+  update_post_meta($table_id, '_wcpt_table_cache_version', $version + 1);
+}
+
+add_action('admin_init', 'wcpt_scan_category_term_ids');
+function wcpt_scan_category_term_ids()
+{
+  if (wp_doing_ajax() || !current_user_can('edit_wc_product_tables')) {
+    return;
+  }
+
+  $state = get_option('wcpt_category_id_migration_scan', array());
+  if (!is_array($state)) {
+    $state = array();
+  }
+  if (!empty($state['done'])) {
+    return;
+  }
+
+  $offset = isset($state['offset']) ? (int) $state['offset'] : 0;
+  $ids = get_posts(array(
+    'post_type' => 'wc_product_table',
+    'post_status' => 'any',
+    'posts_per_page' => 10,
+    'offset' => $offset,
+    'orderby' => 'ID',
+    'order' => 'ASC',
+    'fields' => 'ids',
+  ));
+
+  foreach ($ids as $table_id) {
+    wcpt_get_table_data((int) $table_id, 'edit');
+  }
+
+  update_option('wcpt_category_id_migration_scan', array(
+    'done' => count($ids) < 10,
+    'offset' => $offset + count($ids),
+  ), false);
+}
+
+add_action('admin_notices', 'wcpt_category_id_migration_notice');
+function wcpt_category_id_migration_notice()
+{
+  if (!current_user_can('edit_wc_product_tables')) {
+    return;
+  }
+
+  $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+  if (!$screen || (strpos((string) $screen->id, 'wc_product_table') === false && $screen->post_type !== 'wc_product_table')) {
+    return;
+  }
+
+  $flagged = get_option('wcpt_category_id_ambiguous_tables', array());
+  if (!is_array($flagged) || !$flagged) {
+    return;
+  }
+
+  $signature = md5(implode(',', array_map('intval', array_keys($flagged))));
+  $user_id = get_current_user_id();
+  if (isset($_GET['wcpt_dismiss_category_id_notice']) && isset($_GET['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'wcpt_dismiss_category_id_notice')) {
+    update_user_meta($user_id, 'wcpt_category_id_notice_dismissed', $signature);
+    return;
+  }
+  if (get_user_meta($user_id, 'wcpt_category_id_notice_dismissed', true) === $signature) {
+    return;
+  }
+
+  $links = array();
+  foreach ($flagged as $table_id => $title) {
+    $table_id = (int) $table_id;
+    $label = is_string($title) && $title !== '' ? $title : ('Table ' . $table_id);
+    $url = admin_url('edit.php?post_type=wc_product_table&page=wcpt-edit&post_id=' . $table_id);
+    $links[] = '<a href="' . esc_url($url) . '">' . esc_html($label) . '</a>';
+  }
+
+  $dismiss_url = wp_nonce_url(add_query_arg('wcpt_dismiss_category_id_notice', '1'), 'wcpt_dismiss_category_id_notice');
+
+  echo '<div class="notice notice-warning"><p>';
+  echo esc_html__('The category selection on these product tables was left unchanged. A saved category ID matches two different categories, so it was not converted. Open each table and select the categories again before saving:', 'wc-product-table');
+  echo ' ' . implode(', ', $links) . '. ';
+  echo '<a href="' . esc_url($dismiss_url) . '">' . esc_html__('Dismiss', 'wc-product-table') . '</a>';
+  echo '</p></div>';
+}
+
 // returns references for specific nav filter type(s) - supports string or array, does not consider responsive navigation
 function wcpt_get_nav_elms_ref($type = false, &$data = false)
 {
@@ -1073,6 +1377,32 @@ function wcpt_update_settings_data()
     in_array($data['archive_override']['override_method'], array('automatic', 'manual'), true)
   ) {
     $data['archive_override']['override_method'] = 'on';
+  }
+
+  // update to 5.8.6 — seed readable filter URL settings (PRO)
+  if (
+    defined('WCPT_PRO') &&
+    version_compare($data['version'], '5.8.6', '<')
+  ) {
+    if (empty($data['filter_urls']) || !is_array($data['filter_urls'])) {
+      $filter_url_defaults = function_exists('wcpt_readable_urls_defaults')
+        ? wcpt_readable_urls_defaults()
+        : array(
+          'enabled' => 'enabled',
+          'multi_format' => 'repeat',
+          'aliases' => '',
+          'prefix_mode' => 'when_multiple',
+          'include_sort' => 'on',
+          'legacy' => 'tidy',
+        );
+
+      // Existing installs stay off until the merchant enables the facility.
+      // Fresh installs already get enabled via wcpt_ensure_default_settings().
+      $data['filter_urls'] = array_merge(
+        $filter_url_defaults,
+        array('enabled' => 'disabled')
+      );
+    }
   }
 
   $data['version'] = WCPT_VERSION;

@@ -502,6 +502,36 @@ function wcpt_parse_style_2($item, $important = false)
     unset($item['style']['[id]']['max-width']);
   }
 
+  // Line separator used to store plain CSS props (height, background-color,
+  // margin-*) while the front end draws via --wcpt-line-separator-* vars.
+  // Remap legacy keys so saved element styles keep working.
+  if (
+    !empty($item['type']) &&
+    $item['type'] === 'line_separator' &&
+    !empty($item['style']['[id]']) &&
+    is_array($item['style']['[id]'])
+  ) {
+    $line_props = &$item['style']['[id]'];
+    $legacy_map = array(
+      'height' => '--wcpt-line-separator-height',
+      'background-color' => '--wcpt-line-separator-background-color',
+      'margin-top' => '--wcpt-line-separator-gap-above',
+      'margin-bottom' => '--wcpt-line-separator-gap-below',
+      'border-radius' => '--wcpt-line-separator-border-radius',
+    );
+
+    foreach ($legacy_map as $legacy => $css_var) {
+      if (
+        !empty($line_props[$legacy]) &&
+        empty($line_props[$css_var])
+      ) {
+        $line_props[$css_var] = $line_props[$legacy];
+      }
+      unset($line_props[$legacy]);
+    }
+    unset($line_props);
+  }
+
   if (!isset($item['id'])) {
     return;
   }

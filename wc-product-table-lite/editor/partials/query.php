@@ -11,7 +11,7 @@
       ?>
       <div class="wcpt-category">
         <label><input type="checkbox" class="<?php echo $child_cats ? 'wcpt-hr-parent-term' : ''; ?>"
-            wcpt-model-key="category[]" wcpt-controller="category" value="<?php echo $category->term_taxonomy_id; ?>" />
+            wcpt-model-key="category[]" wcpt-controller="category" value="<?php echo (int) $category->term_id; ?>" />
           <?php echo $category->name; ?>
         </label>
         <?php

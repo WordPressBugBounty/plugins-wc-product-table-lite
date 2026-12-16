@@ -852,7 +852,9 @@ jQuery(function ($) {
       return;
     }
 
-    var headings = $scope.find('[wcpt-model-key="show_headings"]').prop("checked");
+    var headings = $scope
+      .find('[wcpt-model-key="show_headings"]')
+      .prop("checked");
     $fields.toggle(!!headings);
     $fields.children("[data-wcpt-discount-column]").each(function () {
       var column = $(this).attr("data-wcpt-discount-column");
@@ -867,7 +869,9 @@ jQuery(function ($) {
     "change",
     '.wcpt-discount-table-settings [wcpt-model-key="show_headings"], .wcpt-discount-table-settings [wcpt-model-key="show_quantity"], .wcpt-discount-table-settings [wcpt-model-key="show_price"], .wcpt-discount-table-settings [wcpt-model-key="show_discount"]',
     function () {
-      wcpt_discount_heading_fields($(this).closest(".wcpt-discount-table-settings"));
+      wcpt_discount_heading_fields(
+        $(this).closest(".wcpt-discount-table-settings"),
+      );
     },
   );
 
@@ -928,7 +932,11 @@ jQuery(function ($) {
             }
           }
         }
-        if (has_elements || !login_to_see_seed || !login_to_see_seed[slot_key]) {
+        if (
+          has_elements ||
+          !login_to_see_seed ||
+          !login_to_see_seed[slot_key]
+        ) {
           return;
         }
         data[slot_key] = $.extend(true, [], login_to_see_seed[slot_key]);
@@ -1585,6 +1593,14 @@ jQuery(function ($) {
     reset_others: true,
   };
 
+  // Responsive nav: relocates laptop Search elements outside the filter modal
+  dominator_ui.initial_data.element_search__responsive = {
+    heading_mode: "keep",
+    heading: "",
+    placeholder_mode: "keep",
+    placeholder: "",
+  };
+
   // discount table
   dominator_ui.initial_data.element_discount_table = {
     borders: "none",
@@ -1772,6 +1788,7 @@ jQuery(function ($) {
   // csv download
   dominator_ui.initial_data.element_download_csv = {
     label: "Download CSV",
+    plain_text_header: false,
     columns: [
       {
         column_heading: "Name",
@@ -1859,6 +1876,7 @@ jQuery(function ($) {
   // results per page
   dominator_ui.initial_data.element_results_per_page = {
     accordion_always_open: true,
+    plain_text_header: false,
     heading: "[limit] per page",
     dropdown_options: [
       {
@@ -2374,7 +2392,7 @@ jQuery(function ($) {
 
   // request quote button
   dominator_ui.initial_data.element_request_quote_button = {
-    label_text: "Request quote",
+    label_text: "Add to quote",
     label_icon: "file-text",
     style: {},
     condition: {},
@@ -2638,6 +2656,8 @@ jQuery(function ($) {
   dominator_ui.initial_data.element_apply_reset = {
     apply_label: "Apply",
     reset_label: "Reset",
+    apply_plain_text: false,
+    reset_plain_text: false,
     style: {},
   };
 
@@ -2796,7 +2816,11 @@ jQuery(function ($) {
   }
 
   function wcpt_set_grid_box_style(row, enabled) {
-    if (!row.style || typeof row.style !== "object" || Array.isArray(row.style)) {
+    if (
+      !row.style ||
+      typeof row.style !== "object" ||
+      Array.isArray(row.style)
+    ) {
       row.style = {};
     }
     if (!row.style["[id]"] || typeof row.style["[id]"] !== "object") {
@@ -2804,7 +2828,7 @@ jQuery(function ($) {
     }
     var props = row.style["[id]"];
     if (enabled) {
-      props["background-color"] = "rgba(0, 0, 0, 0.05)";
+      props["background-color"] = "rgba(0, 0, 0, 0.03)";
       props["padding-top"] = "12px";
       props["padding-right"] = "15px";
       props["padding-bottom"] = "15px";
@@ -2823,10 +2847,17 @@ jQuery(function ($) {
   }
 
   function wcpt_toggle_grid_box_style_fields($lightbox, row) {
-    var hide = row && row.ratio === "filter_grid" && !wcpt_row_uses_grid_box(row);
+    var ratio = row && row.ratio ? row.ratio : "",
+      hide = ratio === "filter_grid" && !wcpt_row_uses_grid_box(row),
+      twoCols =
+        ratio === "flex_justified_2_columns" ||
+        ratio === "70-30" ||
+        ratio === "50-50" ||
+        ratio === "30-70";
     $lightbox
       .find(".wcpt-nav-row-style-background, .wcpt-nav-row-style-padding")
       .toggle(!hide);
+    $lightbox.find(".wcpt-nav-row-style-vertical-align").toggle(twoCols);
   }
 
   function wcpt_search_heading_is_empty(heading) {
@@ -2918,7 +2949,10 @@ jQuery(function ($) {
         var label = element.attribute_name;
         if (typeof window.wcpt_attributes == "object") {
           $.each(window.wcpt_attributes, function (key, val) {
-            if (val.attribute_name == element.attribute_name && val.attribute_label) {
+            if (
+              val.attribute_name == element.attribute_name &&
+              val.attribute_label
+            ) {
               label = val.attribute_label;
             }
           });
@@ -2947,7 +2981,11 @@ jQuery(function ($) {
   }
 
   function wcpt_grid_open_menu_on(row) {
-    if (!row || typeof row.grid_open_menu_on === "undefined" || row.grid_open_menu_on === null) {
+    if (
+      !row ||
+      typeof row.grid_open_menu_on === "undefined" ||
+      row.grid_open_menu_on === null
+    ) {
       return "click";
     }
     var value = row.grid_open_menu_on;
@@ -3015,9 +3053,7 @@ jQuery(function ($) {
     $row.find("[wcpt-block-editor]").each(function () {
       var editor = $(this).data("wcpt_block_editor");
       var template =
-        editor && editor.model
-          ? editor.model.data
-          : $(this).data("wcpt-data");
+        editor && editor.model ? editor.model.data : $(this).data("wcpt-data");
       wcpt_apply_grid_combobox_template(template, navRow);
     });
   }
@@ -3099,6 +3135,10 @@ jQuery(function ($) {
       active_prop_count++;
     }
 
+    if (data.vertical_align) {
+      active_prop_count++;
+    }
+
     $style_trigger.find(".wcpt-editor-active-props-count").remove();
     if (active_prop_count) {
       var title =
@@ -3146,6 +3186,7 @@ jQuery(function ($) {
 
               current.style = updated.style || {};
               current.html_class = updated.html_class || "";
+              current.vertical_align = updated.vertical_align || "";
               current.id = updated.id || current.id;
 
               $elm.data("wcpt-data", current).trigger("change");
@@ -3341,6 +3382,7 @@ jQuery(function ($) {
         type: "row",
       },
     ],
+    display_mode: "global",
     style: {},
   };
 

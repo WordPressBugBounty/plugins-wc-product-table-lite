@@ -35420,6 +35420,14 @@
       downloadUrl:
         "https://pro.wcproducttable.com/downloads/addon-speed-boost-cache/",
     },
+    {
+      name: "Addon: Request a quote",
+      itemId: 49574,
+      isAddon: !0,
+      installed: !1,
+      downloadUrl:
+        "https://pro.wcproducttable.com/downloads/addon-request-a-quote/",
+    },
   ];
   function Y2(e = []) {
     const t = Object.fromEntries((e || []).map((n) => [n.itemId, n]));

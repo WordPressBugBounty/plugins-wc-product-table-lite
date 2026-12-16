@@ -59,8 +59,6 @@ require('nav_filter_display_type.php');
   <input type="text" wcpt-model-key="search_placeholder">
 </div>
 
-<?php wcpt_editor_more_options_container_start(); ?>
-
 <!-- heading format upon option selection -->
 <?php require('heading_format__op_selected.php'); ?>
 
@@ -150,7 +148,8 @@ require('nav_filter_display_type.php');
 <div class="wcpt-editor-row-option">
   <label>
     Exclude category by slug
-    <small>Enter one category slug <em>per line</em></small>
+    <small>Enter one <a href="<?php echo esc_url(admin_url('edit-tags.php?taxonomy=product_cat&post_type=product')); ?>"
+        target="_blank">category slug</a> <em>per line</em></small>
   </label>
   <textarea wcpt-model-key="exclude_terms"></textarea>
 </div>
@@ -169,7 +168,5 @@ require('nav_filter_display_type.php');
     <input type="checkbox" wcpt-model-key="hide_empty"> Hide empty terms (not attached to any product on the site)
   </label>
 </div> -->
-
-<?php wcpt_editor_more_options_container_end(); ?>
 
 <?php include('style/filter.php'); ?>

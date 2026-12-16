@@ -3,6 +3,21 @@
     <?php echo wcpt_icon('chevron-down'); ?>
   </div>
 
+  <div class="wcpt-editor-row-option">
+    <label>
+      Filter layout in popup
+      <small>
+        Default for Filter Modal elements set to “Global default”. Existing sites without a saved choice keep Dropdown.
+      </small>
+    </label>
+    <select wcpt-model-key="filter_layout">
+      <option value="dropdown">Dropdown</option>
+      <option value="combobox">Combobox</option>
+      <option value="split_view">Split view</option>
+    </select>
+    <small>Split view: filter names on the left, options on the right.</small>
+  </div>
+
   <div class="wcpt-editor-row-option" wcpt-model-key="labels">
     <label style="font-weight: bold;">
       Labels

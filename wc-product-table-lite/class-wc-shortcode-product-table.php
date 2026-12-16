@@ -603,6 +603,10 @@ class WC_Shortcode_Product_Table extends WC_Shortcode_Products
 						$row_style_delta = array_diff_key($style_items_after, $style_items_before);
 
 						do_action('wcpt_product_row_cache_set', $cached_row, $product, $row_cache_context, $row_style_delta);
+					} elseif (function_exists('wcpt_hide_empty_columns_rehydrate_from_row_markup')) {
+						// Cache hits skip wcpt_cell_value; restore hide_empty_columns marks from HTML.
+						// Single call site (not also on rehydrate) so each hit is scanned once.
+						wcpt_hide_empty_columns_rehydrate_from_row_markup($cached_row, $device);
 					}
 
 					$row_markup = apply_filters('wcpt_row', $cached_row, $product, $row_cache_context);
@@ -1435,7 +1439,7 @@ class WC_Shortcode_Product_Table extends WC_Shortcode_Products
 			$query['category'] = get_terms(
 				array(
 					'taxonomy' => 'product_cat',
-					'fields' => 'tt_ids',
+					'fields' => 'ids',
 					'slug' => array_map('trim', explode(',', $attributes['nav_category'])),
 					'hide_empty' => false,
 				)
@@ -1452,10 +1456,16 @@ class WC_Shortcode_Product_Table extends WC_Shortcode_Products
 			$query['category'] = array();
 		}
 
-		// nav_category_id - category term taxonomy ids
+		// nav_category_id accepts a term taxonomy id. A number that is already a
+		// term id is left alone, so shortcodes saved after 4.6.2 keep working.
 		if (!empty($attributes['nav_category_id'])) {
-			// modify the original set of categories
-			$query['category'] = array_map('trim', explode(',', $attributes['nav_category_id']));
+			$query['category'] = array();
+			foreach (array_map('trim', explode(',', $attributes['nav_category_id'])) as $category_id) {
+				$classified = function_exists('wcpt_classify_category_id')
+					? wcpt_classify_category_id($category_id)
+					: array('status' => 'unchanged', 'id' => $category_id);
+				$query['category'][] = ($classified['status'] === 'converted') ? $classified['id'] : $category_id;
+			}
 		}
 
 		// ids

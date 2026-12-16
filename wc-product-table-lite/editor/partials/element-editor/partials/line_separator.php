@@ -31,22 +31,22 @@
       <?php echo wcpt_icon('chevron-down'); ?>
     </span>
 
-    <!-- margin-top -->
+    <!-- gap above -->
     <div class="wcpt-editor-row-option">
       <label>Gap above</label>
-      <input type="text" wcpt-model-key="margin-top" class="wcpt-margin-input-force-full-width">
+      <input type="text" wcpt-model-key="--wcpt-line-separator-gap-above" class="wcpt-margin-input-force-full-width" placeholder="6px">
     </div>
 
-    <!-- margin-bottom -->
+    <!-- gap below -->
     <div class="wcpt-editor-row-option">
       <label>Gap below</label>
-      <input type="text" wcpt-model-key="margin-bottom" class="wcpt-margin-input-force-full-width">
+      <input type="text" wcpt-model-key="--wcpt-line-separator-gap-below" class="wcpt-margin-input-force-full-width" placeholder="6px">
     </div>
 
-    <!-- height -->
+    <!-- height / thickness -->
     <div class="wcpt-editor-row-option">
       <label>Line thickness</label>
-      <input type="text" wcpt-model-key="height" placeholder="1px">
+      <input type="text" wcpt-model-key="--wcpt-line-separator-height" placeholder="2px">
     </div>
 
     <!-- border style -->
@@ -61,16 +61,16 @@
       </select>
     </div>
 
-    <!-- background color -->
+    <!-- line color -->
     <div class="wcpt-editor-row-option">
       <label>Line color</label>
-      <input type="text" wcpt-model-key="background-color" class="wcpt-color-picker">
+      <input type="text" wcpt-model-key="--wcpt-line-separator-background-color" class="wcpt-color-picker">
     </div>
 
     <!-- border-radius -->
     <div class="wcpt-editor-row-option">
       <label>Border radius</label>
-      <input type="text" wcpt-model-key="border-radius">
+      <input type="text" wcpt-model-key="--wcpt-line-separator-border-radius" placeholder="6px">
     </div>
 
   </div>

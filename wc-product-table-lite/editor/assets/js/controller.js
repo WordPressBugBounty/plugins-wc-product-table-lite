@@ -158,10 +158,15 @@ jQuery(function ($) {
     e.preventDefault();
 
     // ensure change is triggered on any focused input
-    var $focused_input = $("input:focus, textarea:focus");
+    var $focused_input = $("input:focus, textarea:focus, select:focus");
     if ($focused_input.length && $focused_input.attr("wcpt-model-key")) {
       $focused_input.trigger("change");
     }
+
+    // Element lightbox edits update lightbox wcpt-data immediately, but the
+    // block-editor model only syncs on lightbox "change" (normally on close).
+    // Flush open lightboxes so Save / Cmd+S persist the latest labels & settings.
+    $(".wcpt-block-editor-lightbox-screen").trigger("change");
 
     $("body").trigger("wcpt_save");
 

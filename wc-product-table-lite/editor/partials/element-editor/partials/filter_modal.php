@@ -3,6 +3,20 @@
   <div wcpt-model-key="label" wcpt-block-editor wcpt-be-add-row="0"></div>
 </div>
 
+<div class="wcpt-editor-row-option">
+  <label>
+    Filter layout in popup
+    <small>Controls how filters appear inside this responsive filter popup.</small>
+  </label>
+  <select wcpt-model-key="display_mode">
+    <option value="global">Global default</option>
+    <option value="dropdown">Dropdown</option>
+    <option value="combobox">Combobox</option>
+    <option value="split_view">Split view</option>
+  </select>
+  <small>Split view: filter names on the left, options on the right. Global default is set under Settings → Filter modal on phones.</small>
+</div>
+
 <div class="wcpt-editor-row-style-options wcpt-editor-row-option" wcpt-model-key="style">
 
   <div class="wcpt-editor-row-option wcpt-toggle-options wcpt-row-accordion" wcpt-model-key="[id]">

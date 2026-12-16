@@ -35,7 +35,39 @@
               "text-align": "center"
             }
           },
-          "id": 1775108413
+          "id": 1775108413,
+          "sorting": {
+            "enabled": false,
+            "orderby": "title",
+            "meta_key": "",
+            "style": [],
+            "id": 1784029999432
+          },
+          "tooltip": {
+            "enabled": false,
+            "label": [
+              {
+                "style": [],
+                "condition": [],
+                "elements": [
+                  {
+                    "type": "icon",
+                    "style": [],
+                    "name": "help-circle",
+                    "id": 1784029999433
+                  }
+                ],
+                "type": "row",
+                "id": 1784029999434
+              }
+            ],
+            "content": "This content will appear when the tooltip label is hovered.",
+            "hover_permitted": true,
+            "trigger": "hover",
+            "style": [],
+            "condition": [],
+            "id": 1784029999435
+          }
         },
         "cell": {
           "template": [
@@ -105,7 +137,39 @@
             }
           ],
           "style": [],
-          "id": 1775108419
+          "id": 1775108419,
+          "sorting": {
+            "enabled": false,
+            "orderby": "title",
+            "meta_key": "",
+            "style": [],
+            "id": 1784029999436
+          },
+          "tooltip": {
+            "enabled": false,
+            "label": [
+              {
+                "style": [],
+                "condition": [],
+                "elements": [
+                  {
+                    "type": "icon",
+                    "style": [],
+                    "name": "help-circle",
+                    "id": 1784029999437
+                  }
+                ],
+                "type": "row",
+                "id": 1784029999438
+              }
+            ],
+            "content": "This content will appear when the tooltip label is hovered.",
+            "hover_permitted": true,
+            "trigger": "hover",
+            "style": [],
+            "condition": [],
+            "id": 1784029999439
+          }
         },
         "cell": {
           "template": [
@@ -138,7 +202,39 @@
         "heading": {
           "content": null,
           "style": [],
-          "id": 1775045057754
+          "id": 1775045057754,
+          "sorting": {
+            "enabled": false,
+            "orderby": "title",
+            "meta_key": "",
+            "style": [],
+            "id": 1784029999440
+          },
+          "tooltip": {
+            "enabled": false,
+            "label": [
+              {
+                "style": [],
+                "condition": [],
+                "elements": [
+                  {
+                    "type": "icon",
+                    "style": [],
+                    "name": "help-circle",
+                    "id": 1784029999441
+                  }
+                ],
+                "type": "row",
+                "id": 1784029999442
+              }
+            ],
+            "content": "This content will appear when the tooltip label is hovered.",
+            "hover_permitted": true,
+            "trigger": "hover",
+            "style": [],
+            "condition": [],
+            "id": 1784029999443
+          }
         },
         "cell": {
           "template": null,
@@ -146,8 +242,8 @@
           "id": 1775045057755
         },
         "generator_settings": {
-          "attribute_source": "auto",
-          "attribute_order": "alphabetic",
+          "attribute_source": "custom",
+          "attribute_order": "custom",
           "max_columns": 3,
           "pre_selected_attribute_slugs": "",
           "ordered_attribute_slugs": "",
@@ -188,7 +284,39 @@
             }
           ],
           "style": [],
-          "id": 1775108436
+          "id": 1775108436,
+          "sorting": {
+            "enabled": false,
+            "orderby": "title",
+            "meta_key": "",
+            "style": [],
+            "id": 1784029999444
+          },
+          "tooltip": {
+            "enabled": false,
+            "label": [
+              {
+                "style": [],
+                "condition": [],
+                "elements": [
+                  {
+                    "type": "icon",
+                    "style": [],
+                    "name": "help-circle",
+                    "id": 1784029999445
+                  }
+                ],
+                "type": "row",
+                "id": 1784029999446
+              }
+            ],
+            "content": "This content will appear when the tooltip label is hovered.",
+            "hover_permitted": true,
+            "trigger": "hover",
+            "style": [],
+            "condition": [],
+            "id": 1784029999447
+          }
         },
         "cell": {
           "template": [
@@ -311,7 +439,39 @@
               "text-align": "center"
             }
           },
-          "id": 1775108457
+          "id": 1775108457,
+          "sorting": {
+            "enabled": false,
+            "orderby": "title",
+            "meta_key": "",
+            "style": [],
+            "id": 1784029999448
+          },
+          "tooltip": {
+            "enabled": false,
+            "label": [
+              {
+                "style": [],
+                "condition": [],
+                "elements": [
+                  {
+                    "type": "icon",
+                    "style": [],
+                    "name": "help-circle",
+                    "id": 1784029999449
+                  }
+                ],
+                "type": "row",
+                "id": 1784029999450
+              }
+            ],
+            "content": "This content will appear when the tooltip label is hovered.",
+            "hover_permitted": true,
+            "trigger": "hover",
+            "style": [],
+            "condition": [],
+            "id": 1784029999451
+          }
         },
         "cell": {
           "template": [
@@ -344,7 +504,7 @@
                   "link": "cart_ajax",
                   "condition": [],
                   "id": 1775108459,
-                  "type": "add_to_cart_button"
+                  "type": "cart_button"
                 }
               ],
               "type": "row",
@@ -377,11 +537,13 @@
                         "link": "cart_ajax",
                         "condition": [],
                         "id": 1775108459,
-                        "type": "add_to_cart_button"
+                        "type": "cart_button"
                       }
                     ]
                   ],
-                  "2": [[]]
+                  "2": [
+                    []
+                  ]
                 }
               }
             }
@@ -412,7 +574,39 @@
             }
           ],
           "style": [],
-          "id": 1775108463
+          "id": 1775108463,
+          "sorting": {
+            "enabled": false,
+            "orderby": "title",
+            "meta_key": "",
+            "style": [],
+            "id": 1784029999452
+          },
+          "tooltip": {
+            "enabled": false,
+            "label": [
+              {
+                "style": [],
+                "condition": [],
+                "elements": [
+                  {
+                    "type": "icon",
+                    "style": [],
+                    "name": "help-circle",
+                    "id": 1784029999453
+                  }
+                ],
+                "type": "row",
+                "id": 1784029999454
+              }
+            ],
+            "content": "This content will appear when the tooltip label is hovered.",
+            "hover_permitted": true,
+            "trigger": "hover",
+            "style": [],
+            "condition": [],
+            "id": 1784029999455
+          }
         },
         "cell": {
           "template": [
@@ -472,7 +666,39 @@
             }
           ],
           "style": [],
-          "id": 1775108469
+          "id": 1775108469,
+          "sorting": {
+            "enabled": false,
+            "orderby": "title",
+            "meta_key": "",
+            "style": [],
+            "id": 1784029999456
+          },
+          "tooltip": {
+            "enabled": false,
+            "label": [
+              {
+                "style": [],
+                "condition": [],
+                "elements": [
+                  {
+                    "type": "icon",
+                    "style": [],
+                    "name": "help-circle",
+                    "id": 1784029999457
+                  }
+                ],
+                "type": "row",
+                "id": 1784029999458
+              }
+            ],
+            "content": "This content will appear when the tooltip label is hovered.",
+            "hover_permitted": true,
+            "trigger": "hover",
+            "style": [],
+            "condition": [],
+            "id": 1784029999459
+          }
         },
         "cell": {
           "template": [
@@ -704,7 +930,7 @@
                   "link": "cart_ajax",
                   "condition": [],
                   "id": 1775108493,
-                  "type": "add_to_cart_button"
+                  "type": "cart_button"
                 }
               ],
               "type": "row"
@@ -758,392 +984,6 @@
                     "condition": [],
                     "elements": [
                       {
-                        "display_type": "dropdown",
-                        "heading": "Category",
-                        "heading_format__op_selected": "only_heading",
-                        "relabels": [
-                          {
-                            "term": "Consumer device",
-                            "ttid": 445,
-                            "label": [
-                              {
-                                "id": 1775242480,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242481,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242482
-                          },
-                          {
-                            "term": "Electronics",
-                            "ttid": 444,
-                            "label": [
-                              {
-                                "id": 1775242483,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242484,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242485
-                          },
-                          {
-                            "term": "Food",
-                            "ttid": 88,
-                            "label": [
-                              {
-                                "id": 1775242486,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242487,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242488
-                          },
-                          {
-                            "term": "Pizza",
-                            "ttid": 99,
-                            "label": [
-                              {
-                                "id": 1775242489,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242490,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242491
-                          },
-                          {
-                            "term": "Clothing",
-                            "ttid": 17,
-                            "label": [
-                              {
-                                "id": 1775242492,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242493,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242494
-                          },
-                          {
-                            "term": "Accessories",
-                            "ttid": 20,
-                            "label": [
-                              {
-                                "id": 1775242495,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242496,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242497
-                          },
-                          {
-                            "term": "Beanie",
-                            "ttid": 417,
-                            "label": [
-                              {
-                                "id": 1775242498,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242499,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242500
-                          },
-                          {
-                            "term": "Jackets",
-                            "ttid": 21,
-                            "label": [
-                              {
-                                "id": 1775242501,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242502,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242503
-                          },
-                          {
-                            "term": "Shirts",
-                            "ttid": 19,
-                            "label": [
-                              {
-                                "id": 1775242504,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242505,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242506
-                          },
-                          {
-                            "term": "Sweater",
-                            "ttid": 18,
-                            "label": [
-                              {
-                                "id": 1775242507,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242508,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242509
-                          },
-                          {
-                            "term": "Hoodies",
-                            "ttid": 413,
-                            "label": [
-                              {
-                                "id": 1775242510,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242511,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242512
-                          },
-                          {
-                            "term": "Tshirts",
-                            "ttid": 410,
-                            "label": [
-                              {
-                                "id": 1775242513,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242514,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242515
-                          },
-                          {
-                            "term": "Uncategorized",
-                            "ttid": 15,
-                            "label": [
-                              {
-                                "id": 1775242516,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242517,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242518
-                          },
-                          {
-                            "term": "Phones",
-                            "ttid": 409,
-                            "label": [
-                              {
-                                "id": 1775242519,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242520,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242521
-                          },
-                          {
-                            "term": "Wine",
-                            "ttid": 408,
-                            "label": [
-                              {
-                                "id": 1775242525,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242526,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242527
-                          },
-                          {
-                            "term": "Workshop",
-                            "ttid": 74,
-                            "label": [
-                              {
-                                "id": 1775242528,
-                                "style": [],
-                                "elements": [
-                                  {
-                                    "id": 1775242529,
-                                    "style": [],
-                                    "type": "text",
-                                    "text": "[term]"
-                                  }
-                                ],
-                                "type": "row"
-                              }
-                            ],
-                            "tooltip": "",
-                            "link": "",
-                            "target": "_self",
-                            "id": 1775242530
-                          }
-                        ],
-                        "show_all_label": "Show all",
-                        "taxonomy": "product_cat",
-                        "hide_empty": false,
-                        "pre_open_depth": 0,
-                        "click_action": false,
-                        "search_enabled": false,
-                        "search_placeholder": "Search Category",
-                        "id": 1775242480433,
-                        "type": "category_filter",
-                        "position": "header",
-                        "accordion_always_open": true
-                      },
-                      {
                         "heading": "Sort by",
                         "default_option_label": "Sort by default",
                         "enable_icon": true,
@@ -1161,6 +1001,12 @@
                             "label": "Sort by Name Z - A"
                           },
                           {
+                            "orderby": "date",
+                            "order": "DESC",
+                            "meta_key": "",
+                            "label": "Sort by Newness"
+                          },
+                          {
                             "orderby": "price",
                             "order": "ASC",
                             "meta_key": "",
@@ -1171,12 +1017,6 @@
                             "order": "DESC",
                             "meta_key": "",
                             "label": "Sort by Price high to low"
-                          },
-                          {
-                            "orderby": "date",
-                            "order": "DESC",
-                            "meta_key": "",
-                            "label": "Sort by Newness"
                           }
                         ],
                         "id": 1775108498,
@@ -1189,391 +1029,6 @@
                       "elements": {
                         "1": [
                           [
-                            {
-                              "display_type": "dropdown",
-                              "heading": "Category",
-                              "heading_format__op_selected": "only_heading",
-                              "relabels": [
-                                {
-                                  "term": "Consumer device",
-                                  "ttid": 445,
-                                  "label": [
-                                    {
-                                      "id": 1775242480,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242481,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242482
-                                },
-                                {
-                                  "term": "Electronics",
-                                  "ttid": 444,
-                                  "label": [
-                                    {
-                                      "id": 1775242483,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242484,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242485
-                                },
-                                {
-                                  "term": "Food",
-                                  "ttid": 88,
-                                  "label": [
-                                    {
-                                      "id": 1775242486,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242487,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242488
-                                },
-                                {
-                                  "term": "Pizza",
-                                  "ttid": 99,
-                                  "label": [
-                                    {
-                                      "id": 1775242489,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242490,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242491
-                                },
-                                {
-                                  "term": "Clothing",
-                                  "ttid": 17,
-                                  "label": [
-                                    {
-                                      "id": 1775242492,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242493,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242494
-                                },
-                                {
-                                  "term": "Accessories",
-                                  "ttid": 20,
-                                  "label": [
-                                    {
-                                      "id": 1775242495,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242496,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242497
-                                },
-                                {
-                                  "term": "Beanie",
-                                  "ttid": 417,
-                                  "label": [
-                                    {
-                                      "id": 1775242498,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242499,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242500
-                                },
-                                {
-                                  "term": "Jackets",
-                                  "ttid": 21,
-                                  "label": [
-                                    {
-                                      "id": 1775242501,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242502,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242503
-                                },
-                                {
-                                  "term": "Shirts",
-                                  "ttid": 19,
-                                  "label": [
-                                    {
-                                      "id": 1775242504,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242505,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242506
-                                },
-                                {
-                                  "term": "Sweater",
-                                  "ttid": 18,
-                                  "label": [
-                                    {
-                                      "id": 1775242507,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242508,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242509
-                                },
-                                {
-                                  "term": "Hoodies",
-                                  "ttid": 413,
-                                  "label": [
-                                    {
-                                      "id": 1775242510,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242511,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242512
-                                },
-                                {
-                                  "term": "Tshirts",
-                                  "ttid": 410,
-                                  "label": [
-                                    {
-                                      "id": 1775242513,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242514,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242515
-                                },
-                                {
-                                  "term": "Uncategorized",
-                                  "ttid": 15,
-                                  "label": [
-                                    {
-                                      "id": 1775242516,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242517,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242518
-                                },
-                                {
-                                  "term": "Phones",
-                                  "ttid": 409,
-                                  "label": [
-                                    {
-                                      "id": 1775242519,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242520,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242521
-                                },
-                                {
-                                  "term": "Wine",
-                                  "ttid": 408,
-                                  "label": [
-                                    {
-                                      "id": 1775242525,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242526,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242527
-                                },
-                                {
-                                  "term": "Workshop",
-                                  "ttid": 74,
-                                  "label": [
-                                    {
-                                      "id": 1775242528,
-                                      "style": [],
-                                      "elements": [
-                                        {
-                                          "id": 1775242529,
-                                          "style": [],
-                                          "type": "text",
-                                          "text": "[term]"
-                                        }
-                                      ],
-                                      "type": "row"
-                                    }
-                                  ],
-                                  "tooltip": "",
-                                  "link": "",
-                                  "target": "_self",
-                                  "id": 1775242530
-                                }
-                              ],
-                              "show_all_label": "Show all",
-                              "taxonomy": "product_cat",
-                              "hide_empty": false,
-                              "pre_open_depth": 0,
-                              "click_action": false,
-                              "search_enabled": false,
-                              "search_placeholder": "Search Category",
-                              "id": 1775242480433,
-                              "type": "category_filter",
-                              "position": "header"
-                            },
                             {
                               "heading": "Sort by",
                               "default_option_label": "Sort by default",
@@ -1592,6 +1047,12 @@
                                   "label": "Sort by Name Z - A"
                                 },
                                 {
+                                  "orderby": "date",
+                                  "order": "DESC",
+                                  "meta_key": "",
+                                  "label": "Sort by Newness"
+                                },
+                                {
                                   "orderby": "price",
                                   "order": "ASC",
                                   "meta_key": "",
@@ -1602,12 +1063,6 @@
                                   "order": "DESC",
                                   "meta_key": "",
                                   "label": "Sort by Price high to low"
-                                },
-                                {
-                                  "orderby": "date",
-                                  "order": "DESC",
-                                  "meta_key": "",
-                                  "label": "Sort by Newness"
                                 }
                               ],
                               "id": 1775108498,
@@ -1616,7 +1071,9 @@
                             }
                           ]
                         ],
-                        "2": [[]]
+                        "2": [
+                          []
+                        ]
                       }
                     }
                   }
@@ -1647,11 +1104,11 @@
                     "condition": [],
                     "elements": [
                       {
+                        "border_and_padding": true,
                         "reset_label": "Reset filters",
                         "id": 1775108501,
                         "type": "clear_filters",
-                        "position": "header",
-                        "border_and_padding": true
+                        "position": "header"
                       }
                     ],
                     "type": "row"
@@ -1689,8 +1146,1689 @@
           "id": 1775108504,
           "style": [],
           "condition": [],
-          "elements": [],
-          "type": "row"
+          "elements": [
+            {
+              "heading": "",
+              "placeholder": "Search",
+              "keyword_match_type": "all",
+              "clear_label": "Search: \"[kw]\"",
+              "target": [
+                "title",
+                "content",
+                "attribute"
+              ],
+              "custom_fields": [],
+              "attributes": [
+                "chemical",
+                "shape",
+                "size"
+              ],
+              "keyword_separator": " ",
+              "reset_others": true,
+              "id": 1775510185722,
+              "type": "search",
+              "position": "left_sidebar"
+            },
+            {
+              "display_type": "dropdown",
+              "heading": [
+                {
+                  "id": 1775510254572,
+                  "style": [],
+                  "condition": [],
+                  "elements": [
+                    {
+                      "type": "text",
+                      "text": "Category",
+                      "id": 1775510254572
+                    }
+                  ],
+                  "type": "row",
+                  "columns": {
+                    "elements": {
+                      "1": [
+                        [
+                          {
+                            "name": "folder",
+                            "icon_source": "included",
+                            "custom_icon": "",
+                            "style": [],
+                            "id": 1775510257412,
+                            "type": "icon"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Category",
+                            "id": 1775510254572
+                          }
+                        ]
+                      ],
+                      "2": [
+                        []
+                      ]
+                    }
+                  }
+                }
+              ],
+              "heading_format__op_selected": "only_heading",
+              "relabels": [
+                {
+                  "term": "Beanie",
+                  "ttid": 417,
+                  "label": [
+                    {
+                      "id": 1775242498,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775242499,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775242500
+                },
+                {
+                  "term": "Workshop",
+                  "ttid": 74,
+                  "label": [
+                    {
+                      "id": 1775242528,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775242529,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775242530
+                },
+                {
+                  "term": "Course",
+                  "ttid": 549,
+                  "label": [
+                    {
+                      "id": 1775511629,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775511630,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775511631
+                },
+                {
+                  "term": "Food",
+                  "ttid": 556,
+                  "label": [
+                    {
+                      "id": 1775511635,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775511636,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775511637
+                },
+                {
+                  "term": "Movie",
+                  "ttid": 718,
+                  "label": [
+                    {
+                      "id": 1775828029,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775828030,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775828031
+                },
+                {
+                  "term": "Category A",
+                  "ttid": 574,
+                  "label": [
+                    {
+                      "id": 1775828038,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775828039,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775828040
+                },
+                {
+                  "term": "Category B",
+                  "ttid": 575,
+                  "label": [
+                    {
+                      "id": 1775828041,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775828042,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775828043
+                },
+                {
+                  "term": "Demo",
+                  "ttid": 573,
+                  "label": [
+                    {
+                      "id": 1775828050,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775828051,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775828052
+                },
+                {
+                  "term": "Uncategorized",
+                  "ttid": 15,
+                  "label": [
+                    {
+                      "id": 1775828032,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775828033,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775828034
+                },
+                {
+                  "term": "Category C",
+                  "ttid": 576,
+                  "label": [
+                    {
+                      "id": 1775828044,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775828045,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775828046
+                }
+              ],
+              "show_all_label": "Show all",
+              "taxonomy": "product_cat",
+              "hide_empty": false,
+              "pre_open_depth": 0,
+              "click_action": false,
+              "search_enabled": true,
+              "search_placeholder": "Search Category",
+              "id": 1775242480433,
+              "type": "category_filter",
+              "position": "left_sidebar",
+              "accordion_always_open": true
+            },
+            {
+              "display_type": "dropdown",
+              "relabels": [
+                {
+                  "term": "Large",
+                  "ttid": 961,
+                  "label": [
+                    {
+                      "id": 1775828211,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775828212,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775828213
+                },
+                {
+                  "term": "Medium",
+                  "ttid": 962,
+                  "label": [
+                    {
+                      "id": 1775828214,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775828215,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775828216
+                },
+                {
+                  "term": "Small",
+                  "ttid": 963,
+                  "label": [
+                    {
+                      "id": 1775828217,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775828218,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775828219
+                }
+              ],
+              "heading": [
+                {
+                  "style": [],
+                  "elements": [
+                    {
+                      "type": "text",
+                      "style": [],
+                      "text": "[attribute] ",
+                      "id": 90387532
+                    }
+                  ],
+                  "type": "row",
+                  "id": 35435820
+                }
+              ],
+              "show_all_label": "Show all",
+              "click_action": false,
+              "heading_format__op_selected": "only_heading",
+              "search_enabled": true,
+              "search_placeholder": "Search [attribute]",
+              "id": 1775828207682,
+              "type": "attribute_filter",
+              "position": "left_sidebar",
+              "attribute_name": "size",
+              "accordion_always_open": true
+            },
+            {
+              "display_type": "dropdown",
+              "relabels": [
+                {
+                  "term": "Cotton",
+                  "ttid": 702,
+                  "label": [
+                    {
+                      "id": 1786651912,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1786651913,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1786651914
+                },
+                {
+                  "term": "Microfiber",
+                  "ttid": 625,
+                  "label": [
+                    {
+                      "id": 1786651915,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1786651916,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1786651917
+                },
+                {
+                  "term": "Natural fiber",
+                  "ttid": 618,
+                  "label": [
+                    {
+                      "id": 1786651918,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1786651919,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1786651920
+                },
+                {
+                  "term": "Plastic",
+                  "ttid": 968,
+                  "label": [
+                    {
+                      "id": 1786651921,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1786651922,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1786651923
+                },
+                {
+                  "term": "Pure cotton",
+                  "ttid": 612,
+                  "label": [
+                    {
+                      "id": 1786651924,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1786651925,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1786651926
+                },
+                {
+                  "term": "Pure wool",
+                  "ttid": 624,
+                  "label": [
+                    {
+                      "id": 1786651927,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1786651928,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1786651929
+                },
+                {
+                  "term": "Steel",
+                  "ttid": 967,
+                  "label": [
+                    {
+                      "id": 1786651930,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1786651931,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1786651932
+                },
+                {
+                  "term": "Synthetics",
+                  "ttid": 629,
+                  "label": [
+                    {
+                      "id": 1786651933,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1786651934,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1786651935
+                },
+                {
+                  "term": "Wood",
+                  "ttid": 969,
+                  "label": [
+                    {
+                      "id": 1786651936,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1786651937,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1786651938
+                },
+                {
+                  "term": "Wool",
+                  "ttid": 706,
+                  "label": [
+                    {
+                      "id": 1786651939,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1786651940,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1786651941
+                }
+              ],
+              "heading": [
+                {
+                  "style": [],
+                  "elements": [
+                    {
+                      "type": "text",
+                      "style": [],
+                      "text": "[attribute] ",
+                      "id": 1786651909818
+                    }
+                  ],
+                  "type": "row",
+                  "id": 1786651909817
+                }
+              ],
+              "show_all_label": "Show all",
+              "click_action": false,
+              "heading_format__op_selected": "only_heading",
+              "search_enabled": true,
+              "search_placeholder": "Search [attribute]",
+              "id": 1786651909806,
+              "type": "attribute_filter",
+              "position": "left_sidebar",
+              "attribute_name": "material",
+              "accordion_always_open": true
+            },
+            {
+              "display_type": "dropdown",
+              "relabels": [
+                {
+                  "term": "Calcium",
+                  "ttid": 957,
+                  "label": [
+                    {
+                      "id": 1775511620,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775511621,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775511622
+                },
+                {
+                  "term": "Nitrogen",
+                  "ttid": 958,
+                  "label": [
+                    {
+                      "id": 1775511623,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775511624,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775511625
+                },
+                {
+                  "term": "Sodium",
+                  "ttid": 956,
+                  "label": [
+                    {
+                      "id": 1775511626,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775511627,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775511628
+                },
+                {
+                  "term": "Uranium",
+                  "ttid": 959,
+                  "label": [
+                    {
+                      "id": 1775511629,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775511630,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775511631
+                },
+                {
+                  "term": "Copper",
+                  "ttid": 960,
+                  "label": [
+                    {
+                      "id": 1775511632,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775511633,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775511634
+                },
+                {
+                  "term": "Hydrogen",
+                  "ttid": 970,
+                  "label": [
+                    {
+                      "id": 1775828038,
+                      "style": [],
+                      "elements": [
+                        {
+                          "id": 1775828039,
+                          "style": [],
+                          "type": "text",
+                          "text": "[term]"
+                        }
+                      ],
+                      "type": "row"
+                    }
+                  ],
+                  "tooltip": "",
+                  "link": "",
+                  "target": "_self",
+                  "id": 1775828040
+                }
+              ],
+              "heading": [
+                {
+                  "style": [],
+                  "elements": [
+                    {
+                      "type": "text",
+                      "style": [],
+                      "text": "[attribute] ",
+                      "id": 1775511617235
+                    }
+                  ],
+                  "type": "row",
+                  "id": 1775511617234
+                }
+              ],
+              "show_all_label": "Show all",
+              "click_action": false,
+              "heading_format__op_selected": "only_heading",
+              "search_enabled": true,
+              "search_placeholder": "Search [attribute]",
+              "id": 1775511617224,
+              "type": "attribute_filter",
+              "position": "left_sidebar",
+              "attribute_name": "chemical",
+              "accordion_always_open": true
+            }
+          ],
+          "type": "row",
+          "columns": {
+            "elements": {
+              "1": [
+                [
+                  {
+                    "heading": "",
+                    "placeholder": "Search",
+                    "keyword_match_type": "all",
+                    "clear_label": "Search: \"[kw]\"",
+                    "target": [
+                      "title",
+                      "content",
+                      "attribute"
+                    ],
+                    "custom_fields": [],
+                    "attributes": [
+                      "chemical",
+                      "shape",
+                      "size"
+                    ],
+                    "keyword_separator": " ",
+                    "reset_others": true,
+                    "id": 1775510185722,
+                    "type": "search",
+                    "position": "left_sidebar"
+                  },
+                  {
+                    "display_type": "dropdown",
+                    "heading": [
+                      {
+                        "id": 1775510254572,
+                        "style": [],
+                        "condition": [],
+                        "elements": [
+                          {
+                            "type": "text",
+                            "text": "Category",
+                            "id": 1775510254572
+                          }
+                        ],
+                        "type": "row",
+                        "columns": {
+                          "elements": {
+                            "1": [
+                              [
+                                {
+                                  "name": "folder",
+                                  "icon_source": "included",
+                                  "custom_icon": "",
+                                  "style": [],
+                                  "id": 1775510257412,
+                                  "type": "icon"
+                                },
+                                {
+                                  "type": "text",
+                                  "text": "Category",
+                                  "id": 1775510254572
+                                }
+                              ]
+                            ],
+                            "2": [
+                              []
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "heading_format__op_selected": "only_heading",
+                    "relabels": [
+                      {
+                        "term": "Beanie",
+                        "ttid": 417,
+                        "label": [
+                          {
+                            "id": 1775242498,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775242499,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775242500
+                      },
+                      {
+                        "term": "Workshop",
+                        "ttid": 74,
+                        "label": [
+                          {
+                            "id": 1775242528,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775242529,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775242530
+                      },
+                      {
+                        "term": "Course",
+                        "ttid": 549,
+                        "label": [
+                          {
+                            "id": 1775511629,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775511630,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775511631
+                      },
+                      {
+                        "term": "Food",
+                        "ttid": 556,
+                        "label": [
+                          {
+                            "id": 1775511635,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775511636,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775511637
+                      },
+                      {
+                        "term": "Movie",
+                        "ttid": 718,
+                        "label": [
+                          {
+                            "id": 1775828029,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775828030,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775828031
+                      },
+                      {
+                        "term": "Category A",
+                        "ttid": 574,
+                        "label": [
+                          {
+                            "id": 1775828038,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775828039,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775828040
+                      },
+                      {
+                        "term": "Category B",
+                        "ttid": 575,
+                        "label": [
+                          {
+                            "id": 1775828041,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775828042,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775828043
+                      },
+                      {
+                        "term": "Demo",
+                        "ttid": 573,
+                        "label": [
+                          {
+                            "id": 1775828050,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775828051,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775828052
+                      },
+                      {
+                        "term": "Uncategorized",
+                        "ttid": 15,
+                        "label": [
+                          {
+                            "id": 1775828032,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775828033,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775828034
+                      },
+                      {
+                        "term": "Category C",
+                        "ttid": 576,
+                        "label": [
+                          {
+                            "id": 1775828044,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775828045,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775828046
+                      }
+                    ],
+                    "show_all_label": "Show all",
+                    "taxonomy": "product_cat",
+                    "hide_empty": false,
+                    "pre_open_depth": 0,
+                    "click_action": false,
+                    "search_enabled": true,
+                    "search_placeholder": "Search Category",
+                    "id": 1775242480433,
+                    "type": "category_filter",
+                    "position": "left_sidebar",
+                    "accordion_always_open": true
+                  },
+                  {
+                    "display_type": "dropdown",
+                    "relabels": [
+                      {
+                        "term": "Large",
+                        "ttid": 961,
+                        "label": [
+                          {
+                            "id": 1775828211,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775828212,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775828213
+                      },
+                      {
+                        "term": "Medium",
+                        "ttid": 962,
+                        "label": [
+                          {
+                            "id": 1775828214,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775828215,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775828216
+                      },
+                      {
+                        "term": "Small",
+                        "ttid": 963,
+                        "label": [
+                          {
+                            "id": 1775828217,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775828218,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775828219
+                      }
+                    ],
+                    "heading": [
+                      {
+                        "style": [],
+                        "elements": [
+                          {
+                            "type": "text",
+                            "style": [],
+                            "text": "[attribute] ",
+                            "id": 90387532
+                          }
+                        ],
+                        "type": "row",
+                        "id": 35435820
+                      }
+                    ],
+                    "show_all_label": "Show all",
+                    "click_action": false,
+                    "heading_format__op_selected": "only_heading",
+                    "search_enabled": true,
+                    "search_placeholder": "Search [attribute]",
+                    "id": 1775828207682,
+                    "type": "attribute_filter",
+                    "position": "left_sidebar",
+                    "attribute_name": "size",
+                    "accordion_always_open": true
+                  },
+                  {
+                    "display_type": "dropdown",
+                    "relabels": [
+                      {
+                        "term": "Cotton",
+                        "ttid": 702,
+                        "label": [
+                          {
+                            "id": 1786651912,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1786651913,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1786651914
+                      },
+                      {
+                        "term": "Microfiber",
+                        "ttid": 625,
+                        "label": [
+                          {
+                            "id": 1786651915,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1786651916,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1786651917
+                      },
+                      {
+                        "term": "Natural fiber",
+                        "ttid": 618,
+                        "label": [
+                          {
+                            "id": 1786651918,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1786651919,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1786651920
+                      },
+                      {
+                        "term": "Plastic",
+                        "ttid": 968,
+                        "label": [
+                          {
+                            "id": 1786651921,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1786651922,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1786651923
+                      },
+                      {
+                        "term": "Pure cotton",
+                        "ttid": 612,
+                        "label": [
+                          {
+                            "id": 1786651924,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1786651925,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1786651926
+                      },
+                      {
+                        "term": "Pure wool",
+                        "ttid": 624,
+                        "label": [
+                          {
+                            "id": 1786651927,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1786651928,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1786651929
+                      },
+                      {
+                        "term": "Steel",
+                        "ttid": 967,
+                        "label": [
+                          {
+                            "id": 1786651930,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1786651931,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1786651932
+                      },
+                      {
+                        "term": "Synthetics",
+                        "ttid": 629,
+                        "label": [
+                          {
+                            "id": 1786651933,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1786651934,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1786651935
+                      },
+                      {
+                        "term": "Wood",
+                        "ttid": 969,
+                        "label": [
+                          {
+                            "id": 1786651936,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1786651937,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1786651938
+                      },
+                      {
+                        "term": "Wool",
+                        "ttid": 706,
+                        "label": [
+                          {
+                            "id": 1786651939,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1786651940,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1786651941
+                      }
+                    ],
+                    "heading": [
+                      {
+                        "style": [],
+                        "elements": [
+                          {
+                            "type": "text",
+                            "style": [],
+                            "text": "[attribute] ",
+                            "id": 1786651909818
+                          }
+                        ],
+                        "type": "row",
+                        "id": 1786651909817
+                      }
+                    ],
+                    "show_all_label": "Show all",
+                    "click_action": false,
+                    "heading_format__op_selected": "only_heading",
+                    "search_enabled": false,
+                    "search_placeholder": "Search [attribute]",
+                    "id": 1786651909806,
+                    "type": "attribute_filter",
+                    "position": "left_sidebar",
+                    "attribute_name": "material"
+                  },
+                  {
+                    "display_type": "dropdown",
+                    "relabels": [
+                      {
+                        "term": "Calcium",
+                        "ttid": 957,
+                        "label": [
+                          {
+                            "id": 1775511620,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775511621,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775511622
+                      },
+                      {
+                        "term": "Nitrogen",
+                        "ttid": 958,
+                        "label": [
+                          {
+                            "id": 1775511623,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775511624,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775511625
+                      },
+                      {
+                        "term": "Sodium",
+                        "ttid": 956,
+                        "label": [
+                          {
+                            "id": 1775511626,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775511627,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775511628
+                      },
+                      {
+                        "term": "Uranium",
+                        "ttid": 959,
+                        "label": [
+                          {
+                            "id": 1775511629,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775511630,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775511631
+                      },
+                      {
+                        "term": "Copper",
+                        "ttid": 960,
+                        "label": [
+                          {
+                            "id": 1775511632,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775511633,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775511634
+                      },
+                      {
+                        "term": "Hydrogen",
+                        "ttid": 970,
+                        "label": [
+                          {
+                            "id": 1775828038,
+                            "style": [],
+                            "elements": [
+                              {
+                                "id": 1775828039,
+                                "style": [],
+                                "type": "text",
+                                "text": "[term]"
+                              }
+                            ],
+                            "type": "row"
+                          }
+                        ],
+                        "tooltip": "",
+                        "link": "",
+                        "target": "_self",
+                        "id": 1775828040
+                      }
+                    ],
+                    "heading": [
+                      {
+                        "style": [],
+                        "elements": [
+                          {
+                            "type": "text",
+                            "style": [],
+                            "text": "[attribute] ",
+                            "id": 1775511617235
+                          }
+                        ],
+                        "type": "row",
+                        "id": 1775511617234
+                      }
+                    ],
+                    "show_all_label": "Show all",
+                    "click_action": false,
+                    "heading_format__op_selected": "only_heading",
+                    "search_enabled": true,
+                    "search_placeholder": "Search [attribute]",
+                    "id": 1775511617224,
+                    "type": "attribute_filter",
+                    "position": "left_sidebar",
+                    "attribute_name": "chemical",
+                    "accordion_always_open": true
+                  }
+                ]
+              ],
+              "2": [
+                []
+              ]
+            }
+          }
         }
       ]
     },
@@ -1725,8 +2863,12 @@
           "vertical_alignment": "auto",
           "width": "auto",
           "elements": {
-            "1": [[]],
-            "2": [[]]
+            "1": [
+              []
+            ],
+            "2": [
+              []
+            ]
           }
         },
         "type": "row"
@@ -1851,7 +2993,9 @@
                 }
               ]
             ],
-            "2": [[]]
+            "2": [
+              []
+            ]
           }
         },
         "type": "row"
@@ -1864,8 +3008,7 @@
           {
             "reset_label": "Reset filters",
             "id": 1775242489409,
-            "type": "clear_filters",
-            "border_and_padding": true
+            "type": "clear_filters"
           }
         ],
         "type": "row",
@@ -1876,12 +3019,13 @@
                 {
                   "reset_label": "Reset filters",
                   "id": 1775242489409,
-                  "type": "clear_filters",
-                  "border_and_padding": true
+                  "type": "clear_filters"
                 }
               ]
             ],
-            "2": [[]]
+            "2": [
+              []
+            ]
           }
         }
       }
@@ -1889,11 +3033,15 @@
   },
   "navigation_settings": {
     "showProOptions": true,
-    "disableUrlUpdate": true,
-    "autoScroll": ["laptop", "tablet", "phone"],
-    "paginationShowPrevNextIcons": false,
+    "autoScroll": [
+      "laptop",
+      "tablet",
+      "phone"
+    ],
+    "disableUrlUpdate": false,
+    "paginationShowPrevNextIcons": true,
     "paginationShowFirstLastIcons": true,
-    "paginationShowFirstLastNumbers": false,
+    "paginationShowFirstLastNumbers": true,
     "dynamicFilterTypes": [
       "category",
       "attribute",
@@ -1903,7 +3051,9 @@
       "tag",
       "taxonomy",
       "brand"
-    ]
+    ],
+    "dynamicHideFilters": true,
+    "dynamicRecount": true
   },
   "style": {
     "css": "",
@@ -1949,31 +3099,40 @@
         "vertical-align": "top"
       },
       "[container].wcpt-list-view": {
-        "list_layout_enabled": "true",
+        "list_layout_enabled": "",
         "_column-separator-position-selection": ""
       }
     },
-    "navigation": []
+    "navigation": {
+      "[container] .wcpt-left-sidebar.wcpt-navigation": {
+        "width": "250px",
+        "_sticky_enabled": "yes"
+      }
+    }
   },
   "elements": {
     "column": [],
     "navigation": []
   },
-  "version": "4.9.0",
-  "timestamp": 1775496695,
-  "id": 7595,
+  "version": "5.8.2",
+  "timestamp": 1796284349,
+  "id": 11078,
   "title": "Preset: Table with attributes",
   "query_v2": {
     "showProOptions": true,
     "categoryIds": [],
     "orderBy": "title",
     "order": "ASC",
-    "limit": 10,
+    "limit": 15,
     "paginate": true
   },
   "grid": {
     "enable": false,
-    "primary_view": ["laptop", "tablet", "phone"],
+    "primary_view": [
+      "laptop",
+      "tablet",
+      "phone"
+    ],
     "cell_template": [
       {
         "id": 1775108508,

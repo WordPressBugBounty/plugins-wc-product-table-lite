@@ -1034,11 +1034,12 @@
     </tr>
     <tr>
       <td>
-        disable_url_update
+        url_update
       </td>
-      <td>[product_table id="123" disable_url_update="true"] <br>Prevents the browser url from continously
-        changing
-        when the WCPT navgiation filters are used.</td>
+      <td>[product_table id="123" url_update="true"] <br>Keeps the browser address bar in sync when filters
+        change. Use <code>url_update="false"</code> to turn that off. (Legacy alias:
+        <code>disable_url_update="true"</code>.)
+      </td>
     </tr>
     <tr>
       <td>

@@ -5,6 +5,14 @@
     wcpt-be-add-row="0"></div>
 </div>
 
+<div class="wcpt-editor-row-option">
+  <label>
+    <input type="checkbox" wcpt-model-key="plain_text_header">
+    Show as plain text
+    <small>Removes the button background, border, and shadow. Download still works the same way.</small>
+  </label>
+</div>
+
 <!-- file name -->
 <div class="wcpt-editor-row-option">
   <label>File name</label>
